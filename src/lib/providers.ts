@@ -43,6 +43,7 @@ export const PROVIDER_PRESETS: Record<string, { label: string; baseUrl: string; 
   openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", docs: "platform.openai.com" },
   openrouter: { label: "OpenRouter (بي وصل لموديلات كتير وفيه مجانية :free)", baseUrl: "https://openrouter.ai/api/v1", model: "openrouter/auto", docs: "openrouter.ai" },
   groq: { label: "Groq (سريع ومجاني)", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", docs: "console.groq.com" },
+  xai: { label: "Grok xAI (رصيد مجاني شهري — console.x.ai)", baseUrl: "https://api.x.ai/v1", model: "grok-4-fast-non-reasoning", docs: "console.x.ai" },
   cerebras: { label: "Cerebras (أسرع استدلال مجاني)", baseUrl: "https://api.cerebras.ai/v1", model: "llama-3.3-70b", docs: "cloud.cerebras.ai" },
   sambanova: { label: "SambaNova (طبقة مجانية)", baseUrl: "https://api.sambanova.ai/v1", model: "Meta-Llama-3.3-70B-Instruct", docs: "cloud.sambanova.ai" },
   cloudflare: { label: "Cloudflare Workers AI (مجاني بحدود)", baseUrl: "https://api.cloudflare.com/client/v4", model: "@cf/meta/llama-3.1-8b-instruct", docs: "developers.cloudflare.com/workers-ai" },
@@ -195,6 +196,7 @@ const ENGINE_INPUT_WINDOWS: Record<string, number> = {
   zai: 24_000,
   gemini: 80_000,
   anthropic: 32_000,
+  xai: 96_000, // grok-4-fast نافذته الرسمية أكبر بكتير — دي تقدير محافظ للفحص المسبق
 };
 const DEFAULT_INPUT_WINDOW = 16_000;
 
@@ -352,7 +354,7 @@ async function callLLMWithChoice(
     return text;
   }
 
-  // OpenAI-Compatible: openai / openrouter / groq / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
+  // OpenAI-Compatible: openai / openrouter / groq / xai / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
   if (!choice.baseUrl) throw new Error("المزود المخصص محتاج Base URL");
   const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
