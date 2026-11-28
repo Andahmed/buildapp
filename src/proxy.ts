@@ -73,6 +73,12 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // بوابة LLM العامة (/api/llm/v1/*) — محمية بمفتاح Bearer جوّا الراوت نفسه
+  // (أدوات Claude وأي عمود خارجي مبتقدرش تحمل كوكي جلسة — بتستخدم Authorization header)
+  if (pathname.startsWith("/api/llm/v1/")) {
+    return NextResponse.next();
+  }
+
   // الجلسة صالحة؟
   const token = req.cookies.get(SESSION_COOKIE)?.value;
   const ok = await verifySessionToken(token, sessionSecret());
