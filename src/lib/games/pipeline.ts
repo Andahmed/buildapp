@@ -90,6 +90,20 @@ export function secureGameHtml(html: string): string {
   return secured;
 }
 
+function gameHtmlDiagnostics(raw: string) {
+  const lower = raw.toLowerCase();
+  return {
+    chars: raw.length,
+    doctype: /^\s*<!doctype html/i.test(raw),
+    html: /<html[\s>]/i.test(raw),
+    head: /<head[\s>]/i.test(raw),
+    body: /<body[\s>]/i.test(raw),
+    bodyEnd: /<\/body\s*>/i.test(raw),
+    htmlEnd: /<\/html\s*>/i.test(raw),
+    hasFence: raw.includes("```"),
+  };
+}
+
 export async function generatePromptGame(prompt: string, title: string): Promise<{
   html: string;
   provider: string;
@@ -126,7 +140,10 @@ ${planResult.text.slice(0, 1200)}`;
 
     errors = checked.errors;
     console.warn(
-      \`[game-validation] provider=\${generated.provider}/\${generated.model} attempt=\${attempts} chars=\${lastHtml.length} has={doctype:\${/^\\s*<!doctype html/i.test(lastHtml)},html:\${/<html[\\s>]/i.test(lastHtml)},head:\${/<head[\\s>]/i.test(lastHtml)},body:\${/<body[\\s>]/i.test(lastHtml)},bodyEnd:\${/<\\/body\\s*>/i.test(lastHtml)},htmlEnd:\${/<\\/html\\s*>/i.test(lastHtml)}} errors=\${errors.join(" | ")} raw[0:500]=\${lastHtml.slice(0, 500).replace(/\\r?\\n/g, "\\\\n")} raw[-300:]=\${lastHtml.slice(-300).replace(/\\r?\\n/g, "\\\\n")}\`
+      "[game-validation] provider=" + generated.provider + "/" + generated.model +
+      " attempt=" + attempts + " diagnostics=" + JSON.stringify(gameHtmlDiagnostics(lastHtml)) +
+      " errors=" + errors.join(" | ") + " raw[0:500]=" + lastHtml.slice(0, 500) +
+      " raw[-300:]=" + lastHtml.slice(-300)
     );
     for (let repairAttempt = 0; repairAttempt < 2; repairAttempt++) {
       attempts++;
@@ -141,7 +158,10 @@ ${planResult.text.slice(0, 1200)}`;
       errors = checked.errors;
       if (!checked.ok) {
         console.warn(
-          \`[game-validation] provider=\${repaired.provider}/\${repaired.model} attempt=\${attempts} chars=\${lastHtml.length} has={doctype:\${/^\\s*<!doctype html/i.test(lastHtml)},html:\${/<html[\\s>]/i.test(lastHtml)},head:\${/<head[\\s>]/i.test(lastHtml)},body:\${/<body[\\s>]/i.test(lastHtml)},bodyEnd:\${/<\\/body\\s*>/i.test(lastHtml)},htmlEnd:\${/<\\/html\\s*>/i.test(lastHtml)}} errors=\${errors.join(" | ")} raw[0:500]=\${lastHtml.slice(0, 500).replace(/\\r?\\n/g, "\\\\n")} raw[-300:]=\${lastHtml.slice(-300).replace(/\\r?\\n/g, "\\\\n")}\`
+          "[game-validation] provider=" + repaired.provider + "/" + repaired.model +
+          " attempt=" + attempts + " diagnostics=" + JSON.stringify(gameHtmlDiagnostics(lastHtml)) +
+          " errors=" + errors.join(" | ") + " raw[0:500]=" + lastHtml.slice(0, 500) +
+          " raw[-300:]=" + lastHtml.slice(-300)
         );
       }
     }
