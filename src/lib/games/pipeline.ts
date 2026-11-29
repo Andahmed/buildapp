@@ -44,13 +44,13 @@ export const GAME_REPAIR_TASK_PROMPT = `أصلح اللعبة الحالية م�
 export type GameCodeCheck = { ok: boolean; errors: string[]; html: string };
 
 export function extractGameHtml(raw: string): string {
-  const fenced = raw.match(/```(?:html)?\\s*([\\s\\S]*?)```/i);
+  const fenced = raw.match(/```(?:html)?\s*([\s\S]*?)```/i);
   const value = (fenced?.[1] ?? raw).trim();
   const lower = value.toLowerCase();
   const start = lower.indexOf("<!doctype html");
   const alt = lower.indexOf("<html");
   const html = (start >= 0 ? value.slice(start) : alt >= 0 ? value.slice(alt) : value).trim();
-  if (!/^<!doctype html/i.test(html) || !/<html[\\s>]/i.test(html) || !/<head[\\s>]/i.test(html) || !/<body[\\s>]/i.test(html)) {
+  if (!/^<!doctype html/i.test(html) || !/<html[\s>]/i.test(html) || !/<head[\s>]/i.test(html) || !/<body[\s>]/i.test(html)) {
     throw new Error("لم يرجع المزود مستند HTML كاملاً يحتوي doctype وhead وbody.");
   }
   if (html.length > 500_000) throw new Error("حجم HTML تجاوز 500KB.");
@@ -66,7 +66,7 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
   }
 
   const errors: string[] = [];
-  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map((m) => m[1]);
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
   if (scripts.length === 0) errors.push("لا يوجد JavaScript inline لتشغيل اللعبة.");
   for (let i = 0; i < scripts.length; i++) {
     try {
@@ -76,28 +76,28 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     }
   }
 
-  if (!/requestAnimationFrame|setInterval|setTimeout\\s*\\(/i.test(html)) errors.push("لا توجد حلقة لعب/تحديث مستمرة.");
-  if (!/addEventListener\\s*\\(\\s*["']key(?:down|up)["']|onkey(?:down|up)/i.test(html)) errors.push("تحكم لوحة المفاتيح keydown/keyup غير موجود.");
-  if (!/addEventListener\\s*\\(\\s*["'](?:pointerdown|touchstart)["']|ontouchstart|pointerdown/i.test(html)) errors.push("تحكم اللمس pointer/touch غير موجود.");
+  if (!/requestAnimationFrame|setInterval|setTimeout\s*\(/i.test(html)) errors.push("لا توجد حلقة لعب/تحديث مستمرة.");
+  if (!/addEventListener\s*\(\s*["']key(?:down|up)["']|onkey(?:down|up)/i.test(html)) errors.push("تحكم لوحة المفاتيح keydown/keyup غير موجود.");
+  if (!/addEventListener\s*\(\s*["'](?:pointerdown|touchstart)["']|ontouchstart|pointerdown/i.test(html)) errors.push("تحكم اللمس pointer/touch غير موجود.");
   if (!/start|begin|ابدأ|العب/i.test(html)) errors.push("لا توجد شاشة/حالة بداية واضحة.");
   if (!/game.?over|victory|win|lose|فوز|فزت|خسارة|خسرت|انتهت/i.test(html)) errors.push("لا توجد حالة نهاية/فوز/خسارة.");
   if (!/level|stage|مرحلة|مستوى/i.test(html)) errors.push("لا يوجد نظام مراحل ظاهر.");
-  if (!/(?:level|stage|مرحلة|مستوى)[\\w\\s]{0,30}(?:\\+\\+|\\+=|=|next|التالي)|(?:level|stage|مرحلة|مستوى)(?:Index|Number|Count)/i.test(html)) {
+  if (!/(?:level|stage|مرحلة|مستوى)[\w\s]{0,30}(?:\+\+|\+=|=|next|التالي)|(?:level|stage|مرحلة|مستوى)(?:Index|Number|Count)/i.test(html)) {
     errors.push("لا يظهر انتقال أو تحديث برمجي للمرحلة.");
   }
 
   const forbidden: Array<[RegExp, string]> = [
-    [/\\bfetch\\s*\\(/i, "fetch ممنوع: اللعبة يجب أن تعمل دون شبكة."],
-    [/\\bXMLHttpRequest\\b|\\bWebSocket\\b|\\bEventSource\\b|sendBeacon/i, "تم العثور على API اتصال شبكي ممنوع."],
-    [/(?:src|href)\\s*=\\s*["']https?:\\/\\//i, "يوجد مورد خارجي عبر HTTP(S)."],
-    [/<(?:script|iframe|img|audio|video|link)[^>]+(?:src|href)\\s*=\\s*["']\\/\\//i, "يوجد مورد خارجي protocol-relative."],
-    [/\\b(?:localStorage|sessionStorage|document\\.cookie)\\b/i, "التخزين المحلي/cookies غير مسموح داخل المعاينة."],
-    [/\\b(?:window\\.)?(?:parent|top)\\s*(?:\\.|\[)/i, "محاولة للوصول إلى الإطار الأب غير مسموحة."],
+    [/\bfetch\s*\(/i, "fetch ممنوع: اللعبة يجب أن تعمل دون شبكة."],
+    [/\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|sendBeacon/i, "تم العثور على API اتصال شبكي ممنوع."],
+    [/(?:src|href)\s*=\s*["']https?:\/\//i, "يوجد مورد خارجي عبر HTTP(S)."],
+    [/<(?:script|iframe|img|audio|video|link)[^>]+(?:src|href)\s*=\s*["']\/\//i, "يوجد مورد خارجي protocol-relative."],
+    [/\b(?:localStorage|sessionStorage|document\.cookie)\b/i, "التخزين المحلي/cookies غير مسموح داخل المعاينة."],
+    [/\b(?:window\.)?(?:parent|top)\s*(?:\.|\[)/i, "محاولة للوصول إلى الإطار الأب غير مسموحة."],
   ];
   for (const [pattern, message] of forbidden) if (pattern.test(html)) errors.push(message);
 
   if (!/<meta[^>]+name=["']viewport["']/i.test(html)) errors.push("أضف viewport لضمان العرض المتجاوب على الهاتف.");
-  if (!/dir=["']rtl["']|direction\\s*:\\s*rtl/i.test(html)) errors.push("الواجهة يجب أن تدعم RTL.");
+  if (!/dir=["']rtl["']|direction\s*:\s*rtl/i.test(html)) errors.push("الواجهة يجب أن تدعم RTL.");
   return { ok: errors.length === 0, errors, html };
 }
 
@@ -105,7 +105,7 @@ function secureGameHtml(html: string): string {
   const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'; object-src \'none\'; frame-src \'none\'">';
   const secured = /http-equiv=["']Content-Security-Policy["']/i.test(html)
     ? html
-    : html.replace(/<head(?:\\s[^>]*)?>/i, (head) => head + "\\n" + csp);
+    : html.replace(/<head(?:\s[^>]*)?>/i, (head) => head + "\n" + csp);
   return secured;
 }
 
@@ -139,7 +139,7 @@ ${GAME_EXAMPLE_PROMPT}`;
     attempts++;
     const generated = await callLLM([
       { role: "system", content: GAME_SYSTEM_PROMPT },
-      { role: "user", content: GAME_BUILD_TASK_PROMPT + generationUser + (generationAttempt ? "\\n\\nهذه إعادة توليد بعد فشل محاولة سابقة. ارفع الالتزام بالشروط وتجنب أسباب الفشل السابقة." : "") },
+      { role: "user", content: GAME_BUILD_TASK_PROMPT + generationUser + (generationAttempt ? "\n\nهذه إعادة توليد بعد فشل محاولة سابقة. ارفع الالتزام بالشروط وتجنب أسباب الفشل السابقة." : "") },
     ], { maxTokens: 12000, temperature: generationAttempt ? 0.55 : 0.72 });
     lastProvider = generated;
     lastHtml = generated.text;
@@ -151,7 +151,7 @@ ${GAME_EXAMPLE_PROMPT}`;
       attempts++;
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
-        { role: "user", content: GAME_REPAIR_TASK_PROMPT + `\\n${prompt}\\n\\nأخطاء الفحص الآلي:\\n- ${errors.join("\\n- ")}\\n\\nالكود الحالي:\\n${checked.html || lastHtml}` },
+        { role: "user", content: GAME_REPAIR_TASK_PROMPT + `\n${prompt}\n\nأخطاء الفحص الآلي:\n- ${errors.join("\n- ")}\n\nالكود الحالي:\n${checked.html || lastHtml}` },
       ], { maxTokens: 12000, temperature: 0.25 });
       lastProvider = repaired;
       lastHtml = repaired.text;
