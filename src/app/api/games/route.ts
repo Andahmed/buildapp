@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { buildPromptGameHtml } from "@/lib/games/prompt-game";
-import { extractGameHtml, generatePromptGame } from "@/lib/games/pipeline";
+import { extractGameHtml, generatePromptGame, secureGameHtml } from "@/lib/games/pipeline";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     let pipelineAttempts = 0;
     if (body.mode === "starter") {
       // The built-in game is available only when the user explicitly chooses this action.
-      html = extractGameHtml(buildPromptGameHtml(prompt, title));
+      html = secureGameHtml(extractGameHtml(buildPromptGameHtml(prompt, title)));
       generationMode = "built-in-fallback";
     } else {
       try {
