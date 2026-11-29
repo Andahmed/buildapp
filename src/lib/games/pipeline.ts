@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب HTML5. أخرج HTML واحداً كاملاً فقط، يبدأ <!doctype html> وينتهي </html>، بلا Markdown أو شرح. كل CSS وJS inline، بلا مكتبات أو CDN أو صور أو شبكة أو تخزين محلي. اصنع لعبة قابلة للعب فعلاً داخل iframe: Canvas مع requestAnimationFrame وتصادمات، 3 مراحل فعلية مختلفة في الخلفية والعقبات والصعوبة، أعداء وزعيم نهائي، انتقال مراحل وفوز وخسارة وإعادة تشغيل. واجهة عربية RTL وHUD للصحة والنقاط والمرحلة. تحكم keyboard (keydown/keyup) ولمس (pointerdown) مع أزرار لمس كبيرة. لا تستخدم alert/prompt/confirm أو parent/top. هيّئ حالة اللاعب وكل متغيرات HUD قبل أول frame؛ لا ترسم لاعباً قبل تهيئته، وعرّف كل المتغيرات التي تعرضها. اجعل الكود صغيراً ومتيناً؛ CSS مختصر وJavaScript مختصر، وضع <body> مبكراً بعد <head> ولا تبالغ في الزخرفة. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -9,26 +9,28 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب لعبة منصات HTML5 عربية صغيرة جداً في ملف واحد (يفضل أقل من 2800 حرف). استخدم Canvas واحداً، لاعباً مستطيلاً مع جاذبية وقفز وتصادم بسيط، وثلاث مراحل عبر مصفوفة ألوان/سرعات/عوائق مختلفة: قرية النيل ثم المعبد ثم قلعة الظلال. اجمع 3 مفاتيح في كل مرحلة، وتجنب عدوين؛ المرحلة الثالثة فيها زعيم له 3 نقاط صحة ويُهزم بزر الهجوم X. أظهر الصحة والمفاتيح والنقاط والمرحلة. أزرار لمس واضحة يسار/يمين/قفز/هجوم مع pointerdown وpointerup، وتحكم أسهم/WASD/Space/X. شاشة بداية وزر بدء، انتقال تلقائي بين المراحل، فوز وخسارة وزر إعادة لعب. عرّف كل المتغيرات قبل استخدامها (بما فيها keysCount إن استعملته)، وابدأ بحالة لاعب صالحة قبل أول requestAnimationFrame. لا تستخدم تعليقات أو زخرفة أو مكتبات أو setTimeout. ابدأ بـ <!doctype html> وأنهِ بـ </html>. لا تضع فاصلة عربية أو أي ترقيم عربي خارج النصوص المقتبسة في JavaScript. أخرج HTML فقط بلا fences.
-`;
+export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#start وأزرار [data-key]. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
 
-export const GAME_CONTINUE_SYSTEM_PROMPT = `أكمل الجزء التالي من ملف HTML/JavaScript مبتور. أخرج النص الذي يأتي مباشرة بعد آخر حرف فقط؛ لا تكرر أي حرف أو سطر سابق، ولا تبدأ من جديد بـ doctype أو html أو head. لا تستخدم Markdown أو fences. أكمل التعليمة/السطر المفتوح أولاً، ثم أكمل اللعبة وأغلق script ثم body ثم html. إذا كان كل شيء مكتملاً، أخرج فقط </body></html> عند الحاجة.`;
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#start وأزرار [data-key]. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
-function appendGameContinuation(previous: string, rawPart: string): string {
-  let part = rawPart.trim().replace(/^```(?:html)?\s*/i, "").replace(/\s*```\s*$/, "");
-  const maxOverlap = Math.min(800, previous.length, part.length);
-  for (let n = maxOverlap; n >= 60; n--) {
-    if (previous.endsWith(part.slice(0, n))) {
-      part = part.slice(n);
-      break;
-    }
-  }
-  return previous + part;
+function assembleGameHtml(raw: string, title: string): string {
+  const trimmed = raw.trim().replace(/^```(?:javascript|js)?\\s*/i, "").replace(/\\s*```\\s*$/, "").trim();
+  if (/<!doctype html|<html[\\s>]/i.test(trimmed)) return extractGameHtml(trimmed);
+  const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const script = trimmed.replace(/<\\/script/gi, "<\\\\/script");
+  return [
+    "<!doctype html>",
+    '<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>' + safeTitle + '</title><style>*{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font: bold 18px system-ui;text-align:center;touch-action:none}#hud{padding:10px;display:flex;justify-content:space-around}canvas{display:block;width:min(100vw,900px);height:auto;aspect-ratio:16/9;margin:auto;background:#267d83;touch-action:none}#controls{display:flex;justify-content:space-around;gap:8px;padding:12px}button{font:bold 20px system-ui;min-width:64px;height:58px;border:2px solid #ffe19a;border-radius:14px;background:#315c61;color:#fff;touch-action:none}#overlay{position:absolute;inset:20% 8% auto;background:#172a32ee;padding:18px;border-radius:18px;z-index:2}#overlay[hidden]{display:none}</style></head>',
+    '<body><div id="hud">الصحة <span id="hp">3</span> · النقاط <span id="score">0</span> · المرحلة <span id="stage">1</span></div><canvas id="game" width="800" height="450"></canvas><div id="controls"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="jump">قفز</button><button data-key="attack">هجوم</button></div><div id="overlay"><p id="message">رحلة حارس النيل</p><button id="start">ابدأ</button></div>',
+    "<script>",
+    script,
+    "</script></body></html>",
+  ].join("\\n");
 }
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص وأخطاء وقت التشغيل حرفياً، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. تأكد أن أول frame يعمل، وكل متغير معرف، وأحداث اللمس موجودة فعلاً. لا تستخدم الفاصلة العربية خارج النصوص. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة. أصلح أخطاء وقت التشغيل أيضاً: هيّئ اللاعب قبل أول إطار، وعرّف جميع متغيرات HUD مثل keysCount، واختبر أول إطار بعد بدء اللعبة.
-طلب اللعبة:
-`;
+function extractInlineGameScript(html: string): string {
+  return html.match(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/i)?.[1] ?? "";
+}
 
 export type GameCodeCheck = { ok: boolean; errors: string[]; html: string };
 
@@ -64,6 +66,29 @@ export function extractGameHtml(raw: string): string {
 function testGeneratedGameRuntime(scriptSource: string): string[] {
   const errors: string[] = [];
   let nextFrame: unknown = null;
+  type MockElement = {
+    style: Record<string, unknown>;
+    dataset: Record<string, string>;
+    listeners: Record<string, (event?: unknown) => void>;
+    onclick?: (event?: unknown) => void;
+    innerHTML: string;
+    textContent: string;
+    value: string;
+    width: number;
+    height: number;
+    getContext: () => unknown;
+    getBoundingClientRect: () => { x: number; y: number; left: number; top: number; right: number; bottom: number; width: number; height: number };
+    addEventListener: (type: string, handler: (event?: unknown) => void) => void;
+    removeEventListener: () => void;
+    appendChild: () => void;
+    remove: () => void;
+    setAttribute: () => void;
+    getAttribute: () => null;
+    setPointerCapture: () => void;
+    focus: () => void;
+    click: () => void;
+    classList: { add: () => void; remove: () => void; toggle: () => void; contains: () => boolean };
+  };
   const context = new Proxy({
     measureText: () => ({ width: 0 }),
     createLinearGradient: () => ({ addColorStop: () => undefined }),
@@ -71,100 +96,59 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     createPattern: () => null,
     getImageData: () => ({ data: new Uint8ClampedArray(4), width: 1, height: 1 }),
   } as Record<string, unknown>, {
-    get(target, key) {
-      if (key in target) return target[key as string];
-      return () => undefined;
-    },
-    set(target, key, value) {
-      target[key as string] = value;
-      return true;
-    },
+    get(target, key) { return key in target ? target[key as string] : () => undefined; },
+    set(target, key, value) { target[key as string] = value; return true; },
   });
-  const element = () => ({
-    style: {} as Record<string, unknown>,
-    dataset: {} as Record<string, string>,
-    classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined, contains: () => false },
-    children: [] as unknown[],
-    innerHTML: "",
-    textContent: "",
-    value: "",
-    width: 800,
-    height: 600,
-    getContext: () => context,
-    getBoundingClientRect: () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600 }),
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-    appendChild: () => undefined,
-    remove: () => undefined,
-    setAttribute: () => undefined,
-    getAttribute: () => null,
-    setPointerCapture: () => undefined,
-    focus: () => undefined,
-    click: () => undefined,
-  });
-  const canvas = element();
-  const hud = element();
-  const message = element();
-  const buttons = ["ArrowLeft", "ArrowRight", "Space"].map((key) => {
-    const button = element();
-    button.dataset.k = key;
-    return button;
-  });
+  const makeElement = (): MockElement => {
+    const node = {
+      style: {}, dataset: {}, listeners: {}, innerHTML: "", textContent: "", value: "", width: 800, height: 450,
+      getContext: () => context,
+      getBoundingClientRect: () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 450, width: 800, height: 450 }),
+      addEventListener: (type: string, handler: (event?: unknown) => void) => { node.listeners[type] = handler; },
+      removeEventListener: () => undefined, appendChild: () => undefined, remove: () => undefined,
+      setAttribute: () => undefined, getAttribute: () => null, setPointerCapture: () => undefined,
+      focus: () => undefined, click: () => undefined,
+      classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined, contains: () => false },
+    } as MockElement;
+    return node;
+  };
+  const nodes: Record<string, MockElement> = {
+    game: makeElement(), hud: makeElement(), overlay: makeElement(), start: makeElement(), message: makeElement(),
+    hp: makeElement(), score: makeElement(), stage: makeElement(),
+  };
+  const buttons = ["left", "right", "jump", "attack"].map((key) => { const b = makeElement(); b.dataset.key = key; return b; });
   const documentStub = {
-    querySelector: (selector: string) => selector === "#c" || selector === "canvas" ? canvas :
-      selector === "#hud" ? hud : selector === "#msg" ? message : element(),
+    querySelector: (selector: string) => selector === "canvas" || selector === "#game" ? nodes.game :
+      selector === "#hud" ? nodes.hud : selector === "#overlay" ? nodes.overlay : selector === "#start" ? nodes.start : makeElement(),
     querySelectorAll: () => buttons,
-    getElementById: () => element(),
-    createElement: () => element(),
+    getElementById: (id: string) => nodes[id] ?? makeElement(),
+    createElement: () => makeElement(),
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
-    body: element(),
-    documentElement: element(),
+    body: makeElement(),
+    documentElement: makeElement(),
     visibilityState: "visible",
   };
+  const noop = () => undefined;
   const sandbox: Record<string, unknown> = {
-    document: documentStub,
-    innerWidth: 800,
-    innerHeight: 600,
-    onresize: null,
-    onkeydown: null,
-    onkeyup: null,
-    navigator: { userAgent: "ChatGPT Game Smoke", maxTouchPoints: 1 },
-    performance: { now: () => 0 },
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-    requestAnimationFrame: (callback: unknown) => {
-      if (typeof callback === "function") nextFrame = callback;
-      return 1;
-    },
-    cancelAnimationFrame: () => undefined,
-    setTimeout: () => 1,
-    clearTimeout: () => undefined,
-    setInterval: () => 1,
-    clearInterval: () => undefined,
+    document: documentStub, innerWidth: 800, innerHeight: 600, onresize: null, onkeydown: null, onkeyup: null,
+    navigator: { userAgent: "ChatGPT Game Smoke", maxTouchPoints: 1 }, performance: { now: () => 0 },
+    requestAnimationFrame: (callback: unknown) => { if (typeof callback === "function") nextFrame = callback; return 1; },
+    cancelAnimationFrame: noop, setTimeout: () => 1, clearTimeout: noop, setInterval: () => 1, clearInterval: noop,
+    addEventListener: noop, removeEventListener: noop,
     getComputedStyle: () => ({ getPropertyValue: () => "" }),
-    matchMedia: () => ({ matches: false, addListener: () => undefined, addEventListener: () => undefined }),
-    console: { log: () => undefined, warn: () => undefined, error: () => undefined },
-    Math,
-    Date,
-    JSON,
+    matchMedia: () => ({ matches: false, addListener: noop, addEventListener: noop }),
+    console: { log: noop, warn: noop, error: noop }, Math, Date, JSON,
   };
   sandbox.window = sandbox;
+  try { vm.runInNewContext(scriptSource, sandbox, { timeout: 700 }); }
+  catch (error) { errors.push("فشل تهيئة اللعبة: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
   try {
-    vm.runInNewContext(scriptSource, sandbox, { timeout: 700 });
-  } catch (error) {
-    errors.push("فشل تهيئة اللعبة: " + (error instanceof Error ? error.message : String(error)).slice(0, 180));
-  }
-  try {
-    const start = sandbox.start;
-    if (typeof start === "function") (start as () => void)();
-    else if (typeof sandbox.onkeydown === "function") {
-      (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: () => undefined });
-    }
+    const click = nodes.start.listeners.click ?? nodes.start.onclick;
+    if (click) click({ preventDefault: noop });
+    else if (typeof sandbox.onkeydown === "function") (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: noop });
     if (typeof nextFrame === "function") (nextFrame as () => void)();
-  } catch (error) {
-    errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180));
-  }
+  } catch (error) { errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
   return errors;
 }
 
@@ -264,21 +248,9 @@ ${planResult.text.slice(0, 1200)}`;
     const generated = await callLLM([
       { role: "system", content: GAME_SYSTEM_PROMPT },
       { role: "user", content: GAME_BUILD_TASK_PROMPT + generationUser },
-    ], { maxTokens: 1500, temperature: 0.25 });
+    ], { maxTokens: 1500, temperature: 0.2 });
     lastProvider = generated;
-    lastHtml = generated.text;
-
-    // openai-fast caps completions at 1500 tokens; continue the exact HTML tail rather than rewriting a truncated game.
-    for (let continuationAttempt = 0; continuationAttempt < 2 && !/<\/html\s*>/i.test(lastHtml); continuationAttempt++) {
-      const continuation = await callLLM([
-        { role: "system", content: GAME_CONTINUE_SYSTEM_PROMPT },
-        { role: "user", content: "أكمل الملف التالي من آخر حرف تماماً. آخر جزء من النص للسياق، لا تعِد كتابته:\n" + lastHtml.slice(-2200) },
-      ], { maxTokens: 1500, temperature: 0.15 });
-      lastProvider = continuation;
-      lastHtml = appendGameContinuation(lastHtml, continuation.text);
-      console.log("[game-continuation] part=" + (continuationAttempt + 1) + " totalChars=" + lastHtml.length + " hasHtmlEnd=" + /<\/html\s*>/i.test(lastHtml));
-    }
-
+    lastHtml = assembleGameHtml(generated.text, title);
     let checked = inspectGeneratedGame(lastHtml);
     if (checked.ok) return { html: secureGameHtml(checked.html), provider: generated.provider, model: generated.model, attempts, plan: planResult.text };
 
@@ -291,21 +263,13 @@ ${planResult.text.slice(0, 1200)}`;
     );
     for (let repairAttempt = 0; repairAttempt < 2; repairAttempt++) {
       attempts++;
+      const currentScript = extractInlineGameScript(checked.html || lastHtml);
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
-        { role: "user", content: GAME_REPAIR_TASK_PROMPT + `\n${prompt}\n\nأخطاء الفحص الآلي:\n- ${errors.join("\n- ")}\n\nالكود الحالي:\n${checked.html || lastHtml}` },
-      ], { maxTokens: 1500, temperature: 0.15 });
+        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\\nأخطاء الفحص الآلي:\\n- " + errors.join("\\n- ") + "\\n\\nالكود الحالي:\\n" + currentScript },
+      ], { maxTokens: 1500, temperature: 0.1 });
       lastProvider = repaired;
-      lastHtml = repaired.text;
-      for (let continuationAttempt = 0; continuationAttempt < 2 && !/<\/html\s*>/i.test(lastHtml); continuationAttempt++) {
-        const continuation = await callLLM([
-          { role: "system", content: GAME_CONTINUE_SYSTEM_PROMPT },
-          { role: "user", content: "أكمل الملف التالي من آخر حرف تماماً. آخر جزء من النص للسياق، لا تعِد كتابته:\n" + lastHtml.slice(-2200) },
-        ], { maxTokens: 1500, temperature: 0.15 });
-        lastProvider = continuation;
-        lastHtml = appendGameContinuation(lastHtml, continuation.text);
-        console.log("[game-continuation] repairPart=" + (continuationAttempt + 1) + " totalChars=" + lastHtml.length + " hasHtmlEnd=" + /<\/html\s*>/i.test(lastHtml));
-      }
+      lastHtml = assembleGameHtml(repaired.text, title);
       checked = inspectGeneratedGame(lastHtml);
       if (checked.ok) return { html: secureGameHtml(checked.html), provider: repaired.provider, model: repaired.model, attempts, plan: planResult.text };
       errors = checked.errors;
