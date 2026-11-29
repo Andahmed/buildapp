@@ -100,11 +100,11 @@ async function seedProviderKeys() {
   }
 }
 
-const EXTRA_HIRES = ["ريم", "هدى", "كمال"];
+const EXTRA_HIRES = ["ريم", "هدى", "كمال", "زين", "ملك"];
 
 /** تعيين الموظفين الجدد في قواعد بيانات قديمة مرة واحدة فقط (لو اتمسحوا بعدها ما يرجعوش) */
 async function addExtraHires() {
-  const meta = await db.appMeta.findUnique({ where: { key: "extraHires-v1" } });
+  const meta = await db.appMeta.findUnique({ where: { key: "extraHires-v2" } });
   if (meta) return;
   for (const e of EMPLOYEES.filter((x) => EXTRA_HIRES.includes(x.name))) {
     const exists = await db.employee.findFirst({ where: { name: e.name } });
@@ -122,8 +122,8 @@ async function addExtraHires() {
       },
     });
   }
-  await db.appMeta.upsert({ where: { key: "extraHires-v1" }, update: { value: "1" }, create: { key: "extraHires-v1", value: "1" } });
-  await db.activity.create({ data: { icon: "users", text: "انضم 3 موظفين جدد: ريم (SEO)، هدى (دعم العملاء)، كمال (تحليل البيانات)" } });
+  await db.appMeta.upsert({ where: { key: "extraHires-v2" }, update: { value: "1" }, create: { key: "extraHires-v2", value: "1" } });
+  await db.activity.create({ data: { icon: "users", text: "انضم موظفين جدد: ريم (SEO)، هدى (دعم العملاء)، كمال (تحليل البيانات)، زين (ألعاب 2D/3D)، ملك (فنانة تقنية 3D)" } });
 }
 
 export async function ensureSeeded() {
