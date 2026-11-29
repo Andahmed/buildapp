@@ -6,6 +6,7 @@
  */
 import { ROLE_SKILL_LIBRARY } from "@/lib/role-skills-library";
 import { ROLE_SKILLS_EXTRA } from "@/lib/role-skills-extra";
+import { ROLE_TECHNIQUES } from "@/lib/role-techniques";
 
 export type RolePlaybookItem = { title: string; description: string; source: string; text: string };
 
@@ -54,7 +55,7 @@ export function getRolePlaybook(name: string, role: string): RolePlaybookItem[] 
 /** نص مختصر لحقنه في سياق الوكيل أو في جلسة التدريب. */
 export function formatRolePlaybook(name: string, role: string, maxChars = 9000): string {
   const base = getRolePlaybook(name, role);
-  const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? [])];
+  const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
   const items = [...base, ...hit];
   if (!items.length) return "";
   // ميزانية متساوية لكل مرجع عشان الأخير ما يتقصش بالكامل
@@ -72,11 +73,13 @@ const SOURCE_LICENSE: Record<string, string> = {
   "VoltAgent/awesome-claude-code-subagents": "MIT",
   "CloudAI-X/threejs-skills": "MIT",
   "sickn33/agentic-awesome-skills": "MIT / CC BY 4.0",
+  "aliyun/ai-agent-handbook": "Apache-2.0",
+  "kangarooking/system-prompt-skills": "MIT",
 };
 
 /** قائمة اللي اتعلمه الموظف ومن فين (للعرض في الواجهة). */
 export function getLearningSources(name: string, role: string) {
-  const items = [...getRolePlaybook(name, role), ...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? [])];
+  const items = [...getRolePlaybook(name, role), ...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
   return items.map((i) => {
     const repo = i.source.split("/").slice(0, 2).join("/");
     return { title: i.title, repo, license: SOURCE_LICENSE[repo] ?? "MIT", path: i.source };
