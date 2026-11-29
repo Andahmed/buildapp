@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LearningCard } from "@/components/office/learning-card";
 import { OfficeMap } from "./office-map";
 import { ChatPanel, ChatTarget } from "./chat-panel";
 import { MeetingsView } from "./meetings-view";
@@ -394,6 +395,7 @@ export function OfficeApp() {
                   </div>
                 </div>
               )}
+              <LearningCard />
               <div className="rounded-2xl border border-dashed border-stone-300 bg-white/60 p-4 text-xs leading-relaxed text-stone-500">
                 <b className="text-stone-700">نصيحة:</b> من تبويب «المهام» تقدر تعطي أي مهندس مهمة حقيقية بيتنفذ فعلاً — بحث ويب، تشغيل كود، ملفات جاهزة للتحميل.
                 ومن «الشات» ارفق ملفات وصور وكلمنا عادي.
