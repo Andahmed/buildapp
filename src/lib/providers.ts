@@ -377,7 +377,7 @@ async function callLLMWithChoice(
       max_tokens: opts?.maxTokens ?? 4096,
       temperature: opts?.temperature ?? 0.7,
     }),
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) throw new Error(`${choice.provider} error ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = await res.json();
@@ -521,7 +521,7 @@ function buildAttempts(
             `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
             openAIHeaders(choice.apiKey),
             { model: choice.model, messages, max_tokens: opts?.maxTokens ?? 4096, temperature: opts?.temperature ?? 0.7 },
-            45000
+            120000
           ),
       });
     }
