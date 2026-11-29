@@ -195,6 +195,11 @@ async function runTool(
       if (!content.includes("\n") && content.includes("\\n")) {
         content = content.replace(/\\r\\n|\\n/g, "\n").replace(/\\t/g, "\t").replace(/\\"/g, '"');
       }
+      // هروب مزدوج للاقتباس فقط في ملف HTML، وذيل JSON زيادة بعد </html>
+      if (/\.html?$/i.test(name)) {
+        if (content.includes('\\"') && !/<[a-z][^>]*\s[a-z-]+="/i.test(content)) content = content.replace(/\\"/g, '"');
+        content = content.replace(/(<\/html>)\s*["}\]\s]+$/i, "$1");
+      }
       if (!content.trim()) throw new Error("write_file محتاج content");
       // ملف HTML مقطوع (الرد اتقطع بحد التوكنز) — نرفضه بدل ما نسلّم ملف مكسور
       if (/\.html?$/i.test(name) && /<html[\s>]/i.test(content) && !/<\/html>/i.test(content)) {
