@@ -14,10 +14,10 @@ export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ 
 export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#start وأزرار [data-key]. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
 function assembleGameHtml(raw: string, title: string): string {
-  const trimmed = raw.trim().replace(/^```(?:javascript|js)?\\s*/i, "").replace(/\\s*```\\s*$/, "").trim();
-  if (/<!doctype html|<html[\\s>]/i.test(trimmed)) return extractGameHtml(trimmed);
+  const trimmed = raw.trim().replace(/^```(?:javascript|js)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+  if (/<!doctype html|<html[\s>]/i.test(trimmed)) return extractGameHtml(trimmed);
   const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const script = trimmed.replace(/<\\/script/gi, "<\\\\/script");
+  const script = trimmed.replace(/<\/script/gi, "<\\/script");
   return [
     "<!doctype html>",
     '<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>' + safeTitle + '</title><style>*{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font: bold 18px system-ui;text-align:center;touch-action:none}#hud{padding:10px;display:flex;justify-content:space-around}canvas{display:block;width:min(100vw,900px);height:auto;aspect-ratio:16/9;margin:auto;background:#267d83;touch-action:none}#controls{display:flex;justify-content:space-around;gap:8px;padding:12px}button{font:bold 20px system-ui;min-width:64px;height:58px;border:2px solid #ffe19a;border-radius:14px;background:#315c61;color:#fff;touch-action:none}#overlay{position:absolute;inset:20% 8% auto;background:#172a32ee;padding:18px;border-radius:18px;z-index:2}#overlay[hidden]{display:none}</style></head>',
@@ -25,11 +25,11 @@ function assembleGameHtml(raw: string, title: string): string {
     "<script>",
     script,
     "</script></body></html>",
-  ].join("\\n");
+  ].join("\n");
 }
 
 function extractInlineGameScript(html: string): string {
-  return html.match(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/i)?.[1] ?? "";
+  return html.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/i)?.[1] ?? "";
 }
 
 export type GameCodeCheck = { ok: boolean; errors: string[]; html: string };
@@ -266,7 +266,7 @@ ${planResult.text.slice(0, 1200)}`;
       const currentScript = extractInlineGameScript(checked.html || lastHtml);
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
-        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\\nأخطاء الفحص الآلي:\\n- " + errors.join("\\n- ") + "\\n\\nالكود الحالي:\\n" + currentScript },
+        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\nأخطاء الفحص الآلي:\n- " + errors.join("\n- ") + "\n\nالكود الحالي:\n" + currentScript },
       ], { maxTokens: 1500, temperature: 0.1 });
       lastProvider = repaired;
       lastHtml = assembleGameHtml(repaired.text, title);
