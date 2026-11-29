@@ -54,7 +54,7 @@ export function getRolePlaybook(name: string, role: string): RolePlaybookItem[] 
 }
 
 /** نص مختصر لحقنه في سياق الوكيل أو في جلسة التدريب. */
-export function formatRolePlaybook(name: string, role: string, maxChars = 9000): string {
+export function formatRolePlaybook(name: string, role: string, maxChars = 5500): string {
   const base = getRolePlaybook(name, role);
   const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
   const web = ROLE_SKILLS_WEB[name] ?? [];
