@@ -5,6 +5,7 @@
  * أُضيفت على أساس حرية الاستخدام بموجب MIT مع الإبقاء على إشعار الترخيص (انظر docs/THIRD_PARTY_LICENSES.md).
  */
 import { ROLE_SKILL_LIBRARY } from "@/lib/role-skills-library";
+import { ROLE_SKILLS_EXTRA } from "@/lib/role-skills-extra";
 
 export type RolePlaybookItem = { title: string; description: string; source: string; text: string };
 
@@ -53,7 +54,7 @@ export function getRolePlaybook(name: string, role: string): RolePlaybookItem[] 
 /** نص مختصر لحقنه في سياق الوكيل أو في جلسة التدريب. */
 export function formatRolePlaybook(name: string, role: string, maxChars = 9000): string {
   const base = getRolePlaybook(name, role);
-  const hit = ROLE_SKILL_LIBRARY[name] ?? [];
+  const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? [])];
   const items = [...base, ...hit];
   if (!items.length) return "";
   // ميزانية متساوية لكل مرجع عشان الأخير ما يتقصش بالكامل
@@ -62,4 +63,22 @@ export function formatRolePlaybook(name: string, role: string, maxChars = 9000):
     .map((i) => `### ${i.title} (مرجع مفتوح المصدر: ${i.source})\n${i.description}\n${i.text}`.slice(0, per))
     .join("\n\n")
     .slice(0, maxChars);
+}
+
+const SOURCE_LICENSE: Record<string, string> = {
+  "msitarzewski/agency-agents": "MIT",
+  "jnMetaCode/agency-agents-ar": "MIT",
+  "wshobson/agents": "MIT",
+  "VoltAgent/awesome-claude-code-subagents": "MIT",
+  "CloudAI-X/threejs-skills": "MIT",
+  "sickn33/agentic-awesome-skills": "MIT / CC BY 4.0",
+};
+
+/** قائمة اللي اتعلمه الموظف ومن فين (للعرض في الواجهة). */
+export function getLearningSources(name: string, role: string) {
+  const items = [...getRolePlaybook(name, role), ...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? [])];
+  return items.map((i) => {
+    const repo = i.source.split("/").slice(0, 2).join("/");
+    return { title: i.title, repo, license: SOURCE_LICENSE[repo] ?? "MIT", path: i.source };
+  });
 }
