@@ -31,7 +31,11 @@ function extractHtml(raw: string): string {
   if (!/<html[\s>]/i.test(html) || !/<body[\s>]/i.test(html) || !/<script[\s>]/i.test(html)) {
     throw new Error("المحرك لم يرجع لعبة HTML مكتملة. جرّب وصفاً أوضح.");
   }
-  return html.slice(0, 500_000);
+  const csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'\">";
+  const secured = /http-equiv=["']Content-Security-Policy["']/i.test(html)
+    ? html
+    : html.replace(/<head(?:\s[^>]*)?>/i, (head) => head + "\n" + csp);
+  return secured.slice(0, 500_000);
 }
 
 function safeTitle(value: unknown, fallback: string): string {
