@@ -12,6 +12,7 @@ import { runPythonSandboxed } from "@/lib/pysandbox";
 import { checkPublicUrl } from "@/lib/net-guard";
 import { searchChunks } from "@/lib/rag";
 import { buildEmployeeAgentContext } from "@/lib/agent-skills";
+import { courseLessonsFor } from "@/lib/courses";
 import { listMcpTools, callMcpTool } from "@/lib/mcp-client";
 
 // ============ محرك الوكيل المفتوح — بأسلوب OpenManus ============
@@ -480,7 +481,7 @@ async function executeRun(runId: string, tmpDir: string) {
       ...recentTraining.map((t) => ({ kind: "تدريب نور", content: `${t.skill}: ${t.summary}` })),
       ...baseMemories,
     ];
-    const agentContext = buildEmployeeAgentContext(run.employee, employeeMemories, run.mission);
+    const agentContext = buildEmployeeAgentContext(run.employee, employeeMemories, run.mission) + (await courseLessonsFor(run.mission).catch(() => ""));
     await addLog(runId, "info", `تم تحميل تخصص ${run.employee.name} ومهاراته و${employeeMemories.length} ذكريات سابقة`);
 
     // ===== المرحلة 1: التخطيط =====
