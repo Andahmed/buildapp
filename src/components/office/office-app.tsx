@@ -239,6 +239,13 @@ export function OfficeApp() {
                       })}
                     </div>
                   ))}
+                  <a href="/catalog/public-apis" className="mb-3 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-3 text-right transition hover:border-emerald-300">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white"><Plug className="h-4 w-4" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-emerald-900">كتالوج Public APIs</span>
+                      <span className="block text-[10px] text-emerald-700">اكتشف خدمات وواجهات API لمشروعاتك</span>
+                    </span>
+                  </a>
                   <div className="rounded-xl border border-dashed border-stone-200 p-3">
                     <Button size="sm" onClick={() => { setMenuOpen(false); setHireOpen(true); }} className="w-full bg-emerald-600 hover:bg-emerald-700">
                       <UserPlus className="h-4 w-4" />

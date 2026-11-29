@@ -41,6 +41,8 @@ export interface ProviderChoice {
 // وبعده أضف مفتاح بنوع custom و baseUrl=http://<host>:3001/v1
 export const PROVIDER_PRESETS: Record<string, { label: string; baseUrl: string; model: string; docs: string }> = {
   openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", docs: "platform.openai.com" },
+  // Ollama OpenAI-compatible endpoint; localhost means the server container itself.
+  ollama: { label: "Ollama (محلي أو على سيرفر خاص)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5-coder:7b", docs: "ollama.com" },
   openrouter: { label: "OpenRouter (بي وصل لموديلات كتير وفيه مجانية :free)", baseUrl: "https://openrouter.ai/api/v1", model: "openrouter/auto", docs: "openrouter.ai" },
   groq: { label: "Groq (سريع ومجاني)", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", docs: "console.groq.com" },
   xai: { label: "Grok xAI (رصيد مجاني شهري — console.x.ai)", baseUrl: "https://api.x.ai/v1", model: "grok-4-fast-non-reasoning", docs: "console.x.ai" },
@@ -320,6 +322,12 @@ async function callGeminiInteractions(
   return text;
 }
 
+function openAIHeaders(apiKey: string): Record<string, string> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  return headers;
+}
+
 async function callLLMWithChoice(
   messages: LLMMessage[],
   choice: ProviderChoice,
@@ -354,14 +362,11 @@ async function callLLMWithChoice(
     return text;
   }
 
-  // OpenAI-Compatible: openai / openrouter / groq / xai / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
+  // OpenAI-Compatible: openai / ollama / openrouter / groq / xai / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
   if (!choice.baseUrl) throw new Error("المزود المخصص محتاج Base URL");
   const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${choice.apiKey}`,
-    },
+    headers: openAIHeaders(choice.apiKey),
     body: JSON.stringify({
       model: choice.model,
       messages,
@@ -510,7 +515,7 @@ function buildAttempts(
         stream: () =>
           openaiStream(
             `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
-            { "Content-Type": "application/json", Authorization: `Bearer ${choice.apiKey}` },
+            openAIHeaders(choice.apiKey),
             { model: choice.model, messages, max_tokens: opts?.maxTokens ?? 4096, temperature: opts?.temperature ?? 0.7 },
             45000
           ),
@@ -798,7 +803,7 @@ export async function callVision(
       } else {
         const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${choice.apiKey}` },
+          headers: openAIHeaders(choice.apiKey),
           body: JSON.stringify({
             model: choice.model,
             messages: [

@@ -33,6 +33,7 @@ const PRESETS: Record<string, { label: string; baseUrl: string; model: string; k
   gemini: { label: "Google Gemini", baseUrl: "https://generativelanguage.googleapis.com", model: "gemini-3.8-flash", keyHint: "AIza... أو AQ.Ab...", docsUrl: "https://aistudio.google.com/apikey" },
   openrouter: { label: "OpenRouter (موديلات كتير + مجانية :free)", baseUrl: "https://openrouter.ai/api/v1", model: "openrouter/auto", keyHint: "sk-or-...", docsUrl: "https://openrouter.ai/keys" },
   openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", keyHint: "sk-...", docsUrl: "https://platform.openai.com/api-keys" },
+  ollama: { label: "Ollama (محلي أو على سيرفر خاص)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5-coder:7b", keyHint: "اختياري — اتركه فارغاً لـ Ollama المحلي", docsUrl: "https://ollama.com" },
   metamuse: { label: "Meta Muse (Spark — مليار توكن بكود دعوة)", baseUrl: "https://api.meta.ai/v1", model: "muse-spark-1.3", keyHint: "مفتاحك من dev.meta.ai", docsUrl: "https://dev.meta.ai/docs/quickstart" },
   ashna: { label: "AshnaAI (كتالوج كبير — gpt-6/claude/GLM/DeepSeek/Kimi)", baseUrl: "https://api.ashna.ai/v1/api", model: "glm-5.3-flash", keyHint: "مفتاحك من app.ashna.ai/account/api (مجاني)", docsUrl: "https://www.ashna.ai/api-docs" },
   groq: { label: "Groq (فيه طبقة مجانية)", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", keyHint: "gsk_...", docsUrl: "https://console.groq.com/keys" },
@@ -90,7 +91,7 @@ export function KeysView() {
   }
 
   async function addKey() {
-    if (!apiKey.trim() || saving) return;
+    if ((!apiKey.trim() && provider !== "ollama") || saving) return;
     if (provider === "custom" && !baseUrl.trim()) {
       toast({ title: "المزود المخصص محتاج Base URL", variant: "destructive" });
       return;
@@ -238,7 +239,7 @@ export function KeysView() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="تسمية اختيارية... مثال: مفتاح العمل" className="max-w-[220px]" />
-          <Button onClick={addKey} disabled={!apiKey.trim() || saving} className="bg-emerald-600 hover:bg-emerald-700">
+          <Button onClick={addKey} disabled={(!apiKey.trim() && provider !== "ollama") || saving} className="bg-emerald-600 hover:bg-emerald-700">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
             اربط المفتاح
           </Button>
@@ -254,6 +255,11 @@ export function KeysView() {
             </a>
           )}
         </div>
+        {provider === "ollama" && (
+          <p className="mt-2 rounded-lg bg-sky-50 px-3 py-2 text-[11px] leading-relaxed text-sky-800 ring-1 ring-sky-200">
+            Ollama لا يحتاج API Key عند التشغيل المحلي. تأكد من تشغيل الخدمة وتنزيل الموديل (مثلاً: ollama pull qwen2.5-coder:7b). عنوان localhost يشير إلى نفس جهاز/حاوية السيرفر؛ لو BuildApp على Railway استخدم عنوان خدمة Ollama يمكن الوصول إليه من شبكة السيرفر، ولا تضع عنوان جهازك الشخصي هنا.
+          </p>
+        )}
         {provider === "gemini" && (
           <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800 ring-1 ring-amber-200">
             ملاحظة صادقة: مفتاح Gemini بيتفحص فعلياً عند الربط. لو السيرفر على منطقة جوجل مانعها هتشوف رسالة الحجب الجغرافي بوضوح — المفتاح سليم وشغال على جهازك في مصر،
