@@ -15,10 +15,35 @@ export async function POST() {
     return NextResponse.json({ error: "مفيش موظفين للتدريب" }, { status: 400 });
   }
 
+  // نور بتبني الجلسة على أداء حقيقي: آخر ملاحظات المراجعة والخطوات الفاشلة، مش تخمين
+  let evidence = "";
+  try {
+    const reviews = await db.agentLog.findMany({
+      where: { level: "review" },
+      orderBy: { createdAt: "desc" },
+      take: 12,
+      select: { text: true },
+    });
+    const fails = await db.agentStep.findMany({
+      where: { status: "failed" },
+      orderBy: { index: "desc" },
+      take: 6,
+      select: { title: true, run: { select: { employee: { select: { name: true } } } } },
+    });
+    const lines = [
+      ...reviews.map((r) => `- ${r.text.slice(0, 220)}`),
+      ...fails.map((f) => `- خطوة فشلت عند ${f.run?.employee?.name ?? "؟"}: ${f.title.slice(0, 100)}`),
+    ];
+    if (lines.length) evidence = `\nملاحظات حقيقية من شغل الفريق الأخير (ابني التدريب على نقاط الضعف دي لو فيه):\n${lines.join("\n")}`;
+  } catch {
+    // لو الجدول فاضي نكمل بالتدريب العام
+  }
+
   const names = employees.map((e) => `- ${e.name}: ${e.role}`).join("\n");
   const system = `أنت نور، مدربة الفريق التقني في ${COMPANY_NAME} — شركة برمجة. بتعمل جلسة تدريب يومية: بتختار 4 موظفين وتدرب كل واحد على سكيل جديد مفيد لشغله تحديداً (تقنيات، Git، اختبارات، أدوات AI مفتوحة المصدر).
 فريقك:
 ${names}
+${evidence}
 ردك لازم يكون JSON بس بدون أي كلام زيادة:
 [{"name":"اسم الموظف","skill":"اسم المهارة الجديدة","summary":"تمرين عملي قصير بيمسّك يطبقه (سطرين لثلاثة)"}]`;
 
