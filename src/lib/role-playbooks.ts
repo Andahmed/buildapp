@@ -75,6 +75,9 @@ const SOURCE_LICENSE: Record<string, string> = {
   "sickn33/agentic-awesome-skills": "MIT / CC BY 4.0",
   "aliyun/ai-agent-handbook": "Apache-2.0",
   "kangarooking/system-prompt-skills": "MIT",
+  "nibzard/awesome-agentic-patterns": "Apache-2.0",
+  "gotalab/cc-sdd": "MIT",
+  "zenn.dev/takotyan00": "أفكار فقط (مقال)",
 };
 
 /** قائمة اللي اتعلمه الموظف ومن فين (للعرض في الواجهة). */
