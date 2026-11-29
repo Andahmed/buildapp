@@ -58,7 +58,7 @@ export async function startTeam(mission: string, memberIds: string[]): Promise<s
         const stage = { role: r.role, name: r.name, status: "running" } as TeamState["stages"][number];
         st.stages.push(stage);
         const split = roles.map((x) => `${x.name}=${x.role}`).join("، ");
-        const m = `[فريق | دورك: ${ROLE_AR[r.role]} | تقسيم الاجتماع: ${split}] المهمة الأصلية: ${mission}\nالمطلوب منك: ${r.deliverable}\n${prevText ? `ناتج المرحلة السابقة: ${prevText.slice(0, 700)}\n` : ""}لازم تسلّم دليل (اسم ملف أو نتيجة screenshot) وما تقولش خلصت من غير دليل.`;
+        const m = `[فريق | دورك: ${ROLE_AR[r.role]} | تقسيم الاجتماع: ${split}] المهمة الأصلية: ${mission}\nالمطلوب منك: ${r.deliverable}\n${prevText ? `ناتج المرحلة السابقة: ${prevText.slice(0, 700)}\n` : ""}ممنوع التفويض: خلّي delegations فاضية، وشتغل بنفسك على دورك بس. لازم تسلّم دليل (اسم ملف أو نتيجة screenshot) وما تقولش خلصت من غير دليل.`;
         const runId = await startAgentRun(r.employeeId, m);
         stage.runId = runId;
         if (prevRunId) {
