@@ -160,11 +160,6 @@ export async function pickProvider(preferred?: string): Promise<ProviderChoice |
 
 // ============ المحركات المجانية المباشرة ============
 
-// Pollinations legacy text API: anonymous generation remains available at this endpoint.
-// Live GET /models currently advertises only openai-fast in the anonymous tier.
-const POLLINATIONS_TEXT_ENDPOINT = "https://text.pollinations.ai/openai";
-const POLLINATIONS_ANONYMOUS_MODEL = "openai-fast";
-
 // ---- بوابة حد المعدل المحلية لـ Pollinations (فكرة LiteLLM: تبريد قبل الضرب مش بعده) ----
 // Pollinations المجاني: ~1 رد كل 45 ثانية لكل IP — اتقاست فعلياً (402 FREE_LIMIT بعد طلبين متتاليين).
 // بدل ما نحرق طلب حقيقي + مهلة 45 ثانية ونكشف 402، بنسجل وقت آخر استعمال (نجاح أو رفض)،
@@ -227,11 +222,11 @@ export function estimateTokensForTest(messages: LLMMessage[]): number {
 
 async function callPollinationsText(messages: LLMMessage[], maxTokens?: number): Promise<string> {
   await pollinationsGateEnter();
-  const res = await fetch(POLLINATIONS_TEXT_ENDPOINT, {
+  const res = await fetch("https://text.pollinations.ai/openai", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: POLLINATIONS_ANONYMOUS_MODEL,
+      model: "openai-fast",
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
       max_tokens: maxTokens ?? 2048,
     }),
@@ -247,10 +242,6 @@ async function callPollinationsText(messages: LLMMessage[], maxTokens?: number):
   }
   const json = await res.json();
   const text = json?.choices?.[0]?.message?.content ?? "";
-  const choice = json?.choices?.[0] ?? {};
-  console.log(
-    `[pollinations-response] model=${json?.model ?? POLLINATIONS_ANONYMOUS_MODEL} finish_reason=${choice.finish_reason ?? "unknown"} chars=${text.length} usage=${JSON.stringify(json?.usage ?? null)}`
-  );
   if (!text.trim()) throw new Error("pollinations رد فاضي");
   return text;
 }
@@ -546,17 +537,8 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }
       );
     }
   }
-  // الترتيب هنا يبدأ بمسار Pollinations المجهول المؤكد؛ Z.ai يبقى احتياطياً إذا كان إعداد السيرفر متاحاً.
-  if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.pollinations) {
-    attempts.push({
-      name: "pollinations",
-      model: POLLINATIONS_ANONYMOUS_MODEL,
-      keyId: null,
-      // Non-streaming response exposes finish_reason, so truncation is diagnosable.
-      canStream: false,
-      run: () => callPollinationsText(messages, opts?.maxTokens),
-    });
-  }
+  // الترتيب: المحرك المدمج GLM الأول (أقوى والتزاماً بالتعليمات وبدون حد معدل)،
+  // وPollinations احتياطي بعده — كان الأول وبيسبب اختراق وخلط لهجات في برومبتات الشركة
   if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.zai) {
     attempts.push({
       name: "zai",
@@ -564,6 +546,31 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }
       keyId: null,
       canStream: false,
       run: () => callZAIText(messages, opts?.maxTokens),
+    });
+  }
+  if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.pollinations) {
+    attempts.push({
+      name: "pollinations",
+      model: "openai-fast",
+      keyId: null,
+      canStream: true,
+      run: () => callPollinationsText(messages, opts?.maxTokens),
+      stream: async function* () {
+        await pollinationsGateEnter(); // انتظر نافذة الـ IP قبل مرحلة pipeline التالية
+        let marked = false;
+        for await (const d of openaiStream(
+          "https://text.pollinations.ai/openai",
+          { "Content-Type": "application/json" },
+          { model: "openai-fast", messages: messages.map((m) => ({ role: m.role, content: m.content })), max_tokens: opts?.maxTokens ?? 2048 },
+          45000
+        )) {
+          if (!marked) {
+            marked = true;
+            pollinationsMarkConsumed(); // أول chunk = الطلب اتقبل ووصل — النافذة اتحرقت
+          }
+          yield d;
+        }
+      },
     });
   }
   return attempts;
