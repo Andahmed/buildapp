@@ -21,3 +21,12 @@ Condensed excerpts of subagent definitions (react-specialist, typescript-pro, ne
 
 ## VoltAgent/awesome-claude-code-subagents (MIT)
 Condensed excerpts of subagent definitions (react-specialist, typescript-pro, nextjs-developer, backend-developer, api-designer, postgres-pro, mobile-developer, flutter-expert, devops-engineer, security-engineer, sre-engineer, qa-expert, test-automator, architect-reviewer, code-reviewer, debugger, llm-architect, ai-engineer, game-developer, javascript-pro, performance-engineer, ui-designer, python-pro) from https://github.com/VoltAgent/awesome-claude-code-subagents (MIT License, see the LICENSE file of that repository), each tagged with its source path in `ROLE_SKILL_LIBRARY`.
+
+## sickn33/agentic-awesome-skills (MIT code, CC BY 4.0 content)
+Excerpts of 39 skills in `src/lib/role-skills-extra.ts` from https://github.com/sickn33/agentic-awesome-skills (code MIT, written content CC BY 4.0, see LICENSE and LICENSE-CONTENT of that repository). Only skills marked as community or self sourced were used; skills copied from other upstream repositories, and offensive-security skills, were left out. Attribution: sickn33 and contributors.
+
+## QwenLM/Qwen-Agent (Apache-2.0)
+Only ideas (tool-call then verify, plan revision, memory summarising, retrieval before guessing) are paraphrased in the shared agent rules in `src/lib/agent-skills.ts`. No code was copied.
+
+## Reviewed, not merged
+VoltAgent/awesome-agent-skills (MIT, a link list only), jnMetaCode/agency-agents-zh and sscodeai/agency-agents-ja (MIT, translations of the same roles; Chinese/Japanese text conflicts with the Arabic-only rule), sarvamai/skills (Apache-2.0, Indic speech and translation), ankitjh4/indic-ai-skills (MIT, Indian consumer apps).
