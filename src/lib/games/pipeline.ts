@@ -101,7 +101,7 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
   return { ok: errors.length === 0, errors, html };
 }
 
-function secureGameHtml(html: string): string {
+export function secureGameHtml(html: string): string {
   const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'; object-src \'none\'; frame-src \'none\'">';
   const secured = /http-equiv=["']Content-Security-Policy["']/i.test(html)
     ? html
