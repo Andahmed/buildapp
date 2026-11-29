@@ -7,6 +7,7 @@
 import { ROLE_SKILL_LIBRARY } from "@/lib/role-skills-library";
 import { ROLE_SKILLS_EXTRA } from "@/lib/role-skills-extra";
 import { ROLE_TECHNIQUES } from "@/lib/role-techniques";
+import { ROLE_SKILLS_WEB } from "@/lib/role-skills-web";
 
 export type RolePlaybookItem = { title: string; description: string; source: string; text: string };
 
@@ -56,12 +57,14 @@ export function getRolePlaybook(name: string, role: string): RolePlaybookItem[] 
 export function formatRolePlaybook(name: string, role: string, maxChars = 9000): string {
   const base = getRolePlaybook(name, role);
   const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
-  const items = [...base, ...hit];
+  const web = ROLE_SKILLS_WEB[name] ?? [];
+  const items = [...base, ...hit, ...web];
   if (!items.length) return "";
-  // ميزانية متساوية لكل مرجع عشان الأخير ما يتقصش بالكامل
-  const per = Math.max(500, Math.floor(maxChars / items.length));
+  // ميزانية لكل مرجع عشان الأخير ما يتقصش بالكامل؛ مهارات الألعاب والتصحيح (web) وزنها ضعف
+  const weights = items.map((i) => (web.includes(i) ? 2 : 1));
+  const totalW = weights.reduce((a, b) => a + b, 0);
   return items
-    .map((i) => `### ${i.title} (مرجع مفتوح المصدر: ${i.source})\n${i.description}\n${i.text}`.slice(0, per))
+    .map((i, k) => `### ${i.title} (مرجع مفتوح المصدر: ${i.source})\n${i.description}\n${i.text}`.slice(0, Math.max(500, Math.floor((maxChars * weights[k]) / totalW))))
     .join("\n\n")
     .slice(0, maxChars);
 }
@@ -77,12 +80,14 @@ const SOURCE_LICENSE: Record<string, string> = {
   "kangarooking/system-prompt-skills": "MIT",
   "nibzard/awesome-agentic-patterns": "Apache-2.0",
   "gotalab/cc-sdd": "MIT",
+  "gamedev-skills/awesome-gamedev-agent-skills": "Apache-2.0",
+  "obra/superpowers": "MIT",
   "zenn.dev/takotyan00": "أفكار فقط (مقال)",
 };
 
 /** قائمة اللي اتعلمه الموظف ومن فين (للعرض في الواجهة). */
 export function getLearningSources(name: string, role: string) {
-  const items = [...getRolePlaybook(name, role), ...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
+  const items = [...getRolePlaybook(name, role), ...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? []), ...(ROLE_SKILLS_WEB[name] ?? [])];
   return items.map((i) => {
     const repo = i.source.split("/").slice(0, 2).join("/");
     return { title: i.title, repo, license: SOURCE_LICENSE[repo] ?? "MIT", path: i.source };
