@@ -146,7 +146,7 @@ model WorkspaceFile {
 // مفاتيح مزودين الذكاء الاصطناعي — BYOK (متخزنة مشفرة AES-256-GCM)
 model ProviderKey {
   id        String   @id @default(cuid())
-  provider  String // openai | openrouter | groq | xai | cerebras | sambanova | cloudflare | huggingface | deepseek | gemini | anthropic | mistral | siliconflow | moonshot | zhipu | custom
+  provider  String // ollama | openai | openrouter | groq | xai | cerebras | sambanova | cloudflare | huggingface | deepseek | gemini | anthropic | mistral | siliconflow | moonshot | zhipu | custom
   label     String   @default("")
   apiKey    String // مشفرة — مبتتخزنش نص صريح أبداً
   baseUrl   String   @default("")
@@ -182,4 +182,29 @@ model FileChunk {
 model AppMeta {
   key   String @id
   value String
+}
+
+ 
+// ===== استوديو الألعاب =====
+model GameProject {
+  id        String        @id @default(cuid())
+  title     String
+  prompt    String
+  html      String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  versions  GameVersion[]
+}
+
+model GameVersion {
+  id        String      @id @default(cuid())
+  projectId String
+  project   GameProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version   Int
+  prompt    String
+  html      String
+  createdAt DateTime    @default(now())
+
+  @@unique([projectId, version])
+  @@index([projectId])
 }

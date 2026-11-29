@@ -35,3 +35,11 @@
 | المكتبة | الرخصة | استخدامها عندنا |
 |---|---|---|
 | Capacitor (@capacitor/core, @capacitor/cli, @capacitor/android) | MIT | غلاف APK أصلي (WebView) حوالين نسخة الـ PWA المنشورة على HTTPS — الإعداد في capacitor.config.ts والبناء السحابي في .github/workflows/apk.yml |
+
+
+## Reviewed references added in the integration branch (no source copied)
+
+- Scrapling (D4Vinci/Scrapling): optional isolated worker; BSD-3-Clause.
+- Public APIs (public-apis/public-apis): catalog source; MIT; each API provider has separate terms.
+- Awesome LLM Apps (Shubhamsaboo/awesome-llm-apps): reviewed as reference material only; no source code or bundled example was copied.
+- MCP Streamable HTTP client: a small first-party protocol adapter; no MCP SDK source was copied.

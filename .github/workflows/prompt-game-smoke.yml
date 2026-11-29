@@ -1,0 +1,39 @@
+name: Prompt-to-Game live smoke test
+
+on:
+  push:
+    branches:
+      - feat/ollama-scrapling-public-apis-mcp
+
+permissions:
+  contents: read
+
+jobs:
+  prompt-game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_ENV: test
+      DATABASE_URL: file:./db/prompt-game-smoke.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate isolated Prisma client and SQLite schema
+        run: |
+          mkdir -p db artifacts
+          bunx prisma generate
+          bunx prisma db push
+      - name: Run the real BuildApp Prompt-to-Game pipeline
+        run: bun run scripts/prompt-game-smoke.ts
+      - name: Upload prompt, result metadata, and generated HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-game-smoke-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
