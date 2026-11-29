@@ -1,3 +1,4 @@
+// @ts-expect-error Bun exposes this built-in module at test runtime; it is not part of the app type environment.
 import { describe, expect, test } from "bun:test";
 import { buildPromptGameHtml } from "../src/lib/games/prompt-game";
 
