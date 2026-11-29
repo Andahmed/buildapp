@@ -450,7 +450,13 @@ async function executeRun(runId: string, tmpDir: string) {
     if (!run) return;
 
     // تحميل ملف مهارات الموظف وذاكرته قبل التخطيط والتنفيذ.
-    const employeeMemories = await db.employeeMemory.findMany({ where: { employeeId: run.employeeId }, orderBy: { createdAt: "desc" }, take: 6 }).catch(() => []);
+    const baseMemories = await db.employeeMemory.findMany({ where: { employeeId: run.employeeId }, orderBy: { createdAt: "desc" }, take: 8 }).catch(() => []);
+    // تدريب نور الأخير بيدخل في سياق التنفيذ فعلاً — التدريب يأثر على الشغل مش بس بيتسجل
+    const recentTraining = await db.training.findMany({ where: { employeeId: run.employeeId }, orderBy: { createdAt: "desc" }, take: 3 }).catch(() => []);
+    const employeeMemories = [
+      ...recentTraining.map((t) => ({ kind: "تدريب نور", content: `${t.skill}: ${t.summary}` })),
+      ...baseMemories,
+    ];
     const agentContext = buildEmployeeAgentContext(run.employee, employeeMemories);
     await addLog(runId, "info", `تم تحميل تخصص ${run.employee.name} ومهاراته و${employeeMemories.length} ذكريات سابقة`);
 
