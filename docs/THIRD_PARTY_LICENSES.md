@@ -15,3 +15,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## CloudAI-X/threejs-skills (MIT)
 Three.js skill excerpts (fundamentals, interaction, lighting, animation, materials, shaders, geometry, textures, performance) from https://github.com/CloudAI-X/threejs-skills (Copyright (c) 2026 CloudAI-X, MIT License, see the LICENSE file of that repository). Each excerpt in `ROLE_SKILL_LIBRARY` is tagged with its source path.
 Not used (no license found): PlayableIntelligence/game-creator, openai/plugins phaser-2d-game, Yakoub-ai/phaser4-gamedev.
+
+## VoltAgent/awesome-claude-code-subagents (MIT)
+Condensed excerpts of subagent definitions (react-specialist, typescript-pro, nextjs-developer, backend-developer, api-designer, postgres-pro, mobile-developer, flutter-expert, devops-engineer, security-engineer, sre-engineer, qa-expert, test-automator, architect-reviewer, code-reviewer, debugger, llm-architect, ai-engineer, game-developer, javascript-pro, performance-engineer, ui-designer, python-pro) from https://github.com/VoltAgent/awesome-claude-code-subagents (MIT License, see the LICENSE file of that repository), each tagged with its source path in `ROLE_SKILL_LIBRARY`.
+
+## VoltAgent/awesome-claude-code-subagents (MIT)
+Condensed excerpts of subagent definitions (react-specialist, typescript-pro, nextjs-developer, backend-developer, api-designer, postgres-pro, mobile-developer, flutter-expert, devops-engineer, security-engineer, sre-engineer, qa-expert, test-automator, architect-reviewer, code-reviewer, debugger, llm-architect, ai-engineer, game-developer, javascript-pro, performance-engineer, ui-designer, python-pro) from https://github.com/VoltAgent/awesome-claude-code-subagents (MIT License, see the LICENSE file of that repository), each tagged with its source path in `ROLE_SKILL_LIBRARY`.
