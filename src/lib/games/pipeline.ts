@@ -184,7 +184,7 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
   }
   if (scripts.length && errors.length === 0) {
     const allScript = scripts.join("\n");
-    if (!/keys\\.left|keys\\[["\x27]left["\x27]\\]/i.test(allScript) || !/keys\\.right|keys\\[["\x27]right["\x27]\\]/i.test(allScript)) {
+    if (!/keys\.left|keys\[['"]left['"]\]/i.test(allScript) || !/keys\.right|keys\[['"]right['"]\]/i.test(allScript)) {
       errors.push("أزرار اللمس لليسار واليمين غير مرتبطة فعلياً بحركة اللاعب (يجب قراءة keys.left وkeys.right).");
     }
     errors.push(...testGeneratedGameRuntime(allScript));
