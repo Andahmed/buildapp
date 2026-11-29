@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -11,9 +11,9 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#start وأزرار [data-key]. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
+export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#start وأزرار [data-key]. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
 function assembleGameHtml(raw: string, title: string): string {
   const trimmed = raw.trim().replace(/^```(?:javascript|js)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
@@ -70,6 +70,8 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
   let nextFrame: unknown = null;
   type MockElement = {
     style: Record<string, unknown>;
+    isConnected: boolean;
+    children: unknown[];
     dataset: Record<string, string>;
     listeners: Record<string, (event?: unknown) => void>;
     onclick?: (event?: unknown) => void;
@@ -103,7 +105,7 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
   });
   const makeElement = (): MockElement => {
     const node = {
-      style: {}, dataset: {}, listeners: {}, innerHTML: "", textContent: "", value: "", width: 800, height: 450,
+      style: {}, isConnected: true, children: [], dataset: {}, listeners: {}, innerHTML: "", textContent: "", value: "", width: 800, height: 450,
       getContext: () => context,
       getBoundingClientRect: () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 450, width: 800, height: 450 }),
       addEventListener: (type: string, handler: (event?: unknown) => void) => { node.listeners[type] = handler; },
@@ -119,10 +121,12 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     hp: makeElement(), score: makeElement(), stage: makeElement(),
   };
   const buttons = ["left", "right", "jump", "attack"].map((key) => { const b = makeElement(); b.dataset.key = key; return b; });
+  Object.defineProperty(nodes.overlay, "textContent", { configurable: true, get: () => "", set: () => { nodes.start.isConnected = false; } });
+  Object.defineProperty(nodes.overlay, "innerHTML", { configurable: true, get: () => "", set: () => { nodes.start.isConnected = false; } });
   (context as Record<string, unknown>).canvas = nodes.game;
   const documentStub = {
     querySelector: (selector: string) => selector === "canvas" || selector === "#game" ? nodes.game :
-      selector === "#hud" ? nodes.hud : selector === "#overlay" ? nodes.overlay : selector === "#start" ? nodes.start : makeElement(),
+      selector === "#hud" ? nodes.hud : selector === "#overlay" ? nodes.overlay : selector === "#start" ? nodes.start : selector === "#message" ? nodes.message : makeElement(),
     querySelectorAll: () => buttons,
     getElementById: (id: string) => nodes[id] ?? makeElement(),
     createElement: () => makeElement(),
@@ -147,8 +151,9 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
   try { vm.runInNewContext(scriptSource, sandbox, { timeout: 700 }); }
   catch (error) { errors.push("فشل تهيئة اللعبة: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
   try {
+    if (!nodes.start.isConnected) errors.push("تم حذف زر البدء/إعادة اللعب من DOM عند تحديث شاشة البداية.");
     const click = nodes.start.listeners.click ?? nodes.start.onclick;
-    if (click) click({ preventDefault: noop });
+    if (nodes.start.isConnected && click) click({ preventDefault: noop });
     else if (typeof sandbox.onkeydown === "function") (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: noop });
     if (typeof nextFrame === "function") (nextFrame as () => void)();
   } catch (error) { errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
