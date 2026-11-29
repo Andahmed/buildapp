@@ -247,6 +247,10 @@ async function callPollinationsText(messages: LLMMessage[], maxTokens?: number):
   }
   const json = await res.json();
   const text = json?.choices?.[0]?.message?.content ?? "";
+  const choice = json?.choices?.[0] ?? {};
+  console.log(
+    `[pollinations-response] model=${json?.model ?? POLLINATIONS_ANONYMOUS_MODEL} finish_reason=${choice.finish_reason ?? "unknown"} chars=${text.length} usage=${JSON.stringify(json?.usage ?? null)}`
+  );
   if (!text.trim()) throw new Error("pollinations رد فاضي");
   return text;
 }
@@ -548,24 +552,9 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }
       name: "pollinations",
       model: POLLINATIONS_ANONYMOUS_MODEL,
       keyId: null,
-      canStream: true,
+      // Non-streaming response exposes finish_reason, so truncation is diagnosable.
+      canStream: false,
       run: () => callPollinationsText(messages, opts?.maxTokens),
-      stream: async function* () {
-        await pollinationsGateEnter(); // انتظر نافذة الـ IP قبل مرحلة pipeline التالية
-        let marked = false;
-        for await (const d of openaiStream(
-          POLLINATIONS_TEXT_ENDPOINT,
-          { "Content-Type": "application/json" },
-          { model: POLLINATIONS_ANONYMOUS_MODEL, messages: messages.map((m) => ({ role: m.role, content: m.content })), max_tokens: opts?.maxTokens ?? 2048 },
-          45000
-        )) {
-          if (!marked) {
-            marked = true;
-            pollinationsMarkConsumed(); // أول chunk = الطلب اتقبل ووصل — النافذة اتحرقت
-          }
-          yield d;
-        }
-      },
     });
   }
   if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.zai) {
