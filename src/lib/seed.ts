@@ -100,6 +100,32 @@ async function seedProviderKeys() {
   }
 }
 
+const EXTRA_HIRES = ["ريم", "هدى", "كمال"];
+
+/** تعيين الموظفين الجدد في قواعد بيانات قديمة مرة واحدة فقط (لو اتمسحوا بعدها ما يرجعوش) */
+async function addExtraHires() {
+  const meta = await db.appMeta.findUnique({ where: { key: "extraHires-v1" } });
+  if (meta) return;
+  for (const e of EMPLOYEES.filter((x) => EXTRA_HIRES.includes(x.name))) {
+    const exists = await db.employee.findFirst({ where: { name: e.name } });
+    if (exists) continue;
+    await db.employee.create({
+      data: {
+        name: e.name, role: e.role, dept: e.dept, gender: e.gender, skin: e.skin, hair: e.hair, shirt: e.shirt,
+        personality: e.personality,
+        systemPrompt: buildSystemPrompt({
+          name: e.name, role: e.role, dept: e.dept, personality: e.personality, skills: e.skills, tools: e.tools,
+          systemPrompt: e.systemPrompt,
+          toolNames: e.tools.map((t) => TOOLS_SEED.find((x) => x.id === t)?.name ?? t).join("، "),
+        }),
+        skills: JSON.stringify(e.skills), tools: JSON.stringify(e.tools), x: e.x, y: e.y,
+      },
+    });
+  }
+  await db.appMeta.upsert({ where: { key: "extraHires-v1" }, update: { value: "1" }, create: { key: "extraHires-v1", value: "1" } });
+  await db.activity.create({ data: { icon: "users", text: "انضم 3 موظفين جدد: ريم (SEO)، هدى (دعم العملاء)، كمال (تحليل البيانات)" } });
+}
+
 export async function ensureSeeded() {
   if (seeded) return;
   const count = await db.employee.count();
@@ -133,6 +159,7 @@ export async function ensureSeeded() {
       });
     }
   }
+  if (count > 0) await addExtraHires();
   const toolCount = await db.tool.count();
   if (toolCount === 0) {
     for (const t of TOOLS_SEED) {
