@@ -28,11 +28,12 @@ function parseList(value: string): string[] {
 
 export function buildEmployeeAgentContext(
   employee: EmployeeProfile,
-  memories: { kind: string; content: string }[]
+  memories: { kind: string; content: string }[],
+  mission = ""
 ): string {
   const skills = parseList(employee.skills);
   const tools = parseList(employee.tools);
-  const playbook = formatRolePlaybook(employee.name, employee.role);
+  const playbook = formatRolePlaybook(employee.name, employee.role, 5500, mission);
   const memoryText = memories.length
     ? memories.map((m, i) => `${i + 1}. [${m.kind}] ${m.content.slice(0, 500)}`).join("\n")
     : "لا توجد ذكريات سابقة مرتبطة حتى الآن.";
