@@ -183,7 +183,7 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     }
   }
   if (scripts.length && errors.length === 0) {
-    errors.push(...testGeneratedGameRuntime(scripts.join("\\n")));
+    errors.push(...testGeneratedGameRuntime(scripts.join("\n")));
   }
 
   if (!/requestAnimationFrame|setInterval|setTimeout\s*\(/i.test(html)) errors.push("لا توجد حلقة لعب/تحديث مستمرة.");
