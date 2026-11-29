@@ -6,81 +6,100 @@ import { callLLM } from "@/lib/providers";
 import { COMPANY_NAME } from "@/lib/employees";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 300;
 
-// جلسة تدريب يومية — نور تدرب الفريق
+type Emp = Awaited<ReturnType<typeof db.employee.findMany>>[number];
+
+const DEPT_FIELD: Record<string, string> = {
+  tech: "البرمجة والهندسة",
+  design: "التصميم وتجربة المستخدم",
+  marketing: "التسويق والمحتوى",
+  finance: "المالية والمحاسبة",
+  hr: "الموارد البشرية",
+  management: "الإدارة والقيادة",
+};
+
+// تدريب مخصص لكل موظف حسب مجاله: أدائه هو، مهاراته هو، وتدريبه السابق هو
+async function trainOne(emp: Emp): Promise<{ skill: string; summary: string } | null> {
+  let skills: string[] = [];
+  try { skills = JSON.parse(emp.skills || "[]"); } catch { /* تجاهل */ }
+  const past = await db.training.findMany({
+    where: { employeeId: emp.id },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+    select: { skill: true },
+  });
+  let evidence = "";
+  try {
+    const reviews = await db.agentLog.findMany({
+      where: { level: "review", run: { employeeId: emp.id } },
+      orderBy: { createdAt: "desc" },
+      take: 4,
+      select: { text: true },
+    });
+    const fails = await db.agentStep.findMany({
+      where: { status: "failed", run: { employeeId: emp.id } },
+      orderBy: { index: "desc" },
+      take: 3,
+      select: { title: true },
+    });
+    const lines = [
+      ...reviews.map((r) => `- ملاحظة مراجعة: ${r.text.slice(0, 200)}`),
+      ...fails.map((f) => `- خطوة فشلت: ${f.title.slice(0, 100)}`),
+    ];
+    if (lines.length) evidence = `\nشغله الفعلي الأخير (ركز على نقاط ضعفه هو):\n${lines.join("\n")}`;
+  } catch { /* مفيش سجل بعد */ }
+
+  const field = DEPT_FIELD[emp.dept] || emp.dept;
+  const system = `أنت نور، مدربة في ${COMPANY_NAME}. بتدربي موظف واحد بس: ${emp.name}، وظيفته: ${emp.role}، مجاله: ${field}.
+التدريب لازم يكون في مجال ${emp.role} تحديداً وبأدوات وممارسات شغله اليومي، مش مهارة عامة ولا تقنية لا تخص دوره.
+مهاراته الحالية: ${skills.join("، ") || "—"}.
+مهارات اتدرب عليها قبل كده (متكررهاش): ${past.map((p) => p.skill).join("، ") || "—"}.${evidence}
+ردك JSON بس بدون أي كلام زيادة:
+{"skill":"اسم المهارة الجديدة","summary":"تمرين عملي قصير من شغل ${emp.role} (سطرين لثلاثة)"}`;
+
+  let raw: string;
+  try {
+    raw = (await callLLM([{ role: "system", content: system }, { role: "user", content: `جهزي تدريب اليوم لـ ${emp.name}.` }])).text;
+  } catch {
+    return null;
+  }
+  const parsed = extractJSON<{ skill: string; summary: string }>(raw);
+  if (!parsed || !parsed.skill?.trim()) return null;
+  return { skill: parsed.skill.slice(0, 80), summary: (parsed.summary || "").slice(0, 500) };
+}
+
+// جلسة تدريب يومية — نور تدرب كل موظف في مجاله
 export async function POST() {
   await ensureSeeded();
-  const employees = await db.employee.findMany({ orderBy: { createdAt: "asc" } });
+  const all = await db.employee.findMany({ orderBy: { createdAt: "asc" } });
+  const employees = all.filter((e) => !/مدرب/.test(e.role));
   if (employees.length === 0) {
     return NextResponse.json({ error: "مفيش موظفين للتدريب" }, { status: 400 });
   }
 
-  // نور بتبني الجلسة على أداء حقيقي: آخر ملاحظات المراجعة والخطوات الفاشلة، مش تخمين
-  let evidence = "";
-  try {
-    const reviews = await db.agentLog.findMany({
-      where: { level: "review" },
-      orderBy: { createdAt: "desc" },
-      take: 12,
-      select: { text: true },
-    });
-    const fails = await db.agentStep.findMany({
-      where: { status: "failed" },
-      orderBy: { index: "desc" },
-      take: 6,
-      select: { title: true, run: { select: { employee: { select: { name: true } } } } },
-    });
-    const lines = [
-      ...reviews.map((r) => `- ${r.text.slice(0, 220)}`),
-      ...fails.map((f) => `- خطوة فشلت عند ${f.run?.employee?.name ?? "؟"}: ${f.title.slice(0, 100)}`),
-    ];
-    if (lines.length) evidence = `\nملاحظات حقيقية من شغل الفريق الأخير (ابني التدريب على نقاط الضعف دي لو فيه):\n${lines.join("\n")}`;
-  } catch {
-    // لو الجدول فاضي نكمل بالتدريب العام
+  // الأقدم تدريباً الأول، عشان الكل ياخد دوره
+  const last = await db.training.groupBy({ by: ["employeeId"], _max: { createdAt: true } });
+  const lastMap = new Map(last.map((l) => [l.employeeId, l._max.createdAt?.getTime() ?? 0]));
+  const picked = [...employees].sort((a, b) => (lastMap.get(a.id) ?? 0) - (lastMap.get(b.id) ?? 0)).slice(0, 4);
+
+  const results = await Promise.all(picked.map(async (e) => ({ emp: e, t: await trainOne(e) })));
+
+  const created: { employeeName: string; skill: string; summary: string }[] = [];
+  for (const { emp, t } of results) {
+    if (!t) continue;
+    await db.training.create({ data: { employeeId: emp.id, skill: t.skill, summary: t.summary } });
+    created.push({ employeeName: emp.name, skill: t.skill, summary: t.summary });
   }
-
-  const names = employees.map((e) => `- ${e.name}: ${e.role}`).join("\n");
-  const system = `أنت نور، مدربة الفريق التقني في ${COMPANY_NAME} — شركة برمجة. بتعمل جلسة تدريب يومية: بتختار 4 موظفين وتدرب كل واحد على سكيل جديد مفيد لشغله تحديداً (تقنيات، Git، اختبارات، أدوات AI مفتوحة المصدر).
-فريقك:
-${names}
-${evidence}
-ردك لازم يكون JSON بس بدون أي كلام زيادة:
-[{"name":"اسم الموظف","skill":"اسم المهارة الجديدة","summary":"تمرين عملي قصير بيمسّك يطبقه (سطرين لثلاثة)"}]`;
-
-  let raw: string;
-  try {
-    raw = (await callLLM([{ role: "system", content: system }, { role: "user", content: "اعمل جلسة تدريب النهاردة للفريق." }])).text;
-  } catch {
+  if (created.length === 0) {
     return NextResponse.json({ error: "نور مش قادرة تجهز الجلسة، جرب تاني" }, { status: 502 });
   }
 
-  const parsed = extractJSON<{ name: string; skill: string; summary: string }[]>(raw);
-  if (!Array.isArray(parsed) || parsed.length === 0) {
-    return NextResponse.json({ error: "تعذر تجهيز الجلسة — جرب تاني" }, { status: 422 });
-  }
-
-  const created: { employeeName: string; skill: string; summary: string }[] = [];
-  for (const item of parsed.slice(0, 5)) {
-    const emp = employees.find((e) => e.name === item.name);
-    if (!emp || !item.skill?.trim()) continue;
-    await db.training.create({
-      data: {
-        employeeId: emp.id,
-        skill: item.skill.slice(0, 80),
-        summary: (item.summary || "").slice(0, 500),
-      },
-    });
-    created.push({ employeeName: emp.name, skill: item.skill, summary: item.summary || "" });
-  }
-
-  if (created.length) {
-    await db.activity.create({
-      data: {
-        icon: "graduation",
-        text: `نور عقدت جلسة تدريب: ${created.map((c) => `${c.employeeName} (${c.skill})`).join("، ")}`,
-      },
-    });
-  }
-
+  await db.activity.create({
+    data: {
+      icon: "graduation",
+      text: `نور عقدت جلسة تدريب: ${created.map((c) => `${c.employeeName} (${c.skill})`).join("، ")}`,
+    },
+  });
   return NextResponse.json({ trainings: created });
 }
