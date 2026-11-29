@@ -211,7 +211,7 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     }
     if (!/overlay\.style\.display\s*=\s*["\x27]none["\x27]/i.test(allScript)) errors.push("يجب إخفاء شاشة البداية عبر overlay.style.display=none عند البدء.");
     if (!/overlay\.style\.display\s*=\s*["\x27](?:block|grid)["\x27]/i.test(allScript)) errors.push("يجب إظهار شاشة النهاية عبر overlay.style.display=block عند الفوز أو الخسارة.");
-    if (!/\.fillRect\\s*\\(\\s*p\\.x\\s*,\\s*p\\.y\\s*,\\s*p\\.w\\s*,\\s*p\\.h\\s*\\)/i.test(allScript)) errors.push("اللاعب غير مرسوم على Canvas؛ يجب رسم p باستخدام fillRect(p.x,p.y,p.w,p.h).");
+    if (!/\.fillRect\s*\(\s*p\.x\s*,\s*p\.y\s*,\s*p\.w\s*,\s*p\.h\s*\)/i.test(allScript)) errors.push("اللاعب غير مرسوم على Canvas؛ يجب رسم p باستخدام fillRect(p.x,p.y,p.w,p.h).");
     errors.push(...testGeneratedGameRuntime(allScript));
   }
 
