@@ -61,7 +61,10 @@ jobs:
       - name: TypeScript check
         run: bunx tsc --noEmit
 
-      - name: Test prompt-to-game fallback\n        run: bun test tests/prompt-game.test.ts\n\n      - name: Validate Scrapling worker Python syntax
+      - name: Test prompt-to-game fallback
+        run: bun test tests/prompt-game.test.ts
+
+      - name: Validate Scrapling worker Python syntax
         run: python -m py_compile services/scrapling/main.py
 
       - name: Validate Scrapling MCP entrypoint
