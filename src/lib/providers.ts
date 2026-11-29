@@ -41,8 +41,12 @@ export interface ProviderChoice {
 // وبعده أضف مفتاح بنوع custom و baseUrl=http://<host>:3001/v1
 export const PROVIDER_PRESETS: Record<string, { label: string; baseUrl: string; model: string; docs: string }> = {
   openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", docs: "platform.openai.com" },
-  // Ollama OpenAI-compatible endpoint; localhost means the server container itself.
-  ollama: { label: "Ollama (محلي أو على سيرفر خاص)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5-coder:7b", docs: "ollama.com" },
+  // Ollama (ollama/ollama — رقم 8 من فيديو «10 مستودعات GitHub» بتجمّع 178K نجمة):
+  // نماذج مفتوحة (Llama/Mistral/DeepSeek/Qwen) شغالة على جهازك أو سيرفرك — بدون رسوم API وبدون حدود للاستخدام.
+  // التركيب محلياً: curl -fsSL https://ollama.com/install.sh | sh ثم ollama pull llama3.1
+  // الـ API متوافق مع OpenAI على http://localhost:11434/v1 — مفتاح أي نص («ollama» مثلاً) لأن Ollama بيتجاهل الـ Authorization header.
+  // على Railway: اعمل خدمة Ollama بصورة ollama/ollama في نفس المشروع، واربطها بنفس الشبكة، وظبط baseUrl=http://<اسم-الخدمة>:11434/v1.
+  ollama: { label: "Ollama (ذاتي الاستضافة — بدون مفتاح وبدون حدود)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5-coder:7b", docs: "ollama.com" },
   openrouter: { label: "OpenRouter (بي وصل لموديلات كتير وفيه مجانية :free)", baseUrl: "https://openrouter.ai/api/v1", model: "openrouter/auto", docs: "openrouter.ai" },
   groq: { label: "Groq (سريع ومجاني)", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", docs: "console.groq.com" },
   xai: { label: "Grok xAI (رصيد مجاني شهري — console.x.ai)", baseUrl: "https://api.x.ai/v1", model: "grok-4-fast-non-reasoning", docs: "console.x.ai" },
