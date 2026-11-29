@@ -133,3 +133,10 @@ bun install && bunx prisma db push && cp .env.example .env && bun run dev
 - Scrapling HTTP worker: خدمة Python مستقلة داخل `services/scrapling`؛ اربطها بعد نشرها عبر `SCRAPLING_SERVICE_URL` و`SCRAPLING_SERVICE_TOKEN`.
 - Scrapling MCP server: صورة مستقلة داخل `services/scrapling-mcp` توفر أدوات المتصفح والجلسات عبر MCP؛ اربطها بـ `MCP_SERVER_URL` و`MCP_SERVER_TOKEN`، واستخدم `MCP_ALLOW_PRIVATE_NETWORK=true` فقط مع اسم Railway الداخلي الموثوق.
 - تقرير قرارات الدمج والحدود: `docs/INTEGRATION-REVIEW-2026-11-29.md`.
+
+
+## Game Studio: first Prompt-to-Game slice
+
+The Games Studio creates standalone HTML5 games from an Arabic prompt, saves each result as a versioned game project, previews it in a sandboxed iframe, and exports a self-contained HTML file. Generation tries the configured AI provider chain first. If every provider fails or returns invalid HTML, BuildApp saves a clearly disclosed built-in playable arcade starter instead of failing the creation flow. The starter adapts its title, mission copy, and color theme to the prompt and works without external network access.
+
+Generated HTML is previewed with scripts enabled but without same-origin privileges; a restrictive in-document CSP blocks network connections and external resources. This is a first playable 2D web-game slice, not native APK export or a full visual game editor.
