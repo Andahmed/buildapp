@@ -377,7 +377,7 @@ async function callLLMWithChoice(
     body: JSON.stringify({
       model: choice.model,
       messages,
-      max_tokens: opts?.maxTokens ?? 4096,
+      max_tokens: withReasoningHeadroom(choice.model, opts?.maxTokens ?? 4096),
       temperature: opts?.temperature ?? 0.7,
     }),
     signal: AbortSignal.timeout(120000),
@@ -405,6 +405,14 @@ function extractChatText(json: any): { text: string; reasoningOnly: boolean; fin
   else if (Array.isArray(msg.content)) text = msg.content.map((c: { text?: string }) => c?.text || "").join("");
   const reasoning = String(msg.reasoning_content ?? msg.reasoning ?? "");
   return { text, reasoningOnly: !text.trim() && !!reasoning.trim(), finish: String(choice?.finish_reason ?? "") };
+}
+
+
+// موديلات التفكير (Qwen3 / Kimi / GLM / DeepSeek-R / Nemotron / gpt-oss) بتصرف جزء من max_tokens
+// على التفكير قبل أي رد نهائي — لو الميزانية صغيرة الرد بيطلع فاضي. بنزود هامش للتفكير.
+const REASONING_MODEL_RE = /qwen3|qwq|kimi|glm|deepseek-?(r1|v3\.[2-9]|v4)|r1\b|reason|think|nemotron|gpt-oss|o[134]-/i;
+function withReasoningHeadroom(model: string, maxTokens: number): number {
+  return REASONING_MODEL_RE.test(model || "") ? Math.min(maxTokens + 3000, 16000) : maxTokens;
 }
 
 export const REASONING_ONLY_MARK = "[reasoning-only]";
@@ -543,7 +551,7 @@ function buildAttempts(
           openaiStream(
             `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
             openAIHeaders(choice.apiKey),
-            { model: choice.model, messages, max_tokens: opts?.maxTokens ?? 4096, temperature: opts?.temperature ?? 0.7 },
+            { model: choice.model, messages, max_tokens: withReasoningHeadroom(choice.model, opts?.maxTokens ?? 4096), temperature: opts?.temperature ?? 0.7 },
             120000
           ),
       });
