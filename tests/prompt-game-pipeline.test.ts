@@ -29,7 +29,7 @@ describe("Prompt-to-Game automatic inspection", () => {
   });
 
   test("rejects invalid JavaScript and missing gameplay controls", () => {
-    const broken = validGame.replace("let level = 1;", "let level = ;").replace('addEventListener("pointerdown", () => {});', "");
+    const broken = validGame.replace("let level=1;", "let level=;").replace('button.addEventListener("pointerdown",()=>{keys[button.dataset.key]=true})', 'button.addEventListener("touchmove",()=>{})');
     const result = inspectGeneratedGame(broken);
     expect(result.ok).toBe(false);
     expect(result.errors.some((error) => error.includes("SyntaxError"))).toBe(true);
@@ -37,7 +37,7 @@ describe("Prompt-to-Game automatic inspection", () => {
   });
 
   test("rejects network-dependent generated games", () => {
-    const networkGame = validGame.replace("let level = 1;", 'let level = 1; fetch("https://example.com");');
+    const networkGame = validGame.replace("let level=1;", 'let level=1; fetch("https://example.com");');
     const result = inspectGeneratedGame(networkGame);
     expect(result.ok).toBe(false);
     expect(result.errors.some((error) => error.includes("fetch"))).toBe(true);
