@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { callLLM } from "@/lib/providers";
+import { buildPromptGameHtml } from "@/lib/games/prompt-game";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +13,10 @@ const GAME_SYSTEM = `أنت مطور ألعاب HTML5 محترف. أنشئ لع�
 - واجهة عربية RTL ومتجاوبة مع الشاشات الصغيرة، وأزرار لمس كبيرة.
 - اللعبة يجب أن تكون لعبة فعلية ذات هدف وقواعد ونقاط وحالة فوز/خسارة وإعادة تشغيل، وليست صفحة وصفية.
 - استخدم Canvas أو DOM حسب نوع اللعبة، وراعِ الأداء على الهاتف.
+- يجب أن تكون اللعبة قابلة للعب فعلياً: حلقة لعب مستمرة، تحكم لوحة مفاتيح ولمس عند الحاجة، حالة بداية/إيقاف/فوز/خسارة، وإعادة تشغيل.
+- اجعل عناصر التحكم واضحة ولا تعتمد على hover أو لوحة المفاتيح فقط.
+- لا تستخدم localStorage أو cookies أو أي API يتطلب same-origin داخل المعاينة المعزولة.
+- أضف تعليمات اللعب داخل اللعبة، وتأكد أن أزرار اللمس تعمل على iOS وAndroid.
 - لا تضف اتصالات شبكة أو تخزين بيانات حساسة أو أي كود يرسل بيانات للخارج.
 - اجعل التصميم جذاباً مع شاشة بداية وتعليمات مختصرة.
 - أخرج HTML فقط بلا Markdown أو شرح أو أسوار كود.`;
@@ -49,12 +54,25 @@ export async function POST(req: NextRequest) {
     if (prompt.length < 8) return NextResponse.json({ error: "اكتب وصفاً أوضح للعبة (8 أحرف على الأقل)." }, { status: 400 });
     if (prompt.length > 4000) return NextResponse.json({ error: "الوصف طويل جداً (الحد 4000 حرف)." }, { status: 413 });
 
-    const generated = await callLLM([
-      { role: "system", content: GAME_SYSTEM },
-      { role: "user", content: `أنشئ لعبة بناءً على الوصف التالي. اسم مقترح: ${safeTitle(body.title, "لعبتي الجديدة")}\n\nالوصف: ${prompt}` },
-    ], { maxTokens: 7000, temperature: 0.7 });
-    const html = extractHtml(generated.text);
     const title = safeTitle(body.title, prompt.slice(0, 48));
+    let html: string;
+    let provider = "BuildApp";
+    let model = "Prompt Game Starter";
+    let generationMode: "ai" | "built-in-fallback" = "ai";
+    try {
+      const generated = await callLLM([
+        { role: "system", content: GAME_SYSTEM },
+        { role: "user", content: "أنشئ لعبة بناءً على الوصف التالي. اسم مقترح: " + title + "\n\nالوصف: " + prompt },
+      ], { maxTokens: 7000, temperature: 0.7 });
+      html = extractHtml(generated.text);
+      provider = generated.provider;
+      model = generated.model;
+    } catch (generationError) {
+      // Keep Prompt-to-Game usable during provider outages; disclose that this is a built-in starter.
+      console.warn("[games] AI generation unavailable; using built-in playable fallback:", generationError instanceof Error ? generationError.message.slice(0, 180) : "unknown error");
+      html = extractHtml(buildPromptGameHtml(prompt, title));
+      generationMode = "built-in-fallback";
+    }
     const project = await db.gameProject.create({
       data: {
         title,
@@ -64,7 +82,7 @@ export async function POST(req: NextRequest) {
       },
       select: { id: true, title: true, prompt: true, html: true, createdAt: true, updatedAt: true },
     });
-    return NextResponse.json({ project, provider: generated.provider, model: generated.model });
+    return NextResponse.json({ project, provider, model, generationMode });
   } catch (error) {
     const message = error instanceof Error ? error.message : "فشل إنشاء اللعبة";
     return NextResponse.json({ error: message.slice(0, 500) }, { status: 502 });
