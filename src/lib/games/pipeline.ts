@@ -5,6 +5,8 @@ export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخر
 
 export const GAME_EXAMPLE_PROMPT = "";
 
+export const GAME_PLAN_SYSTEM_PROMPT = `أنت مصمم ألعاب. أخرج خطة عربية موجزة من 5 إلى 8 نقاط فقط، بلا كود أو HTML. وضّح المراحل الثلاث والتحكم والأعداء والزعيم والفوز والخسارة والواجهة.`;
+
 export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جداً (حد أقصى 8 نقاط، بلا كود): فكرة اللعب، تحكم اللاعب، آلية المراحل الثلاث واختلافها، الأعداء/الزعيم، الفوز والخسارة، الواجهات وHUD. لا تكرر نص الطلب.
 الطلب:
 `;
@@ -228,7 +230,7 @@ export async function generatePromptGame(prompt: string, title: string): Promise
   plan: string;
 }> {
   const planResult = await callLLM([
-    { role: "system", content: GAME_SYSTEM_PROMPT },
+    { role: "system", content: GAME_PLAN_SYSTEM_PROMPT },
     { role: "user", content: GAME_PLAN_TASK_PROMPT + prompt },
   ], { maxTokens: 900, temperature: 0.2, preferFree: false });
 
@@ -266,7 +268,7 @@ ${planResult.text.slice(0, 1200)}`;
       const currentScript = extractInlineGameScript(checked.html || lastHtml);
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
-        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\nأخطاء الفحص الآلي:\n- " + errors.join("\n- ") + "\n\nالكود الحالي:\n" + currentScript },
+        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\nطلب اللعبة:\n" + prompt + "\n\nأخطاء الفحص الآلي:\n- " + errors.join("\n- ") + "\n\nالكود الحالي:\n" + currentScript },
       ], { maxTokens: 1500, temperature: 0.1 });
       lastProvider = repaired;
       lastHtml = assembleGameHtml(repaired.text, title);
