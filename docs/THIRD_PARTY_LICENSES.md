@@ -11,3 +11,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## wshobson/agents (MIT)
 `ROLE_SKILL_LIBRARY` in `src/lib/role-playbooks.ts` holds condensed excerpts of SKILL.md files from https://github.com/wshobson/agents (MIT License, see the LICENSE file of that repository). Each excerpt is tagged with its source path.
+
+## CloudAI-X/threejs-skills (MIT)
+Three.js skill excerpts (fundamentals, interaction, lighting, animation, materials, shaders, geometry, textures, performance) from https://github.com/CloudAI-X/threejs-skills (Copyright (c) 2026 CloudAI-X, MIT License, see the LICENSE file of that repository). Each excerpt in `ROLE_SKILL_LIBRARY` is tagged with its source path.
+Not used (no license found): PlayableIntelligence/game-creator, openai/plugins phaser-2d-game, Yakoub-ai/phaser4-gamedev.
