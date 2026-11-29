@@ -83,6 +83,10 @@ const SOURCE_LICENSE: Record<string, string> = {
   "gamedev-skills/awesome-gamedev-agent-skills": "Apache-2.0",
   "obra/superpowers": "MIT",
   "zenn.dev/takotyan00": "أفكار فقط (مقال)",
+  "hellonunc.com/blog": "أفكار فقط (مقال، حقوقه لمؤلفه)",
+  "nativefirst.ai/blog": "أفكار فقط (مقال)",
+  "gamesradar.com/games": "أفكار فقط (مقال)",
+  "resources.rework.com/tools": "أفكار فقط (مقال)",
 };
 
 /** قائمة اللي اتعلمه الموظف ومن فين (للعرض في الواجهة). */
