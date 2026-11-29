@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب HTML5. أخرج HTML واحداً كاملاً فقط، يبدأ <!doctype html> وينتهي </html>، بلا Markdown أو شرح. كل CSS وJS inline، بلا مكتبات أو CDN أو صور أو شبكة أو تخزين محلي. اصنع لعبة قابلة للعب فعلاً داخل iframe: Canvas مع requestAnimationFrame وتصادمات، 3 مراحل فعلية مختلفة في الخلفية والعقبات والصعوبة، أعداء وزعيم نهائي، انتقال مراحل وفوز وخسارة وإعادة تشغيل. واجهة عربية RTL وHUD للصحة والنقاط والمرحلة. تحكم keyboard (keydown/keyup) ولمس (pointerdown) مع أزرار لمس كبيرة. لا تستخدم alert/prompt/confirm أو parent/top. اجعل الكود صغيراً ومتيناً؛ CSS مختصر وJavaScript مختصر، وضع <body> مبكراً بعد <head> ولا تبالغ في الزخرفة. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب HTML5. أخرج HTML واحداً كاملاً فقط، يبدأ <!doctype html> وينتهي </html>، بلا Markdown أو شرح. كل CSS وJS inline، بلا مكتبات أو CDN أو صور أو شبكة أو تخزين محلي. اصنع لعبة قابلة للعب فعلاً داخل iframe: Canvas مع requestAnimationFrame وتصادمات، 3 مراحل فعلية مختلفة في الخلفية والعقبات والصعوبة، أعداء وزعيم نهائي، انتقال مراحل وفوز وخسارة وإعادة تشغيل. واجهة عربية RTL وHUD للصحة والنقاط والمرحلة. تحكم keyboard (keydown/keyup) ولمس (pointerdown) مع أزرار لمس كبيرة. لا تستخدم alert/prompt/confirm أو parent/top. هيّئ حالة اللاعب وكل متغيرات HUD قبل أول frame؛ لا ترسم لاعباً قبل تهيئته، وعرّف كل المتغيرات التي تعرضها. اجعل الكود صغيراً ومتيناً؛ CSS مختصر وJavaScript مختصر، وضع <body> مبكراً بعد <head> ولا تبالغ في الزخرفة. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -26,7 +26,7 @@ function appendGameContinuation(previous: string, rawPart: string): string {
   return previous + part;
 }
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة.
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة. أصلح أخطاء وقت التشغيل أيضاً: هيّئ اللاعب قبل أول إطار، وعرّف جميع متغيرات HUD مثل keysCount، واختبر أول إطار بعد بدء اللعبة.
 طلب اللعبة:
 `;
 
@@ -61,6 +61,111 @@ export function extractGameHtml(raw: string): string {
   return html;
 }
 
+function testGeneratedGameRuntime(scriptSource: string): string[] {
+  const errors: string[] = [];
+  let nextFrame: (() => void) | null = null;
+  const context = new Proxy({
+    measureText: () => ({ width: 0 }),
+    createLinearGradient: () => ({ addColorStop: () => undefined }),
+    createRadialGradient: () => ({ addColorStop: () => undefined }),
+    createPattern: () => null,
+    getImageData: () => ({ data: new Uint8ClampedArray(4), width: 1, height: 1 }),
+  } as Record<string, unknown>, {
+    get(target, key) {
+      if (key in target) return target[key as string];
+      return () => undefined;
+    },
+    set(target, key, value) {
+      target[key as string] = value;
+      return true;
+    },
+  });
+  const element = () => ({
+    style: {} as Record<string, unknown>,
+    dataset: {} as Record<string, string>,
+    classList: { add: () => undefined, remove: () => undefined, toggle: () => undefined, contains: () => false },
+    children: [] as unknown[],
+    innerHTML: "",
+    textContent: "",
+    value: "",
+    width: 800,
+    height: 600,
+    getContext: () => context,
+    getBoundingClientRect: () => ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600 }),
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    appendChild: () => undefined,
+    remove: () => undefined,
+    setAttribute: () => undefined,
+    getAttribute: () => null,
+    setPointerCapture: () => undefined,
+    focus: () => undefined,
+    click: () => undefined,
+  });
+  const canvas = element();
+  const hud = element();
+  const message = element();
+  const buttons = ["ArrowLeft", "ArrowRight", "Space"].map((key) => {
+    const button = element();
+    button.dataset.k = key;
+    return button;
+  });
+  const documentStub = {
+    querySelector: (selector: string) => selector === "#c" || selector === "canvas" ? canvas :
+      selector === "#hud" ? hud : selector === "#msg" ? message : element(),
+    querySelectorAll: () => buttons,
+    getElementById: () => element(),
+    createElement: () => element(),
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    body: element(),
+    documentElement: element(),
+    visibilityState: "visible",
+  };
+  const sandbox: Record<string, unknown> = {
+    document: documentStub,
+    innerWidth: 800,
+    innerHeight: 600,
+    onresize: null,
+    onkeydown: null,
+    onkeyup: null,
+    navigator: { userAgent: "ChatGPT Game Smoke", maxTouchPoints: 1 },
+    performance: { now: () => 0 },
+    requestAnimationFrame: (callback: unknown) => {
+      if (typeof callback === "function") nextFrame = callback as () => void;
+      return 1;
+    },
+    cancelAnimationFrame: () => undefined,
+    setTimeout: () => 1,
+    clearTimeout: () => undefined,
+    setInterval: () => 1,
+    clearInterval: () => undefined,
+    getComputedStyle: () => ({ getPropertyValue: () => "" }),
+    matchMedia: () => ({ matches: false, addListener: () => undefined, addEventListener: () => undefined }),
+    console: { log: () => undefined, warn: () => undefined, error: () => undefined },
+    Math,
+    Date,
+    JSON,
+  };
+  sandbox.window = sandbox;
+  try {
+    vm.runInNewContext(scriptSource, sandbox, { timeout: 700 });
+  } catch (error) {
+    errors.push("فشل تهيئة اللعبة: " + (error instanceof Error ? error.message : String(error)).slice(0, 180));
+  }
+  try {
+    const start = sandbox.start;
+    if (typeof start === "function") (start as () => void)();
+    else if (typeof sandbox.onkeydown === "function") {
+      (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: () => undefined });
+    }
+    if (nextFrame) nextFrame();
+  } catch (error) {
+    errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180));
+  }
+  return errors;
+}
+
 export function inspectGeneratedGame(raw: string): GameCodeCheck {
   let html: string;
   try {
@@ -78,6 +183,9 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     } catch (error) {
       errors.push(`SyntaxError في script ${i + 1}: ${error instanceof Error ? error.message.slice(0, 180) : "خطأ parsing"}`);
     }
+  }
+  if (scripts.length && errors.length === 0) {
+    errors.push(...testGeneratedGameRuntime(scripts.join("\\n")));
   }
 
   if (!/requestAnimationFrame|setInterval|setTimeout\s*\(/i.test(html)) errors.push("لا توجد حلقة لعب/تحديث مستمرة.");
