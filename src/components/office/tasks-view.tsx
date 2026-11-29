@@ -285,7 +285,7 @@ export function TasksView({ employees, focusRunId }: TasksViewProps) {
                       <h4 className="mb-2 text-xs font-extrabold text-stone-500">سجل التنفيذ المباشر</h4>
                       <div className="chat-scroll max-h-64 space-y-1 overflow-y-auto rounded-xl bg-stone-900 p-3 font-mono text-[11px] leading-relaxed" dir="rtl">
                         {(run.logs ?? []).slice(-40).map((log) => (
-                          <div key={log.id} className={log.level === "error" ? "text-red-400" : log.level === "tool" ? "text-amber-300" : log.level === "result" ? "text-emerald-300" : "text-stone-300"}>
+                          <div key={log.id} className={log.level === "error" ? "text-red-400" : log.level === "tool" ? "text-amber-300" : log.level === "result" ? "text-emerald-300" : log.level === "review" ? "text-sky-300" : "text-stone-300"}>
                             {log.level === "tool" && <PlayCircle className="mr-1 inline h-3 w-3" />}
                             {log.text}
                           </div>

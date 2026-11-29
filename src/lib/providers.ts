@@ -529,10 +529,85 @@ function buildAttempts(
   return attempts;
 }
 
-function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }): Attempt[] {
+
+// ===== سلسلة محركات مجانية بدون مفتاح — مش مربوطة بمزوّد واحد =====
+// كل محرك له تبريد (cooldown) لما يرد 429/402/5xx، والترتيب بيدور. ممكن تضيف/تغير القايمة بـ FREE_KEYLESS_ENDPOINTS (JSON).
+interface KeylessEndpoint { name: string; url: string; model: string; auth?: string; }
+const DEFAULT_KEYLESS_ENDPOINTS: KeylessEndpoint[] = [
+  { name: "ovh-llama", url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "Meta-Llama-3_3-70B-Instruct" },
+  { name: "llm7", url: "https://api.llm7.io/v1/chat/completions", model: "default", auth: "Bearer unused" },
+  { name: "ovh-gptoss", url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "gpt-oss-120b" },
+];
+function keylessEndpoints(): KeylessEndpoint[] {
+  try {
+    const raw = process.env.FREE_KEYLESS_ENDPOINTS;
+    if (raw) {
+      const arr = JSON.parse(raw) as KeylessEndpoint[];
+      if (Array.isArray(arr) && arr.length) return arr.filter((e) => e?.url && e?.model && e?.name);
+    }
+  } catch {
+    // تجاهل — نرجع للافتراضي
+  }
+  return DEFAULT_KEYLESS_ENDPOINTS;
+}
+const keylessCooldownUntil = new Map<string, number>();
+let keylessRotation = 0;
+
+async function callKeylessEndpoint(ep: KeylessEndpoint, messages: LLMMessage[], maxTokens?: number, temperature?: number): Promise<string> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (ep.auth) headers.Authorization = ep.auth;
+  const res = await fetch(ep.url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model: ep.model,
+      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+      max_tokens: maxTokens ?? 2048,
+      temperature: temperature ?? 0.4,
+    }),
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    keylessCooldownUntil.set(ep.name, Date.now() + (res.status === 429 || res.status === 402 ? 45_000 : 20_000));
+    const err = new Error(`${ep.name} error ${res.status}: ${body.slice(0, 160)}`) as Error & { status?: number; skipRetry?: boolean };
+    err.status = res.status;
+    err.skipRetry = true; // ننتقل للمحرك اللي بعده فوراً
+    throw err;
+  }
+  const json = await res.json();
+  const text: string = json?.choices?.[0]?.message?.content ?? "";
+  if (!text.trim()) {
+    keylessCooldownUntil.set(ep.name, Date.now() + 20_000);
+    const err = new Error(`${ep.name} رد فاضي`) as Error & { skipRetry?: boolean };
+    err.skipRetry = true;
+    throw err;
+  }
+  return text;
+}
+
+function buildKeylessAttempts(messages: LLMMessage[], opts?: { maxTokens?: number; temperature?: number }): Attempt[] {
+  const eps = keylessEndpoints();
+  const inputTokens = estimateMessagesTokens(messages);
+  const now = Date.now();
+  const start = keylessRotation++ % Math.max(1, eps.length);
+  const rotated = [...eps.slice(start), ...eps.slice(0, start)];
+  const ready = rotated.filter((e) => (keylessCooldownUntil.get(e.name) ?? 0) <= now);
+  const cooling = rotated.filter((e) => !ready.includes(e));
+  if (inputTokens > 24_000) return [];
+  return [...ready, ...cooling].map((ep) => ({
+    name: ep.name,
+    model: ep.model,
+    keyId: null,
+    canStream: false,
+    run: () => callKeylessEndpoint(ep, messages, opts?.maxTokens, opts?.temperature),
+  }));
+}
+
+function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number; temperature?: number }): Attempt[] {
   const budget = opts?.maxTokens ?? 2048;
   const inputTokens = estimateMessagesTokens(messages);
-  const attempts: Attempt[] = [];
+  const attempts: Attempt[] = [...buildKeylessAttempts(messages, opts)];
   // Preflight لكل محرك مجاني — نفس فكرة بوابة حد المعدل: الرفض المحلي أرخص من الوقوف
   for (const { engine, win } of [
     { engine: "pollinations", win: ENGINE_INPUT_WINDOWS.pollinations },
@@ -622,7 +697,8 @@ export async function* streamLLM(
   }
   const keyAttempts = buildAttempts(messages, ordered, opts);
   const freeAttempts = buildFreeAttempts(messages, opts);
-  const attempts = opts?.preferFree ? [...freeAttempts, ...keyAttempts] : [...keyAttempts, ...freeAttempts];
+  // مفاتيح المستخدم المضبوطة (مجانية أو لا) أنظف وأسرع من المحركات المجانية المحدودة بالمعدل — فالمفاتيح الأول دايماً، والمجاني احتياطي
+  const attempts = [...keyAttempts, ...freeAttempts];
 
   const errors: string[] = [];
   for (const attempt of attempts) {
@@ -672,18 +748,28 @@ export async function callLLM(
   messages: LLMMessage[],
   opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean }
 ): Promise<LLMResult> {
-  let text = "";
-  let provider = "unknown";
-  let model = "";
-  for await (const chunk of streamLLM(messages, opts)) {
-    if (chunk.meta) {
-      provider = chunk.meta.provider;
-      model = chunk.meta.model;
+  // لو كل المحركات المجانية اتحدت بحد المعدل، نستنى التبريد (٣٠ث) ونعيد لحد مرتين قبل ما نفشل
+  let lastErr: unknown;
+  for (let round = 0; round < 3; round++) {
+    let text = "";
+    let provider = "unknown";
+    let model = "";
+    try {
+      for await (const chunk of streamLLM(messages, opts)) {
+        if (chunk.meta) {
+          provider = chunk.meta.provider;
+          model = chunk.meta.model;
+        }
+        if (chunk.delta) text += chunk.delta;
+      }
+      if (!text.trim()) throw new Error(`كل المحركات فشلت — الرد النهائي فاضي`);
+      return { text, provider, model };
+    } catch (e) {
+      lastErr = e;
+      if (round < 2) await new Promise((r) => setTimeout(r, 30_000));
     }
-    if (chunk.delta) text += chunk.delta;
   }
-  if (!text.trim()) throw new Error(`كل المحركات فشلت — الرد النهائي فاضي`);
-  return { text, provider, model };
+  throw lastErr instanceof Error ? lastErr : new Error("كل المحركات فشلت");
 }
 
 /** الاسم المختصر للعقل اللي هيشتغل — للعرض في الواجهة */
