@@ -63,6 +63,21 @@ export async function reviewRun(runId: string): Promise<void> {
 
     await note(runId, `${layla?.name ?? "ليلى"} (موارد بشرية)`, hrText);
     await note(runId, `${nour?.name ?? "نور"} (مدربة الفريق)`, trainerText);
+    // درس نور بيتحفظ في ذاكرة الموظف (آخر 4 دروس) — الشغل الجاي بيشوفه في السياق
+    try {
+      const lesson = trainerText.replace(/\s+/g, " ").trim().slice(0, 400);
+      await db.employeeMemory.create({
+        data: { employeeId: run.employeeId, kind: "درس من نور", content: `من مراجعة «${run.mission.slice(0, 60)}»: ${lesson}` },
+      });
+      const old = await db.employeeMemory.findMany({
+        where: { employeeId: run.employeeId, kind: "درس من نور" },
+        orderBy: { createdAt: "desc" },
+        skip: 4,
+      });
+      if (old.length) await db.employeeMemory.deleteMany({ where: { id: { in: old.map((m) => m.id) } } });
+    } catch {
+      // اختياري
+    }
     await db.activity.create({
       data: { icon: "shield", text: `${layla?.name ?? "ليلى"} ونور راجعوا مهمة «${run.mission.slice(0, 40)}» — الملاحظات في سجل المهمة` },
     });
