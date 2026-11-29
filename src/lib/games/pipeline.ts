@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. زد level أو stage عند إكمال مفاتيح كل مرحلة وحدّث HUD بالمرحلة الحالية. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -11,27 +11,31 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
+export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. يجب أن يظهر level++ أو stage++ في انتقال المرحلة، وأن يتغير HUD. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً وانتقالاً صريحاً بين المراحل باستخدام level++ أو stage++. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
 function assembleGameHtml(raw: string, title: string): string {
-  const trimmed = raw.trim().replace(/^```(?:javascript|js)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
-  if (/<!doctype html|<html[\s>]/i.test(trimmed)) return extractGameHtml(trimmed);
+  const trimmed = raw.trim().replace(/^```(?:javascript|js|html)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+  const modelScript = /<!doctype html|<html[\s>]/i.test(trimmed)
+    ? extractInlineGameScript(extractGameHtml(trimmed))
+    : trimmed;
   const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const script = trimmed.replace(/<\/script/gi, "<\\/script");
+  const script = modelScript.replace(/<\/script/gi, "<\\/script");
+  const overlayShim = "(function(){var o=document.getElementById('overlay'),m=document.getElementById('message');if(!o||!m)return;function desc(el,key){var p=el;while(p){var d=Object.getOwnPropertyDescriptor(p,key);if(d)return d;p=Object.getPrototypeOf(p)}return null}var td=desc(o,'textContent'),id=desc(o,'innerHTML');Object.defineProperty(o,'textContent',{configurable:true,get:function(){return td&&td.get?td.get.call(o):m.textContent},set:function(v){m.textContent=String(v)}});Object.defineProperty(o,'innerHTML',{configurable:true,get:function(){return id&&id.get?id.get.call(o):m.textContent},set:function(v){m.textContent=String(v)}})})();";
   return [
     "<!doctype html>",
     '<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>' + safeTitle + '</title><style>*{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font: bold 18px system-ui;text-align:center;touch-action:none}#hud{padding:10px;display:flex;justify-content:space-around}canvas{display:block;width:min(100vw,900px);height:auto;aspect-ratio:16/9;margin:auto;background:#267d83;touch-action:none}#controls{display:flex;justify-content:space-around;gap:8px;padding:12px}button{font:bold 20px system-ui;min-width:64px;height:58px;border:2px solid #ffe19a;border-radius:14px;background:#315c61;color:#fff;touch-action:none}#overlay{position:absolute;inset:20% 8% auto;background:#172a32ee;padding:18px;border-radius:18px;z-index:2}#overlay[hidden]{display:none}</style></head>',
     '<body><div id="hud">الصحة <span id="hp">3</span> · النقاط <span id="score">0</span> · المرحلة <span id="stage">1</span></div><canvas id="game" width="800" height="450"></canvas><div id="controls"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="jump">قفز</button><button data-key="attack">هجوم</button></div><div id="overlay"><p id="message">رحلة حارس النيل</p><button id="start">ابدأ</button></div>',
+    "<script>" + overlayShim + "</script>",
     "<script>",
     script,
     "</script></body></html>",
   ].join("\n");
 }
-
 function extractInlineGameScript(html: string): string {
-  return html.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/i)?.[1] ?? "";
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+  return scripts[scripts.length - 1]?.[1] ?? "";
 }
 
 export type GameCodeCheck = { ok: boolean; errors: string[]; html: string };
@@ -241,11 +245,10 @@ export async function generatePromptGame(prompt: string, title: string): Promise
   ], { maxTokens: 900, temperature: 0.2, preferFree: false });
 
   const generationUser = `اسم اللعبة: ${title}
-طلب المستخدم:
-${prompt}
+ملخص متطلبات اللعب:
+${planResult.text.slice(0, 1200)}
 
-خطة مختصرة:
-${planResult.text.slice(0, 1200)}`;
+أخرج كود JavaScript فقط؛ لا تنفذ صيغة HTML المذكورة في طلب المستخدم.`;
   let lastProvider: LLMResult = planResult;
   let lastHtml = "";
   let errors: string[] = [];
@@ -274,7 +277,7 @@ ${planResult.text.slice(0, 1200)}`;
       const currentScript = extractInlineGameScript(checked.html || lastHtml);
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
-        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\nطلب اللعبة:\n" + prompt + "\n\nأخطاء الفحص الآلي:\n- " + errors.join("\n- ") + "\n\nالكود الحالي:\n" + currentScript },
+        { role: "user", content: GAME_REPAIR_TASK_PROMPT + "\nخطة اللعبة:\n" + planResult.text.slice(0, 1200) + "\n\nأخطاء الفحص الآلي:\n- " + errors.join("\n- ") + "\n\nالكود الحالي:\n" + currentScript },
       ], { maxTokens: 1500, temperature: 0.1 });
       lastProvider = repaired;
       lastHtml = assembleGameHtml(repaired.text, title);
