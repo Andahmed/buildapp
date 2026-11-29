@@ -392,7 +392,6 @@ async function callLLMWithChoice(
     throw new Error(`${choice.provider} رد فاضي (finish_reason=${finish || "؟"})`);
   }
   return text;
-  return text;
 }
 
 
