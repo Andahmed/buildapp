@@ -63,7 +63,7 @@ export function extractGameHtml(raw: string): string {
 
 function testGeneratedGameRuntime(scriptSource: string): string[] {
   const errors: string[] = [];
-  let nextFrame: (() => void) | null = null;
+  let nextFrame: unknown = null;
   const context = new Proxy({
     measureText: () => ({ width: 0 }),
     createLinearGradient: () => ({ addColorStop: () => undefined }),
@@ -132,7 +132,7 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     navigator: { userAgent: "ChatGPT Game Smoke", maxTouchPoints: 1 },
     performance: { now: () => 0 },
     requestAnimationFrame: (callback: unknown) => {
-      if (typeof callback === "function") nextFrame = callback as () => void;
+      if (typeof callback === "function") nextFrame = callback;
       return 1;
     },
     cancelAnimationFrame: () => undefined,
@@ -159,7 +159,7 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     else if (typeof sandbox.onkeydown === "function") {
       (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: () => undefined });
     }
-    if (nextFrame) nextFrame();
+    if (typeof nextFrame === "function") (nextFrame as () => void)();
   } catch (error) {
     errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180));
   }
