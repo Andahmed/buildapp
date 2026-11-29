@@ -63,19 +63,24 @@ export async function POST(req: NextRequest) {
     let provider = "BuildApp";
     let model = "Prompt Game Starter";
     let generationMode: "ai" | "built-in-fallback" = "ai";
-    try {
-      const generated = await callLLM([
-        { role: "system", content: GAME_SYSTEM },
-        { role: "user", content: "أنشئ لعبة بناءً على الوصف التالي. اسم مقترح: " + title + "\n\nالوصف: " + prompt },
-      ], { maxTokens: 7000, temperature: 0.7 });
-      html = extractHtml(generated.text);
-      provider = generated.provider;
-      model = generated.model;
-    } catch (generationError) {
-      // Keep Prompt-to-Game usable during provider outages; disclose that this is a built-in starter.
-      console.warn("[games] AI generation unavailable; using built-in playable fallback:", generationError instanceof Error ? generationError.message.slice(0, 180) : "unknown error");
+    if (body.mode === "starter") {
       html = extractHtml(buildPromptGameHtml(prompt, title));
       generationMode = "built-in-fallback";
+    } else {
+      try {
+        const generated = await callLLM([
+          { role: "system", content: GAME_SYSTEM },
+          { role: "user", content: "أنشئ لعبة بناءً على الوصف التالي. اسم مقترح: " + title + "\n\nالوصف: " + prompt },
+        ], { maxTokens: 7000, temperature: 0.7 });
+        html = extractHtml(generated.text);
+        provider = generated.provider;
+        model = generated.model;
+      } catch (generationError) {
+        // Keep Prompt-to-Game usable during provider outages; disclose that this is a built-in starter.
+        console.warn("[games] AI generation unavailable; using built-in playable fallback:", generationError instanceof Error ? generationError.message.slice(0, 180) : "unknown error");
+        html = extractHtml(buildPromptGameHtml(prompt, title));
+        generationMode = "built-in-fallback";
+      }
     }
     const project = await db.gameProject.create({
       data: {
