@@ -41,3 +41,18 @@ https://github.com/kangarooking/system-prompt-skills. أفكار فقط (الت�
 - modelscope/ms-agent و modelscope-skills (Apache-2.0): إطار Python للمهارات، لا ينطبق على تطبيقنا.
 - kangarooking/cangjie-skill (MIT) و HeiGeAi/200-agent (MIT) و xwh630/ai-agent-handbook (MIT): محتوى صيني عام، متدمجش لقاعدة العربي فقط.
 - goehou/learn-agent: بدون ترخيص، لم يُنسخ.
+
+## nibzard/awesome-agentic-patterns (Apache-2.0)
+https://github.com/nibzard/awesome-agentic-patterns. اتأخدت منه أنماط (عقد قائمة الميزات، بوابة الواجهة، التغذية الراجعة الغنية، ذاكرة العمل بقائمة مهام، قاطع الدائرة، إعادة المحاولة بالأخطاء، تطوير المهارات، ذاكرة الاختبار، تصميم معيار صعب الغش، طقس بدء الجلسة) بصياغة عربية جديدة في src/lib/role-techniques.ts.
+
+## gotalab/cc-sdd (MIT)
+https://github.com/gotalab/cc-sdd. المصدر ياباني (إنجليزي ويابانية). اتأخدت أفكار: متطلبات EARS ثم تصميم ثم مهام مرتبة، ودورة RED→GREEN لكل مهمة مع مراجع مستقل، بصياغة عربية.
+
+## مقالات Zenn/Qiita اليابانية: أفكار فقط
+مقالات Zenn وQiita حقوقها محفوظة لمؤلفيها ومفيش ترخيص مفتوح، فمنسخناش نص. استلهمنا فكرتين عامتين (ذاكرتان بقراءة انتقائية، وتحميل المهارة المناسبة فقط) من https://zenn.dev/takotyan00/articles/claude-code-two-tier-memory و https://zenn.dev/c_a_p_engineer/articles/ai-agent-skill-routing، وكتبناها من الصفر.
+
+## جلسة اليابان والهند: راجعناها ولم ندمجها
+- sarvamai/skills و sarvam-ai-cookbook (Apache-2.0)، BharatSkills (MIT): تطبيقات هندية (GST وUPI وصوت)، مش لشغلنا.
+- Infosys/Infosys-Agentic-Foundry (MIT) و KarmaloopAI/Jiva (MIT): أطر تشغيل كاملة، مش محتوى مهارات.
+- ConardLi/garden-skills و j5ik2o/okite-ai (MIT) و agency-agents-ja: محتوى صيني أو ياباني، متدمجش لقاعدة العربي فقط.
+- mayurrathi/awesome-agent-skills و pravidhi-net/skills: بدون ترخيص، لم تُنسخ.
