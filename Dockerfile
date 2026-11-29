@@ -27,13 +27,11 @@ ENV NODE_ENV=production
 ENV PORT=3000
 # القاعدة على الـ volume الدايم — ممكن تتكتب فوقيها بـ DATABASE_URL من المنصة
 ENV DATABASE_URL=file:/data/custom.db
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 # CLI + محركات Prisma عشان db push على الـ volume عند الإقلاع الأول
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
-COPY --from=builder /app/node_modules/.bin ./node_modules/.bin
 EXPOSE 3000
 # عند كل إقلاع: نتأكد إن جداول القاعدة موجودة على الـ volume، ثم نشغّل السيرفر
 CMD ["sh", "-c", "bunx prisma db push --skip-generate && bun server.js"]
