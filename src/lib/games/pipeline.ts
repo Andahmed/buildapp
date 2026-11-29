@@ -140,7 +140,7 @@ ${GAME_EXAMPLE_PROMPT}`;
     const generated = await callLLM([
       { role: "system", content: GAME_SYSTEM_PROMPT },
       { role: "user", content: GAME_BUILD_TASK_PROMPT + generationUser + (generationAttempt ? "\n\nهذه إعادة توليد بعد فشل محاولة سابقة. ارفع الالتزام بالشروط وتجنب أسباب الفشل السابقة." : "") },
-    ], { maxTokens: 12000, temperature: generationAttempt ? 0.55 : 0.72 });
+    ], { maxTokens: 4096, temperature: generationAttempt ? 0.55 : 0.72 });
     lastProvider = generated;
     lastHtml = generated.text;
     let checked = inspectGeneratedGame(lastHtml);
@@ -152,7 +152,7 @@ ${GAME_EXAMPLE_PROMPT}`;
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
         { role: "user", content: GAME_REPAIR_TASK_PROMPT + `\n${prompt}\n\nأخطاء الفحص الآلي:\n- ${errors.join("\n- ")}\n\nالكود الحالي:\n${checked.html || lastHtml}` },
-      ], { maxTokens: 12000, temperature: 0.25 });
+      ], { maxTokens: 2048, temperature: 0.25 });
       lastProvider = repaired;
       lastHtml = repaired.text;
       checked = inspectGeneratedGame(lastHtml);
