@@ -9,8 +9,22 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب الآن لعبة HTML5 كاملة ومختصرة وفق المتطلبات والخطة. ابدأ فوراً بـ <!doctype html>، ثم head صغير، ثم body، ثم script واحد. اجعل الملف قصيراً (يفضل أقل من 12KB)، ولا تكتب أي شيء خارج HTML. يجب أن تكون المراحل الثلاث قابلة للعب ومختلفة فعلاً، مع لمس ولوحة مفاتيح وشاشات البداية والفوز والخسارة وإعادة التشغيل.
+export const GAME_BUILD_TASK_PROMPT = `اكتب لعبة HTML5 كاملة في ملف واحد لا يتجاوز 3000 حرف قدر الإمكان. استخدم Canvas واحداً وCSS مختصراً وJavaScript مضغوطاً بلا تعليقات أو زخرفة زائدة. ابدأ بـ <!doctype html> وأنهِ بـ </html>. اجعل ثلاث مراحل حقيقية عبر مصفوفة إعدادات (قرية نيلية/معبد/قلعة)، مع اختلاف الخلفية والعقبات وسرعة الأعداء، وزعيم في المرحلة الثالثة، وصحة ونقاط وانتقال مرحلة وفوز وخسارة وإعادة لعب. أزرار لمس كبيرة للحركة والقفز، وkeydown/keyup للكيبورد. لا تكتب شرحاً أو fences.
 `;
+
+export const GAME_CONTINUE_SYSTEM_PROMPT = `أكمل الجزء التالي من ملف HTML/JavaScript مبتور. أخرج النص الذي يأتي مباشرة بعد آخر حرف فقط؛ لا تكرر أي حرف أو سطر سابق، ولا تبدأ من جديد بـ doctype أو html أو head. لا تستخدم Markdown أو fences. أكمل التعليمة/السطر المفتوح أولاً، ثم أكمل اللعبة وأغلق script ثم body ثم html. إذا كان كل شيء مكتملاً، أخرج فقط </body></html> عند الحاجة.`;
+
+function appendGameContinuation(previous: string, rawPart: string): string {
+  let part = rawPart.trim().replace(/^```(?:html)?\s*/i, "").replace(/\s*```\s*$/, "");
+  const maxOverlap = Math.min(800, previous.length, part.length);
+  for (let n = maxOverlap; n >= 60; n--) {
+    if (previous.endsWith(part.slice(0, n))) {
+      part = part.slice(n);
+      break;
+    }
+  }
+  return previous + part;
+}
 
 export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة.
 طلب اللعبة:
@@ -131,9 +145,21 @@ ${planResult.text.slice(0, 1200)}`;
     const generated = await callLLM([
       { role: "system", content: GAME_SYSTEM_PROMPT },
       { role: "user", content: GAME_BUILD_TASK_PROMPT + generationUser },
-    ], { maxTokens: 4096, temperature: 0.35 });
+    ], { maxTokens: 1500, temperature: 0.25 });
     lastProvider = generated;
     lastHtml = generated.text;
+
+    // openai-fast caps completions at 1500 tokens; continue the exact HTML tail rather than rewriting a truncated game.
+    for (let continuationAttempt = 0; continuationAttempt < 2 && !/<\/html\s*>/i.test(lastHtml); continuationAttempt++) {
+      const continuation = await callLLM([
+        { role: "system", content: GAME_CONTINUE_SYSTEM_PROMPT },
+        { role: "user", content: "أكمل الملف التالي من آخر حرف تماماً. آخر جزء من النص للسياق، لا تعِد كتابته:\n" + lastHtml.slice(-2200) },
+      ], { maxTokens: 1500, temperature: 0.15 });
+      lastProvider = continuation;
+      lastHtml = appendGameContinuation(lastHtml, continuation.text);
+      console.log("[game-continuation] part=" + (continuationAttempt + 1) + " totalChars=" + lastHtml.length + " hasHtmlEnd=" + /<\/html\s*>/i.test(lastHtml));
+    }
+
     let checked = inspectGeneratedGame(lastHtml);
     if (checked.ok) return { html: secureGameHtml(checked.html), provider: generated.provider, model: generated.model, attempts, plan: planResult.text };
 
@@ -149,7 +175,7 @@ ${planResult.text.slice(0, 1200)}`;
       const repaired = await callLLM([
         { role: "system", content: GAME_SYSTEM_PROMPT },
         { role: "user", content: GAME_REPAIR_TASK_PROMPT + `\n${prompt}\n\nأخطاء الفحص الآلي:\n- ${errors.join("\n- ")}\n\nالكود الحالي:\n${checked.html || lastHtml}` },
-      ], { maxTokens: 4096, temperature: 0.2 });
+      ], { maxTokens: 1500, temperature: 0.15 });
       lastProvider = repaired;
       lastHtml = repaired.text;
       checked = inspectGeneratedGame(lastHtml);
