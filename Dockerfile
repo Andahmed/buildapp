@@ -25,6 +25,7 @@ RUN bun run build
 FROM base AS runner
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 # القاعدة على الـ volume الدايم — ممكن تتكتب فوقيها بـ DATABASE_URL من المنصة
 ENV DATABASE_URL=file:/data/custom.db
 COPY --from=builder /app/node_modules ./node_modules
