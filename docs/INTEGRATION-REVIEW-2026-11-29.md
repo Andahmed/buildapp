@@ -56,3 +56,10 @@ Useful candidates to adapt later (not copied in this PR):
 - **Scope Creep Detector**: useful pattern for comparing a patch with its stated task and flagging unrelated changes.
 
 Decision: adopt these as design references for BuildApp's learning/evaluation pipeline. Do not clone the full repository or install its examples wholesale; each app has its own dependencies, provider keys, model/data terms, and execution assumptions. The Apache-2.0 repository license is not a blanket approval for every model, dataset, external service, or transitive dependency used by an example.
+
+
+## Review handoff
+
+- This branch is a single squashed integration commit based on `fix/railway-prisma-runtime`.
+- Runtime configuration and database schema application remain an explicit operator step; this PR does not change Railway production state.
+- Review the Scrapling worker egress policy and the MCP tool allowlist before enabling any browser/action tools for agents.
