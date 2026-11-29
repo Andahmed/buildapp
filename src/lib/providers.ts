@@ -167,15 +167,12 @@ export async function pickProvider(preferred?: string): Promise<ProviderChoice |
 const POLLINATIONS_IP_WINDOW_MS = 46_000;
 let pollinationsLastUseMs = 0;
 
-function pollinationsGateEnter(): void {
-  if (pollinationsLastUseMs > 0 && Date.now() - pollinationsLastUseMs < POLLINATIONS_IP_WINDOW_MS) {
-    const waitSec = Math.max(1, Math.ceil((POLLINATIONS_IP_WINDOW_MS - (Date.now() - pollinationsLastUseMs)) / 1000));
-    const err = new Error(
-      `pollinations: حد المعدل المحلي للـ IP — فاضل ${waitSec}ث، بننتقل للمحرك اللي بعده فوراً بدون طلب حقيقي`
-    ) as Error & { status?: number; skipRetry?: boolean };
-    err.status = 429;
-    err.skipRetry = true; // مش هنعيد المحاولة على نفس المحرك — الطاقة للمحرك اللي بعده
-    throw err;
+async function pollinationsGateEnter(): Promise<void> {
+  const elapsed = Date.now() - pollinationsLastUseMs;
+  const waitMs = pollinationsLastUseMs > 0 ? Math.max(0, POLLINATIONS_IP_WINDOW_MS - elapsed) : 0;
+  if (waitMs > 0) {
+    console.log(`[pollinations] local per-IP cooldown: waiting ${Math.ceil(waitMs / 1000)}s before the next pipeline stage`);
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
   }
 }
 
@@ -224,7 +221,7 @@ export function estimateTokensForTest(messages: LLMMessage[]): number {
 }
 
 async function callPollinationsText(messages: LLMMessage[], maxTokens?: number): Promise<string> {
-  pollinationsGateEnter();
+  await pollinationsGateEnter();
   const res = await fetch("https://text.pollinations.ai/openai", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -559,7 +556,7 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }
       canStream: true,
       run: () => callPollinationsText(messages, opts?.maxTokens),
       stream: async function* () {
-        pollinationsGateEnter(); // لو حد المعدل المحلي شغال — رفض فوري بدون فتح طلب
+        await pollinationsGateEnter(); // انتظر نافذة الـ IP قبل مرحلة pipeline التالية
         let marked = false;
         for await (const d of openaiStream(
           "https://text.pollinations.ai/openai",
