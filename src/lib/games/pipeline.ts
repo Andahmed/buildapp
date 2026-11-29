@@ -91,7 +91,6 @@ export function secureGameHtml(html: string): string {
 }
 
 function gameHtmlDiagnostics(raw: string) {
-  const lower = raw.toLowerCase();
   return {
     chars: raw.length,
     doctype: /^\s*<!doctype html/i.test(raw),
