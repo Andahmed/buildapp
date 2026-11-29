@@ -51,7 +51,7 @@ async function trainOne(emp: Emp): Promise<{ skill: string; summary: string } | 
     if (lines.length) evidence = `\nشغله الفعلي الأخير (ركز على نقاط ضعفه هو):\n${lines.join("\n")}`;
   } catch { /* مفيش سجل بعد */ }
 
-  const ref = formatRolePlaybook(emp.name, emp.role, 1800);
+  const ref = formatRolePlaybook(emp.name, emp.role, 3000);
   const field = DEPT_FIELD[emp.dept] || emp.dept;
   const system = `أنت نور، مدربة في ${COMPANY_NAME}. بتدربي موظف واحد بس: ${emp.name}، وظيفته: ${emp.role}، مجاله: ${field}.
 التدريب لازم يكون في مجال ${emp.role} تحديداً وبأدوات وممارسات شغله اليومي، مش مهارة عامة ولا تقنية لا تخص دوره.
