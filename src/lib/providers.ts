@@ -809,7 +809,6 @@ export async function callLLM(
   const startedAt = Date.now();
   const TOTAL_DEADLINE_MS = 6 * 60_000; // سقف كلي لطلب واحد — بعده نفشل بصدق بدل التعليق بدون نهاية
   for (let round = 0; round < 3; round++) {
-  for (let round = 0; round < 3; round++) {
     if (round > 0 && Date.now() - startedAt > TOTAL_DEADLINE_MS) break;
     let text = "";
     let provider = "unknown";
