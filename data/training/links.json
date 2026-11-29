@@ -1,0 +1,352 @@
+[
+ {
+  "source": "https://freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8",
+  "claimed_license": "fCC terms",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://theodinproject.com/paths/full-stack-javascript",
+  "claimed_license": "CC non-commercial",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+  "claimed_license": "CC BY-SA 2.5",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://javascript.info",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://exercism.org/tracks/javascript",
+  "claimed_license": "open source",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://exercism.org/tracks/typescript",
+  "claimed_license": "open source",
+  "lang": "typescript"
+ },
+ {
+  "source": "https://codewars.com",
+  "claimed_license": "proprietary",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://typescriptlang.org/docs/handbook/intro.html",
+  "claimed_license": "MS copyright",
+  "lang": "typescript"
+ },
+ {
+  "source": "https://cs50.harvard.edu/python/",
+  "claimed_license": "CC BY-NC-SA 4.0",
+  "lang": "python"
+ },
+ {
+  "source": "https://freecodecamp.org/learn/scientific-computing-with-python/",
+  "claimed_license": "fCC terms",
+  "lang": "python"
+ },
+ {
+  "source": "https://exercism.org/tracks/python",
+  "claimed_license": "open source",
+  "lang": "python"
+ },
+ {
+  "source": "https://docs.python.org/3/tutorial/",
+  "claimed_license": "PSF",
+  "lang": "python"
+ },
+ {
+  "source": "https://automatetheboringstuff.com",
+  "claimed_license": "CC BY-NC-SA 4.0",
+  "lang": "python"
+ },
+ {
+  "source": "https://projecteuler.net",
+  "claimed_license": "link-only",
+  "lang": "python"
+ },
+ {
+  "source": "https://natureofcode.com",
+  "claimed_license": "CC NC",
+  "lang": "physics"
+ },
+ {
+  "source": "https://gamemath.com/book/intro.html",
+  "claimed_license": "copyrighted",
+  "lang": "physics"
+ },
+ {
+  "source": "https://khanacademy.org/computing/pixar",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "physics"
+ },
+ {
+  "source": "https://learn.unity.com",
+  "claimed_license": "proprietary",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://docs.godotengine.org/en/stable/",
+  "claimed_license": "CC BY 3.0",
+  "lang": "gdscript"
+ },
+ {
+  "source": "https://gameprogrammingpatterns.com",
+  "claimed_license": "copyrighted",
+  "lang": "general"
+ },
+ {
+  "source": "https://scratchapixel.com",
+  "claimed_license": "unknown",
+  "lang": "physics"
+ },
+ {
+  "source": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/",
+  "claimed_license": "MS terms",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://exercism.org/tracks/csharp",
+  "claimed_license": "open source",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://doc.rust-lang.org/book/",
+  "claimed_license": "MIT/Apache-2.0 (claimed, verify)",
+  "lang": "rust"
+ },
+ {
+  "source": "https://github.com/rust-lang/rustlings",
+  "claimed_license": "MIT (claimed, verify)",
+  "lang": "rust"
+ },
+ {
+  "source": "https://go.dev/tour/",
+  "claimed_license": "CC BY 4.0 (claimed, verify)",
+  "lang": "go"
+ },
+ {
+  "source": "https://java-programming.mooc.fi",
+  "claimed_license": "CC BY-NC-SA 4.0",
+  "lang": "java"
+ },
+ {
+  "source": "https://kotlinlang.org/docs/koans.html",
+  "claimed_license": "Apache-2.0 (claimed, verify)",
+  "lang": "java"
+ },
+ {
+  "source": "https://exercism.org/tracks/kotlin",
+  "claimed_license": "open source",
+  "lang": "java"
+ },
+ {
+  "source": "https://docs.swift.org/swift-book/",
+  "claimed_license": "Apple, link-only",
+  "lang": "swift"
+ },
+ {
+  "source": "https://overthewire.org/wargames/bandit/",
+  "claimed_license": "unknown",
+  "lang": "shell"
+ },
+ {
+  "source": "https://linuxcommand.org/tlcl.php",
+  "claimed_license": "CC BY-NC-ND",
+  "lang": "shell"
+ },
+ {
+  "source": "https://docs.rust-embedded.org/book",
+  "claimed_license": "conflicting (CC BY-SA/MIT claims, repo shows Apache)",
+  "lang": "rust"
+ },
+ {
+  "source": "https://github.com/rust-unofficial/patterns",
+  "claimed_license": "MPL-2.0",
+  "lang": "rust"
+ },
+ {
+  "source": "https://github.com/mainmatter/100-exercises-to-learn-rust",
+  "claimed_license": "PolyForm-NC claimed, no repo license found",
+  "lang": "rust"
+ },
+ {
+  "source": "https://learncpp.com",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://en.cppreference.com",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://isocpp.github.io/CppCoreGuidelines",
+  "claimed_license": "custom",
+  "lang": "general"
+ },
+ {
+  "source": "https://w3resource.com/cpp-exercises",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://fbb-git.gitlab.io/cppannotations",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://freecodecamp.org/learn/foundational-c-sharp-with-microsoft",
+  "claimed_license": "fCC terms",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1",
+  "claimed_license": "conflicting claims (CC BY 4.0 vs MS terms)",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://robmiles.com/c-yellow-book",
+  "claimed_license": "link-only",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://w3resource.com/csharp-exercises",
+  "claimed_license": "link-only",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://learncs.org",
+  "claimed_license": "link-only",
+  "lang": "csharp"
+ },
+ {
+  "source": "https://practical-go-lessons.com",
+  "claimed_license": "link-only",
+  "lang": "go"
+ },
+ {
+  "source": "https://go101.org",
+  "claimed_license": "link-only",
+  "lang": "go"
+ },
+ {
+  "source": "https://java-programming.mooc.fi",
+  "claimed_license": "conflicting claims",
+  "lang": "java"
+ },
+ {
+  "source": "https://math.hws.edu/javanotes",
+  "claimed_license": "link-only",
+  "lang": "java"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/6-005-elements-of-software-construction-spring-2016",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "java"
+ },
+ {
+  "source": "https://developer.android.com/courses/android-basics-compose/course",
+  "claimed_license": "Apache/CC BY 2.5 claimed, unverified",
+  "lang": "java"
+ },
+ {
+  "source": "https://hackingwithswift.com/100",
+  "claimed_license": "copyright",
+  "lang": "swift"
+ },
+ {
+  "source": "https://hackingwithswift.com/100/swiftui",
+  "claimed_license": "copyright",
+  "lang": "swift"
+ },
+ {
+  "source": "https://developer.apple.com/tutorials/swiftui",
+  "claimed_license": "Apple",
+  "lang": "swift"
+ },
+ {
+  "source": "https://cs193p.sites.stanford.edu",
+  "claimed_license": "link-only",
+  "lang": "swift"
+ },
+ {
+  "source": "https://natureofcode.com",
+  "claimed_license": "CC BY-NC-SA 4.0",
+  "lang": "physics"
+ },
+ {
+  "source": "https://gamemath.com",
+  "claimed_license": "link-only",
+  "lang": "physics"
+ },
+ {
+  "source": "https://gafferongames.com",
+  "claimed_license": "copyright",
+  "lang": "physics"
+ },
+ {
+  "source": "https://gameprogrammingpatterns.com",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://github.com/RandyGaul/ImpulseEngine",
+  "claimed_license": "Zlib (not on allowed list)",
+  "lang": "physics"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "python"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "general"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "general"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "physics"
+ },
+ {
+  "source": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "physics"
+ },
+ {
+  "source": "https://openstax.org/details/books/university-physics-volume-1",
+  "claimed_license": "NC-SA claimed, unverified",
+  "lang": "physics"
+ },
+ {
+  "source": "https://openstax.org/details/books/college-physics-2e",
+  "claimed_license": "NC-SA claimed, unverified",
+  "lang": "physics"
+ },
+ {
+  "source": "https://cs50.harvard.edu/x/2024",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "general"
+ },
+ {
+  "source": "https://greenteapress.com/thinkpython2",
+  "claimed_license": "CC BY-NC claimed",
+  "lang": "python"
+ },
+ {
+  "source": "https://runestone.academy/ns/books/published/thinkcspy",
+  "claimed_license": "GNU FDL",
+  "lang": "python"
+ }
+]
