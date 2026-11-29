@@ -161,8 +161,8 @@ export async function pickProvider(preferred?: string): Promise<ProviderChoice |
 // ============ المحركات المجانية المباشرة ============
 
 // Pollinations legacy text API: anonymous generation remains available at this endpoint.
- // Live GET /models currently advertises only openai-fast in the anonymous tier.
-const POLLINATIONS_TEXT_ENDPOINT = POLLINATIONS_TEXT_ENDPOINT;
+// Live GET /models currently advertises only openai-fast in the anonymous tier.
+const POLLINATIONS_TEXT_ENDPOINT = "https://text.pollinations.ai/openai";
 const POLLINATIONS_ANONYMOUS_MODEL = "openai-fast";
 
 // ---- بوابة حد المعدل المحلية لـ Pollinations (فكرة LiteLLM: تبريد قبل الضرب مش بعده) ----

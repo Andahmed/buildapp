@@ -148,7 +148,7 @@ ${GAME_EXAMPLE_PROMPT}`;
 
     errors = checked.errors;
     console.warn(
-      `[game-validation] provider=${generated.provider}/${generated.model} attempt=${attempts} errors=${errors.join(" | ")} raw[0:500]=${lastHtml.slice(0, 500).replace(/\\r?\\n/g, "\\\\n")}`
+      `[game-validation] provider=${generated.provider}/${generated.model} attempt=${attempts} errors=${errors.join(" | ")} raw[0:500]=${lastHtml.slice(0, 500).replace(/\r?\n/g, "\\n")}`
     );
     for (let repairAttempt = 0; repairAttempt < 2; repairAttempt++) {
       attempts++;
@@ -163,7 +163,7 @@ ${GAME_EXAMPLE_PROMPT}`;
       errors = checked.errors;
       if (!checked.ok) {
         console.warn(
-          `[game-validation] provider=${repaired.provider}/${repaired.model} attempt=${attempts} errors=${errors.join(" | ")} raw[0:500]=${lastHtml.slice(0, 500).replace(/\\r?\\n/g, "\\\\n")}`
+          `[game-validation] provider=${repaired.provider}/${repaired.model} attempt=${attempts} errors=${errors.join(" | ")} raw[0:500]=${lastHtml.slice(0, 500).replace(/\r?\n/g, "\\n")}`
         );
       }
     }
