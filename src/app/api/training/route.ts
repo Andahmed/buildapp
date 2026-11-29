@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { extractJSON } from "@/lib/ai";
 import { callLLM } from "@/lib/providers";
+import { formatRolePlaybook } from "@/lib/role-playbooks";
 import { COMPANY_NAME } from "@/lib/employees";
 
 export const dynamic = "force-dynamic";
@@ -50,11 +51,12 @@ async function trainOne(emp: Emp): Promise<{ skill: string; summary: string } | 
     if (lines.length) evidence = `\nشغله الفعلي الأخير (ركز على نقاط ضعفه هو):\n${lines.join("\n")}`;
   } catch { /* مفيش سجل بعد */ }
 
+  const ref = formatRolePlaybook(emp.name, emp.role, 1800);
   const field = DEPT_FIELD[emp.dept] || emp.dept;
   const system = `أنت نور، مدربة في ${COMPANY_NAME}. بتدربي موظف واحد بس: ${emp.name}، وظيفته: ${emp.role}، مجاله: ${field}.
 التدريب لازم يكون في مجال ${emp.role} تحديداً وبأدوات وممارسات شغله اليومي، مش مهارة عامة ولا تقنية لا تخص دوره.
 مهاراته الحالية: ${skills.join("، ") || "—"}.
-مهارات اتدرب عليها قبل كده (متكررهاش): ${past.map((p) => p.skill).join("، ") || "—"}.${evidence}
+مهارات اتدرب عليها قبل كده (متكررهاش): ${past.map((p) => p.skill).join("، ") || "—"}.${evidence}${ref ? `\nمرجع مفتوح المصدر لدوره (اختاري منه مهارة جديدة لسه ماتدرّبش عليها وحوّليها لتمرين عملي):\n${ref}` : ""}
 ردك JSON بس بدون أي كلام زيادة:
 {"skill":"اسم المهارة الجديدة","summary":"تمرين عملي قصير من شغل ${emp.role} (سطرين لثلاثة)"}`;
 
