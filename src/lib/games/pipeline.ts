@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. زد level أو stage عند إكمال مفاتيح كل مرحلة وحدّث HUD بالمرحلة الحالية. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. يجب أن تقرأ دوال الحركة keys.left وkeys.right كي تحرك أزرار اللمس اللاعب، إلى جانب الأسهم وWASD. حوّل قيم الحركة إلى boolean باستخدام !! حتى لا تصبح السرعة NaN عند عدم الضغط. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. خزّن #overlay في متغير overlay. عند بدء اللعب اجعل overlay.style.display="none"، وعند الفوز أو الخسارة اجعله "block". حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. زد level أو stage عند إكمال مفاتيح كل مرحلة وحدّث HUD بالمرحلة الحالية. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. يجب أن تقرأ دوال الحركة keys.left وkeys.right كي تحرك أزرار اللمس اللاعب، إلى جانب الأسهم وWASD. حوّل قيم الحركة إلى boolean باستخدام !! حتى لا تصبح السرعة NaN عند عدم الضغط. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -11,9 +11,9 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. اجعل دوال الحركة تقرأ keys.left وkeys.right بالإضافة إلى مفاتيح الكيبورد، واستخدم !! لتحويل القيم إلى true/false قبل الطرح. يجب أن يظهر level++ أو stage++ في انتقال المرحلة، وأن يتغير HUD. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
+export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أخفِ overlay.style.display="none" عند البدء وأظهره مجدداً عند الفوز أو الخسارة بقيمة "block". أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. اجعل دوال الحركة تقرأ keys.left وkeys.right بالإضافة إلى مفاتيح الكيبورد، واستخدم !! لتحويل القيم إلى true/false قبل الطرح. يجب أن يظهر level++ أو stage++ في انتقال المرحلة، وأن يتغير HUD. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً، وتأكد أن keys.left وkeys.right تؤثران فعلياً في الحركة وأن السرعة لا تصبح NaN عند عدم الضغط، وانتقالاً صريحاً بين المراحل باستخدام level++ أو stage++. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. أخفِ overlay عند بدء اللعب وأظهره عند الفوز والخسارة. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً، وتأكد أن keys.left وkeys.right تؤثران فعلياً في الحركة وأن السرعة لا تصبح NaN عند عدم الضغط، وانتقالاً صريحاً بين المراحل باستخدام level++ أو stage++. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
 function assembleGameHtml(raw: string, title: string): string {
   const trimmed = raw.trim().replace(/^```(?:javascript|js|html)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
@@ -173,6 +173,7 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     if (nodes.start.isConnected && click) click({ preventDefault: noop });
     else if (typeof sandbox.onkeydown === "function") (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: noop });
     if (typeof nextFrame === "function") (nextFrame as () => void)();
+    if (nodes.overlay.style.display !== "none") errors.push("شاشة البداية لم تُخفَ بعد الضغط على زر البدء.");
     const rightButton = buttons[1];
     const rightHandler = rightButton.listeners.pointerdown ?? rightButton.onpointerdown;
     if (typeof rightHandler !== "function") errors.push("زر اللمس لليمين لا يملك معالج pointerdown.");
@@ -208,6 +209,8 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     if (!/keys\.left|keys\[['"]left['"]\]/i.test(allScript) || !/keys\.right|keys\[['"]right['"]\]/i.test(allScript)) {
       errors.push("أزرار اللمس لليسار واليمين غير مرتبطة فعلياً بحركة اللاعب (يجب قراءة keys.left وkeys.right).");
     }
+    if (!/overlay\\.style\\.display\\s*=\\s*["\x27]none["\x27]/i.test(allScript)) errors.push("يجب إخفاء شاشة البداية عبر overlay.style.display=none عند البدء.");
+    if (!/overlay\\.style\\.display\\s*=\\s*["\x27](?:block|grid)["\x27]/i.test(allScript)) errors.push("يجب إظهار شاشة النهاية عبر overlay.style.display=block عند الفوز أو الخسارة.");
     errors.push(...testGeneratedGameRuntime(allScript));
   }
 
