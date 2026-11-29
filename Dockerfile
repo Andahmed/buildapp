@@ -28,6 +28,9 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 # القاعدة على الـ volume الدايم — ممكن تتكتب فوقيها بـ DATABASE_URL من المنصة
 ENV DATABASE_URL=file:/data/custom.db
+# متصفح آلي لأداة screenshot عند الوكلاء (يزوّد حجم الصورة تقريباً 300MB)
+ENV CHROME_PATH=/usr/bin/chromium
+RUN apt-get update && apt-get install -y --no-install-recommends chromium fonts-noto-core fonts-noto-color-emoji && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
