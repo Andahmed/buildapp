@@ -55,19 +55,41 @@ export function getRolePlaybook(name: string, role: string): RolePlaybookItem[] 
 }
 
 /** نص مختصر لحقنه في سياق الوكيل أو في جلسة التدريب. */
-export function formatRolePlaybook(name: string, role: string, maxChars = 5500): string {
+const CURRICULUM_KEYS: [string, RegExp][] = [
+  ["p14", /gdscript|godot|جودو/i], ["p7", /c#|csharp|سي ?شارب|unity|يونيتي/i], ["p10", /rust|رست/i], ["p11", /\bgo\b|golang|\.go\b/i],
+  ["p12", /java\b|kotlin|جافا\b|كوتلن|\.java\b/i], ["p13", /swift|سويفت/i], ["p9", /node|backend|api|sql|express|خلفية|قاعدة بيانات|server\.js/i],
+  ["p8", /html|css|react|frontend|واجهة|صفحة/i], ["p5", /bash|shell|\.sh\b|شيل|لينكس|linux/i], ["p4", /python|بايثون|\.py\b|argparse/i],
+  ["p3", /phaser|three|next\.?js|canvas|لعبة|game/i], ["p6", /agent|وكيل|برومبت نظام|system prompt/i],
+  ["p2", /lint|gts|style|أسلوب|تنسيق/i], ["p1", /typescript|تايب ?سكربت|javascript|جافا ?سكربت|\.ts\b|state machine|آلة حالات/i],
+];
+/** دروس المنهج المطابقة لنص المهمة (حد أقصى 2) بميزانية أكبر عشان ما تتقصش. */
+function pickCurriculum(name: string, mission: string): RolePlaybookItem[] {
+  // مفتاح تجربة A/B: بدون دروس المنهج (متغير بيئة أو علامة في أول المهمة)
+  if (process.env.CURRICULUM_OFF === "1" || mission.startsWith("[بدون-منهج]")) return [];
+  const all = (ROLE_SKILLS_LOOP[name] ?? []).filter((i) => i.source.startsWith("external/PROGRAMMER_CURRICULUM.md#"));
+  const picked: RolePlaybookItem[] = [];
+  for (const [k, re] of CURRICULUM_KEYS) {
+    if (picked.length >= 2) break;
+    if (re.test(mission)) { const it = all.find((i) => i.source.endsWith("#" + k)); if (it && !picked.includes(it)) picked.push(it); }
+  }
+  return picked;
+}
+
+export function formatRolePlaybook(name: string, role: string, maxChars = 5500, mission = ""): string {
   const base = getRolePlaybook(name, role);
   const hit = [...(ROLE_SKILL_LIBRARY[name] ?? []), ...(ROLE_SKILLS_EXTRA[name] ?? []), ...(ROLE_TECHNIQUES[name] ?? [])];
-  const web = [...(ROLE_SKILLS_WEB[name] ?? []), ...(ROLE_SKILLS_LOOP[name] ?? [])];
+  const loop = (ROLE_SKILLS_LOOP[name] ?? []).filter((i) => !i.source.startsWith("external/PROGRAMMER_CURRICULUM.md#"));
+  const web = [...(ROLE_SKILLS_WEB[name] ?? []), ...loop];
   const items = [...base, ...hit, ...web];
-  if (!items.length) return "";
+  const lessons = pickCurriculum(name, mission).map((i) => `### ${i.title} (منهج التعلم، مصدر خارجي)\n${i.description}\n${i.text}`.slice(0, 2200)).join("\n\n");
+  if (!items.length) return lessons;
   // ميزانية لكل مرجع عشان الأخير ما يتقصش بالكامل؛ مهارات الألعاب والتصحيح (web) وزنها ضعف
   const weights = items.map((i) => (web.includes(i) ? 2 : 1));
   const totalW = weights.reduce((a, b) => a + b, 0);
   return items
     .map((i, k) => `### ${i.title} (مرجع مفتوح المصدر: ${i.source})\n${i.description}\n${i.text}`.slice(0, Math.max(500, Math.floor((maxChars * weights[k]) / totalW))))
     .join("\n\n")
-    .slice(0, maxChars);
+    .slice(0, maxChars) + (lessons ? "\n\n" + lessons : "");
 }
 
 const SOURCE_LICENSE: Record<string, string> = {
