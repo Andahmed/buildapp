@@ -75,3 +75,9 @@ https://github.com/obra/superpowers. مقتطفات من مهارات التصح
 
 ## الجولة 4: أفكار من GitHub (بدون نقل كود)
 قرينا README ومهارات من leigest519/OpenGame (Apache-2.0)، وOpenBMB/ChatDev (Apache-2.0)، وseb1n/awesome-ai-agent-skills (MIT)، وتأكدنا من ملف LICENSE في كل مستودع. استخرجنا الأفكار العامة بس (حلقة تشخيص وإصلاح، نقاط تفتيش بين المراحل، تقييم بمعايير وبوابة إصدار) وأعدنا صياغتها بالعربي من الصفر في src/lib/role-skills-loop.ts. لم نطّلع على أو ننسخ kobay وplaywright وغيرها (مذكورة كأفكار من محتوى خارجي غير متحقق منه). Tencent/Game-Creation-Agents رخصتها غير واضحة فلم تُستخدم.
+
+## Course material ingested as lesson text (round 5)
+- The Rust Programming Language (rust-lang/book), chapters 4.1, 4.2, 9.2 and 11.1. Dual MIT / Apache-2.0 (LICENSE-MIT and LICENSE-APACHE read in the repo). Copyright The Rust Project Developers. Stored in the local database through /api/courses, not in this repository.
+- Course lessons written by the owner (source label "011-original", license "own-original"): the owner confirmed on 2026-11-30 that they are his and free to use. Stored in the local database only.
+- Link-only entries (no text kept): sources whose license is not MIT, Apache-2.0 or CC BY, or is unverified.
+- Checked but not yet ingested as text: godotengine/godot-docs (CC BY 3.0 per its README, except the classes/ folder), rust-lang/rustlings (MIT). The Go tour repo (golang/tour) is BSD-3-Clause and is not on the allowed list.
