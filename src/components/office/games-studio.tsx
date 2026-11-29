@@ -44,11 +44,11 @@ export function GamesStudio() {
 
   useEffect(() => { void loadProjects(); }, [loadProjects]);
 
-  async function createGame() {
+  async function createGame(mode: "ai" | "starter" = "ai") {
     if (prompt.trim().length < 8) { setError("اكتب وصف اللعبة بشكل أوضح."); return; }
     setBusy(true); setError(""); setNotice("");
     try {
-      const res = await fetch("/api/games", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, title }) });
+      const res = await fetch("/api/games", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, title, mode }) });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "فشل إنشاء اللعبة");
       setActive(json.project); setTitle(""); setPrompt(""); setShowCode(false); setNotice(json.generationMode === "built-in-fallback" ? "كل مزودي الذكاء الاصطناعي غير متاحين حالياً؛ أنشأنا لك لعبة تجريبية قابلة للعب من القالب الداخلي، وحفظناها. جرّب مرة أخرى لاحقاً للحصول على توليد AI كامل." : `اتعملت اللعبة بالذكاء الاصطناعي عبر ${json.provider || "المحرك المتاح"} واتحفظ الإصدار الأول.`);
@@ -123,9 +123,14 @@ export function GamesStudio() {
               <div className="mt-2 flex flex-wrap gap-2">
                 {IDEAS.map((idea) => <button key={idea} onClick={() => setPrompt(idea)} className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] text-stone-600 hover:border-emerald-300 hover:text-emerald-700">+ فكرة جاهزة</button>)}
               </div>
-              <Button onClick={createGame} disabled={busy || prompt.trim().length < 8} className="mt-4 h-11 w-full bg-emerald-600 font-bold hover:bg-emerald-700">
-                {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> جاري بناء اللعبة...</> : <><Sparkles className="h-4 w-4" /> ابنِ اللعبة بالذكاء الاصطناعي</>}
-              </Button>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                <Button onClick={() => createGame("ai")} disabled={busy || prompt.trim().length < 8} className="h-11 bg-emerald-600 font-bold hover:bg-emerald-700">
+                  {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> جاري البناء...</> : <><Sparkles className="h-4 w-4" /> توليد بالذكاء الاصطناعي</>}
+                </Button>
+                <Button onClick={() => createGame("starter")} disabled={busy || prompt.trim().length < 8} variant="outline" className="h-11 border-emerald-200 font-bold text-emerald-800 hover:bg-emerald-50">
+                  <Play className="h-4 w-4" /> جرّب لعبة فورية بدون API
+                </Button>
+              </div>
               <p className="mt-2 text-center text-[10px] leading-5 text-stone-400">الأولوية لمزودي الذكاء الاصطناعي المتصلين في تبويب «المفاتيح». يوجد قالب لعب داخلي احتياطي يعمل بدون API عند تعطل جميع المزودين، وسيتم توضيح استخدامه.</p>
             </section>
           ) : (
