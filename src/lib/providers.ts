@@ -431,11 +431,22 @@ async function* openaiStream(
   body: Record<string, unknown>,
   timeoutMs: number
 ): AsyncGenerator<string> {
+  // مهلة "سكون" بدل مهلة كلية: الرد الطويل (كود كامل من موديل تفكير) مسموح طالما البيانات بتتدفق،
+  // ولو السيرفر سكت timeoutMs ثانية نقطع. وفي سقف كلي 8 دقايق عشان ما نعلقش للأبد.
+  const controller = new AbortController();
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const bump = () => {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => controller.abort(new DOMException("idle timeout", "TimeoutError")), timeoutMs);
+  };
+  const totalTimer = setTimeout(() => controller.abort(new DOMException("total timeout", "TimeoutError")), 8 * 60_000);
+  bump();
+  try {
   const res = await fetch(url, {
     method: "POST",
     headers: { ...headers, Accept: "text/event-stream" },
     body: JSON.stringify({ ...body, stream: true }),
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: controller.signal,
   });
   if (!res.ok || !res.body) {
     const t = await res.text().catch(() => "");
@@ -451,6 +462,7 @@ async function* openaiStream(
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
+    bump();
     buf += decoder.decode(value, { stream: true });
     const lines = buf.split("\n");
     buf = lines.pop() ?? "";
@@ -477,6 +489,10 @@ async function* openaiStream(
     }
   }
   if (!emitted) throw new Error("الرد الفوري كان فاضي");
+  } finally {
+    if (idleTimer) clearTimeout(idleTimer);
+    clearTimeout(totalTimer);
+  }
 }
 
 /** تقسيم نص كامل إلى chunks متقاربة — للمحركات اللي مفيهاش streaming حقيقي */
@@ -756,6 +772,15 @@ export async function* streamLLM(
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         if (attempt.keyId) coolKey(attempt.keyId, err);
+        // مهلة انتهت (محرك بطيء/موديل تفكير طويل): إعادة نفس المحرك بتحرق نفس المهلة تاني — ننتقل للي بعده فوراً
+        const isTimeout =
+          (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) || /timed? ?out|aborted|مهلة/i.test(msg);
+        if (isTimeout) {
+          errors.push(`${attempt.name}: انتهت المهلة`);
+          console.error(`[providers] ${attempt.name} انتهت المهلة → ننتقل للمحرك التالي`);
+          void markKeyStatus(attempt.keyId, "failed");
+          break;
+        }
         if (!isRetryable(err) || tryNo === 2) {
           errors.push(`${attempt.name}: ${msg.slice(0, 140)}`);
           console.error(`[providers] ${attempt.name} فشل نهائي → ${msg.slice(0, 180)}`);
@@ -781,17 +806,24 @@ export async function callLLM(
 ): Promise<LLMResult> {
   // لو كل المحركات المجانية اتحدت بحد المعدل، نستنى التبريد (٣٠ث) ونعيد لحد مرتين قبل ما نفشل
   let lastErr: unknown;
+  const startedAt = Date.now();
+  const TOTAL_DEADLINE_MS = 6 * 60_000; // سقف كلي لطلب واحد — بعده نفشل بصدق بدل التعليق بدون نهاية
   for (let round = 0; round < 3; round++) {
+  for (let round = 0; round < 3; round++) {
+    if (round > 0 && Date.now() - startedAt > TOTAL_DEADLINE_MS) break;
     let text = "";
     let provider = "unknown";
     let model = "";
     try {
       for await (const chunk of streamLLM(messages, opts)) {
         if (chunk.meta) {
+          // محرك جديد بدأ (بعد مهلة محرك سابق قطع وسط الرد) — نبدأ النص من الصفر عشان ما يتكررش
+          text = "";
           provider = chunk.meta.provider;
           model = chunk.meta.model;
         }
         if (chunk.delta) text += chunk.delta;
+        if (Date.now() - startedAt > TOTAL_DEADLINE_MS) throw new Error("كل المحركات فشلت — تعدّى الحد الأقصى للوقت");
       }
       if (!text.trim()) throw new Error(`كل المحركات فشلت — الرد النهائي فاضي`);
       return { text, provider, model };
