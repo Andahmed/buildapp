@@ -56,3 +56,12 @@ https://github.com/gotalab/cc-sdd. المصدر ياباني (إنجليزي و�
 - Infosys/Infosys-Agentic-Foundry (MIT) و KarmaloopAI/Jiva (MIT): أطر تشغيل كاملة، مش محتوى مهارات.
 - ConardLi/garden-skills و j5ik2o/okite-ai (MIT) و agency-agents-ja: محتوى صيني أو ياباني، متدمجش لقاعدة العربي فقط.
 - mayurrathi/awesome-agent-skills و pravidhi-net/skills: بدون ترخيص، لم تُنسخ.
+
+## gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0)
+https://github.com/gamedev-skills/awesome-gamedev-agent-skills. المؤلف: Abhishek Barali والمساهمون (حقوق 2026، انظر NOTICE في الريبو). مقتطفات قصيرة من مهارات Phaser 4 وThree.js والفيزياء وتحسين الإحساس باللعب والكاميرا والإدخال والحفظ والأداء والـshaders بتخدم زين وملك وجنى وياسين في src/lib/role-skills-web.ts. أسماء المحركات علامات تجارية لأصحابها.
+
+## obra/superpowers (MIT)
+https://github.com/obra/superpowers. مقتطفات من مهارات التصحيح المنهجي (systematic-debugging) وTDD والتحقق قبل الإعلان عن الإنجاز وكتابة الخطط ومراجعة الكود والتنفيذ بوكلاء فرعيين، في src/lib/role-skills-web.ts.
+
+## جلسة الويب الأوسع: مقالات مراجعة، أفكار فقط
+مقالات harness engineering (Google Developers Blog، Martin Fowler، HumanLayer، HuggingFace agentic-evals) حقوقها لأصحابها، وسجّلنا مصدرها كإلهام لقاعدة تقييم المسار والنتيجة معاً بدون نقل نص.
