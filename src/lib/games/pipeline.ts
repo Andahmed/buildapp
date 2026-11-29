@@ -9,7 +9,7 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب لعبة HTML5 كاملة في ملف واحد لا يتجاوز 3000 حرف قدر الإمكان. استخدم Canvas واحداً وCSS مختصراً وJavaScript مضغوطاً بلا تعليقات أو زخرفة زائدة. ابدأ بـ <!doctype html> وأنهِ بـ </html>. اجعل ثلاث مراحل حقيقية عبر مصفوفة إعدادات (قرية نيلية/معبد/قلعة)، مع اختلاف الخلفية والعقبات وسرعة الأعداء، وزعيم في المرحلة الثالثة، وصحة ونقاط وانتقال مرحلة وفوز وخسارة وإعادة لعب. أزرار لمس كبيرة للحركة والقفز، وkeydown/keyup للكيبورد. لا تكتب شرحاً أو fences.
+export const GAME_BUILD_TASK_PROMPT = `اكتب لعبة منصات HTML5 عربية صغيرة جداً في ملف واحد (يفضل أقل من 2800 حرف). استخدم Canvas واحداً، لاعباً مستطيلاً مع جاذبية وقفز وتصادم بسيط، وثلاث مراحل عبر مصفوفة ألوان/سرعات/عوائق مختلفة: قرية النيل ثم المعبد ثم قلعة الظلال. اجمع 3 مفاتيح في كل مرحلة، وتجنب عدوين؛ المرحلة الثالثة فيها زعيم له 3 نقاط صحة ويُهزم بزر الهجوم X. أظهر الصحة والمفاتيح والنقاط والمرحلة. أزرار لمس واضحة يسار/يمين/قفز/هجوم مع pointerdown وpointerup، وتحكم أسهم/WASD/Space/X. شاشة بداية وزر بدء، انتقال تلقائي بين المراحل، فوز وخسارة وزر إعادة لعب. عرّف كل المتغيرات قبل استخدامها (بما فيها keysCount إن استعملته)، وابدأ بحالة لاعب صالحة قبل أول requestAnimationFrame. لا تستخدم تعليقات أو زخرفة أو مكتبات أو setTimeout. ابدأ بـ <!doctype html> وأنهِ بـ </html>. لا تضع فاصلة عربية أو أي ترقيم عربي خارج النصوص المقتبسة في JavaScript. أخرج HTML فقط بلا fences.
 `;
 
 export const GAME_CONTINUE_SYSTEM_PROMPT = `أكمل الجزء التالي من ملف HTML/JavaScript مبتور. أخرج النص الذي يأتي مباشرة بعد آخر حرف فقط؛ لا تكرر أي حرف أو سطر سابق، ولا تبدأ من جديد بـ doctype أو html أو head. لا تستخدم Markdown أو fences. أكمل التعليمة/السطر المفتوح أولاً، ثم أكمل اللعبة وأغلق script ثم body ثم html. إذا كان كل شيء مكتملاً، أخرج فقط </body></html> عند الحاجة.`;
@@ -26,7 +26,7 @@ function appendGameContinuation(previous: string, rawPart: string): string {
   return previous + part;
 }
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة. أصلح أخطاء وقت التشغيل أيضاً: هيّئ اللاعب قبل أول إطار، وعرّف جميع متغيرات HUD مثل keysCount، واختبر أول إطار بعد بدء اللعبة.
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة اللعبة كملف HTML واحد كامل وصغير من <!doctype html> حتى </html>. لا تشرح ولا تستخدم fences. أصلح أخطاء الفحص وأخطاء وقت التشغيل حرفياً، ولا تكرر CSS مطولاً: استخدم Canvas بسيطاً وJavaScript مضغوطاً. تأكد أن أول frame يعمل، وكل متغير معرف، وأحداث اللمس موجودة فعلاً. لا تستخدم الفاصلة العربية خارج النصوص. احتفظ بثلاث مراحل فعلية وتحكم اللمس والكيبورد وشاشات البداية والفوز والخسارة. أصلح أخطاء وقت التشغيل أيضاً: هيّئ اللاعب قبل أول إطار، وعرّف جميع متغيرات HUD مثل keysCount، واختبر أول إطار بعد بدء اللعبة.
 طلب اللعبة:
 `;
 
@@ -131,6 +131,8 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     onkeyup: null,
     navigator: { userAgent: "ChatGPT Game Smoke", maxTouchPoints: 1 },
     performance: { now: () => 0 },
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
     requestAnimationFrame: (callback: unknown) => {
       if (typeof callback === "function") nextFrame = callback;
       return 1;
