@@ -30,3 +30,14 @@ Only ideas (tool-call then verify, plan revision, memory summarising, retrieval 
 
 ## Reviewed, not merged
 VoltAgent/awesome-agent-skills (MIT, a link list only), jnMetaCode/agency-agents-zh and sscodeai/agency-agents-ja (MIT, translations of the same roles; Chinese/Japanese text conflicts with the Arabic-only rule), sarvamai/skills (Apache-2.0, Indic speech and translation), ankitjh4/indic-ai-skills (MIT, Indian consumer apps).
+
+## aliyun/ai-agent-handbook (Apache-2.0)
+https://github.com/aliyun/ai-agent-handbook. المصدر صيني. اتأخدت منه أفكار تقنية (حلقة الكود الداخلية والخارجية، فصل الكاتب عن المراجع، عقد الأداة، Badcase إلى تجربة، مكتبة الخبرة) وأعدنا صياغتها بالعربي في src/lib/role-techniques.ts. مفيش نص صيني منقول.
+
+## kangarooking/system-prompt-skills (MIT)
+https://github.com/kangarooking/system-prompt-skills. أفكار فقط (التفويض، إدارة السياق، خطة ثم تنفيذ، الذاكرة) بصياغة عربية جديدة في src/lib/role-techniques.ts.
+
+## جلسة بحث المنصات الصينية: راجعناها ولم ندمجها
+- modelscope/ms-agent و modelscope-skills (Apache-2.0): إطار Python للمهارات، لا ينطبق على تطبيقنا.
+- kangarooking/cangjie-skill (MIT) و HeiGeAi/200-agent (MIT) و xwh630/ai-agent-handbook (MIT): محتوى صيني عام، متدمجش لقاعدة العربي فقط.
+- goehou/learn-agent: بدون ترخيص، لم يُنسخ.
