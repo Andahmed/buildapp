@@ -37,7 +37,16 @@ export function extractGameHtml(raw: string): string {
   const lower = value.toLowerCase();
   const start = lower.indexOf("<!doctype html");
   const alt = lower.indexOf("<html");
-  const html = (start >= 0 ? value.slice(start) : alt >= 0 ? value.slice(alt) : value).trim();
+  let html = (start >= 0 ? value.slice(start) : alt >= 0 ? value.slice(alt) : value).trim();
+  // Normalize a missing head wrapper when the model already supplied a valid body boundary.
+  if (!/<head[\\s>]/i.test(html) && /<body[\\s>]/i.test(html)) {
+    const htmlOpen = html.match(/<html[\\s>][^>]*>/i);
+    const bodyAt = html.search(/<body[\\s>]/i);
+    if (htmlOpen && bodyAt > htmlOpen.index! + htmlOpen[0].length) {
+      const at = htmlOpen.index! + htmlOpen[0].length;
+      html = html.slice(0, at) + "\\n<head>\\n" + html.slice(at, bodyAt) + "\\n</head>\\n" + html.slice(bodyAt);
+    }
+  }
   const required: Array<[RegExp, string]> = [
     [/^<!doctype html/i, "doctype"],
     [/<html[\s>]/i, "html"],
@@ -178,6 +187,15 @@ ${planResult.text.slice(0, 1200)}`;
       ], { maxTokens: 1500, temperature: 0.15 });
       lastProvider = repaired;
       lastHtml = repaired.text;
+      for (let continuationAttempt = 0; continuationAttempt < 2 && !/<\\/html\\s*>/i.test(lastHtml); continuationAttempt++) {
+        const continuation = await callLLM([
+          { role: "system", content: GAME_CONTINUE_SYSTEM_PROMPT },
+          { role: "user", content: "أكمل الملف التالي من آخر حرف تماماً. آخر جزء من النص للسياق، لا تعِد كتابته:\\n" + lastHtml.slice(-2200) },
+        ], { maxTokens: 1500, temperature: 0.15 });
+        lastProvider = continuation;
+        lastHtml = appendGameContinuation(lastHtml, continuation.text);
+        console.log("[game-continuation] repairPart=" + (continuationAttempt + 1) + " totalChars=" + lastHtml.length + " hasHtmlEnd=" + /<\\/html\\s*>/i.test(lastHtml));
+      }
       checked = inspectGeneratedGame(lastHtml);
       if (checked.ok) return { html: secureGameHtml(checked.html), provider: repaired.provider, model: repaired.model, attempts, plan: planResult.text };
       errors = checked.errors;
