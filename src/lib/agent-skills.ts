@@ -1,3 +1,5 @@
+import { formatRolePlaybook } from "@/lib/role-playbooks";
+
 /**
  * طبقة المهارات المشتركة للموظفين الذكيين.
  * كل موظف يحتفظ بتخصصه وأدواته وذاكرته، بينما يشترك الجميع في دورة Agent واحدة.
@@ -29,6 +31,7 @@ export function buildEmployeeAgentContext(
 ): string {
   const skills = parseList(employee.skills);
   const tools = parseList(employee.tools);
+  const playbook = formatRolePlaybook(employee.name, employee.role);
   const memoryText = memories.length
     ? memories.map((m, i) => `${i + 1}. [${m.kind}] ${m.content.slice(0, 500)}`).join("\n")
     : "لا توجد ذكريات سابقة مرتبطة حتى الآن.";
@@ -39,7 +42,8 @@ export function buildEmployeeAgentContext(
     `تعليمات التخصص: ${employee.systemPrompt || "التزم بدورك الوظيفي."}`,
     `المهارات المسجلة: ${skills.join("، ") || "تُحدد حسب المهمة"}.`,
     `التكاملات المسجلة للموظف: ${tools.join("، ") || "لا توجد تكاملات مخصصة"}.`,
+    (playbook ? `مرجع تخصصك (ممارسات جاهزة لدورك، طبّق منها ما يخص المهمة):\n${playbook}` : ""),
     `ذاكرة الموظف السابقة:\n${memoryText}`,
     "قواعد التنفيذ: استخدم المهارات المناسبة من تخصصك، واستعن بزميل فقط عند وجود مهمة فرعية واضحة. التكامل المسجل لا يعني أن الأداة متصلة فعلياً؛ تحقق قبل الادعاء باستخدامها."
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
