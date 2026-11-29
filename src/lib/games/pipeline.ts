@@ -209,8 +209,8 @@ export function inspectGeneratedGame(raw: string): GameCodeCheck {
     if (!/keys\.left|keys\[['"]left['"]\]/i.test(allScript) || !/keys\.right|keys\[['"]right['"]\]/i.test(allScript)) {
       errors.push("أزرار اللمس لليسار واليمين غير مرتبطة فعلياً بحركة اللاعب (يجب قراءة keys.left وkeys.right).");
     }
-    if (!/overlay\\.style\\.display\\s*=\\s*["\x27]none["\x27]/i.test(allScript)) errors.push("يجب إخفاء شاشة البداية عبر overlay.style.display=none عند البدء.");
-    if (!/overlay\\.style\\.display\\s*=\\s*["\x27](?:block|grid)["\x27]/i.test(allScript)) errors.push("يجب إظهار شاشة النهاية عبر overlay.style.display=block عند الفوز أو الخسارة.");
+    if (!/overlay\.style\.display\s*=\s*["\x27]none["\x27]/i.test(allScript)) errors.push("يجب إخفاء شاشة البداية عبر overlay.style.display=none عند البدء.");
+    if (!/overlay\.style\.display\s*=\s*["\x27](?:block|grid)["\x27]/i.test(allScript)) errors.push("يجب إظهار شاشة النهاية عبر overlay.style.display=block عند الفوز أو الخسارة.");
     errors.push(...testGeneratedGameRuntime(allScript));
   }
 
