@@ -119,6 +119,7 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     hp: makeElement(), score: makeElement(), stage: makeElement(),
   };
   const buttons = ["left", "right", "jump", "attack"].map((key) => { const b = makeElement(); b.dataset.key = key; return b; });
+  (context as Record<string, unknown>).canvas = nodes.game;
   const documentStub = {
     querySelector: (selector: string) => selector === "canvas" || selector === "#game" ? nodes.game :
       selector === "#hud" ? nodes.hud : selector === "#overlay" ? nodes.overlay : selector === "#start" ? nodes.start : makeElement(),
