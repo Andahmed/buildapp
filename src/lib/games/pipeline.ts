@@ -1,7 +1,7 @@
 import vm from "node:vm";
 import { callLLM, type LLMResult } from "@/lib/providers";
 
-export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. زد level أو stage عند إكمال مفاتيح كل مرحلة وحدّث HUD بالمرحلة الحالية. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. يجب أن تقرأ دوال الحركة keys.left وkeys.right كي تحرك أزرار اللمس اللاعب، إلى جانب الأسهم وWASD. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
+export const GAME_SYSTEM_PROMPT = `أنت مطور ألعاب JavaScript. أخرج JavaScript فقط (ليس HTML)، بلا Markdown أو fences أو شرح. سيضع النظام كودك داخل صفحة HTML مجهزة مسبقاً فيها canvas#game وdiv#hud وdiv#overlay وbutton#start وأزرار [data-key="left|right|jump|attack"]. استخدم هذه العناصر فقط. حدّث نص الرسالة عبر #message.textContent فقط؛ لا تغيّر #overlay.textContent أو innerHTML ولا تزل زر #start من DOM. اصنع لعبة منصات عربية قابلة للعب: لاعب مع جاذبية وقفز وتصادم، 3 مراحل تختلف في الخلفية والسرعة والعقبات، مفاتيح وأعداء، وزعيم نهائي في المرحلة الثالثة، صحة ونقاط وفوز وخسارة وإعادة لعب. زد level أو stage عند إكمال مفاتيح كل مرحلة وحدّث HUD بالمرحلة الحالية. اربط لوحة المفاتيح واللمس عبر keydown/keyup وpointerdown/pointerup. يجب أن تقرأ دوال الحركة keys.left وkeys.right كي تحرك أزرار اللمس اللاعب، إلى جانب الأسهم وWASD. حوّل قيم الحركة إلى boolean باستخدام !! حتى لا تصبح السرعة NaN عند عدم الضغط. عرّف كل المتغيرات، هيّئ اللاعب قبل أول إطار، وتأكد أن أول frame يعمل بعد الضغط على زر البدء. كود موجز جداً (أقل من 2200 حرف إن أمكن)، بلا مكتبات أو شبكة أو تخزين أو parent/top أو alert. لا تستخدم فاصلة عربية خارج النصوص المقتبسة في JavaScript. `;
 
 export const GAME_EXAMPLE_PROMPT = "";
 
@@ -11,9 +11,9 @@ export const GAME_PLAN_TASK_PROMPT = `اكتب خطة عربية قصيرة جد
 الطلب:
 `;
 
-export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. اجعل دوال الحركة تقرأ keys.left وkeys.right بالإضافة إلى مفاتيح الكيبورد. يجب أن يظهر level++ أو stage++ في انتقال المرحلة، وأن يتغير HUD. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
+export const GAME_BUILD_TASK_PROMPT = `اكتب كود JavaScript فقط، كـ IIFE واحدة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حدّث #message فقط ولا تستبدل محتوى #overlay أو تحذف زر #start. أضف ثلاثة مستويات، مفاتيح، أعداء، زعيماً نهائياً، تحكماً لمسياً ولوحة مفاتيح، وبداية وفوز وخسارة وإعادة لعب. اجعل دوال الحركة تقرأ keys.left وkeys.right بالإضافة إلى مفاتيح الكيبورد، واستخدم !! لتحويل القيم إلى true/false قبل الطرح. يجب أن يظهر level++ أو stage++ في انتقال المرحلة، وأن يتغير HUD. لا تكتب HTML أو CSS أو fences. لا تتجاوز 2200 حرف إن أمكن، واجعل كل المتغيرات معرفة واللاعب مهيأ قبل loop().`;
 
-export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً، وتأكد أن keys.left وkeys.right تؤثران فعلياً في الحركة، وانتقالاً صريحاً بين المراحل باستخدام level++ أو stage++. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
+export const GAME_REPAIR_TASK_PROMPT = `أعد كتابة JavaScript فقط كـ IIFE كاملة ومختصرة (≤2200 حرف قدر الإمكان). أصلح كل أخطاء SyntaxError ووقت التشغيل المذكورة. استخدم canvas#game و#hud و#overlay و#message و#start وأزرار [data-key]. حافظ على زر #start متصلاً بالواجهة وحدّث #message فقط. هيّئ اللاعب قبل أول frame، وعرّف كل المتغيرات، وأضف pointerdown/pointerup فعلياً، وتأكد أن keys.left وkeys.right تؤثران فعلياً في الحركة وأن السرعة لا تصبح NaN عند عدم الضغط، وانتقالاً صريحاً بين المراحل باستخدام level++ أو stage++. لا تكتب HTML أو CSS أو شرحاً أو fences.`;
 
 function assembleGameHtml(raw: string, title: string): string {
   const trimmed = raw.trim().replace(/^```(?:javascript|js|html)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
@@ -71,6 +71,7 @@ export function extractGameHtml(raw: string): string {
 
 function testGeneratedGameRuntime(scriptSource: string): string[] {
   const errors: string[] = [];
+  const drawErrors: string[] = [];
   let nextFrame: unknown = null;
   type MockElement = {
     style: Record<string, unknown>;
@@ -78,6 +79,8 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     children: unknown[];
     dataset: Record<string, string>;
     listeners: Record<string, (event?: unknown) => void>;
+    onpointerdown?: (event?: unknown) => void;
+    onpointerup?: (event?: unknown) => void;
     onclick?: (event?: unknown) => void;
     innerHTML: string;
     textContent: string;
@@ -97,7 +100,17 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     click: () => void;
     classList: { add: () => void; remove: () => void; toggle: () => void; contains: () => boolean };
   };
+  const finiteArgs = (name: string, args: unknown[]) => {
+    if (args.some((value) => typeof value !== "number" || !Number.isFinite(value))) drawErrors.push(name + " received a non-finite coordinate");
+  };
   const context = new Proxy({
+    fillRect: (...args: unknown[]) => finiteArgs("fillRect", args.slice(0, 4)),
+    clearRect: (...args: unknown[]) => finiteArgs("clearRect", args.slice(0, 4)),
+    strokeRect: (...args: unknown[]) => finiteArgs("strokeRect", args.slice(0, 4)),
+    arc: (...args: unknown[]) => finiteArgs("arc", args.slice(0, 5)),
+    moveTo: (...args: unknown[]) => finiteArgs("moveTo", args.slice(0, 2)),
+    lineTo: (...args: unknown[]) => finiteArgs("lineTo", args.slice(0, 2)),
+    fillText: (...args: unknown[]) => finiteArgs("fillText", args.slice(1, 3)),
     measureText: () => ({ width: 0 }),
     createLinearGradient: () => ({ addColorStop: () => undefined }),
     createRadialGradient: () => ({ addColorStop: () => undefined }),
@@ -160,7 +173,15 @@ function testGeneratedGameRuntime(scriptSource: string): string[] {
     if (nodes.start.isConnected && click) click({ preventDefault: noop });
     else if (typeof sandbox.onkeydown === "function") (sandbox.onkeydown as (event: unknown) => void)({ code: "Enter", key: "Enter", preventDefault: noop });
     if (typeof nextFrame === "function") (nextFrame as () => void)();
-  } catch (error) { errors.push("فشل أول إطار بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
+    const rightButton = buttons[1];
+    const rightHandler = rightButton.listeners.pointerdown ?? rightButton.onpointerdown;
+    if (typeof rightHandler !== "function") errors.push("زر اللمس لليمين لا يملك معالج pointerdown.");
+    else {
+      rightHandler({ preventDefault: noop });
+      if (typeof nextFrame === "function") (nextFrame as () => void)();
+    }
+    if (drawErrors.length) errors.push("إحداثيات الرسم غير صالحة: " + drawErrors[0]);
+  } catch (error) { errors.push("فشل أول إطار/اختبار لمس بعد البدء: " + (error instanceof Error ? error.message : String(error)).slice(0, 180)); }
   return errors;
 }
 
