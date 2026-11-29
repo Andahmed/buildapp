@@ -26,7 +26,8 @@ try {
     provider: result.provider,
     model: result.model,
     pipelineAttempts: result.attempts,
-    repairAttempts: Math.max(0, result.attempts - 2),
+    repairAttempts: result.attempts <= 3 ? result.attempts - 1 : result.attempts - 2,
+    validation: "passed",
     plan: result.plan,
     htmlBytes: Buffer.byteLength(result.html, "utf8"),
   };
