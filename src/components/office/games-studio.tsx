@@ -51,7 +51,7 @@ export function GamesStudio() {
       const res = await fetch("/api/games", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, title }) });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "فشل إنشاء اللعبة");
-      setActive(json.project); setTitle(""); setPrompt(""); setShowCode(false); setNotice("اتعملت اللعبة واتحفظ الإصدار الأول.");
+      setActive(json.project); setTitle(""); setPrompt(""); setShowCode(false); setNotice(json.generationMode === "built-in-fallback" ? "كل مزودي الذكاء الاصطناعي غير متاحين حالياً؛ أنشأنا لك لعبة تجريبية قابلة للعب من القالب الداخلي، وحفظناها. جرّب مرة أخرى لاحقاً للحصول على توليد AI كامل." : `اتعملت اللعبة بالذكاء الاصطناعي عبر ${json.provider || "المحرك المتاح"} واتحفظ الإصدار الأول.`);
       await loadProjects();
     } catch (e) {
       setError(e instanceof Error ? e.message : "حصل خطأ أثناء الإنشاء");
@@ -98,7 +98,7 @@ export function GamesStudio() {
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300"><Gamepad2 className="h-6 w-6" /></span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2"><h2 className="text-xl font-black">استوديو الألعاب</h2><Badge className="border-emerald-300/20 bg-emerald-400/15 text-emerald-200">نسخة تجريبية</Badge></div>
-            <p className="mt-1 text-sm leading-6 text-slate-300">اكتب فكرتك، وخلّي محرك الذكاء الاصطناعي يبني لعبة HTML5 تقدر تجربها وتطوّرها من الموبايل.</p>
+            <p className="mt-1 text-sm leading-6 text-slate-300">اكتب فكرتك، وسيحاول BuildApp توليد لعبة HTML5 بمزود الذكاء الاصطناعي المتاح. لو كل المزودين وقعوا، هتلاقي قالباً تجريبياً قابلاً للعب بدل ما العملية تقف.</p>
           </div>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
@@ -126,7 +126,7 @@ export function GamesStudio() {
               <Button onClick={createGame} disabled={busy || prompt.trim().length < 8} className="mt-4 h-11 w-full bg-emerald-600 font-bold hover:bg-emerald-700">
                 {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> جاري بناء اللعبة...</> : <><Sparkles className="h-4 w-4" /> ابنِ اللعبة بالذكاء الاصطناعي</>}
               </Button>
-              <p className="mt-2 text-center text-[10px] leading-5 text-stone-400">يعتمد الإنشاء على محركات الذكاء الاصطناعي ومفاتيحها المضافة في تبويب «المفاتيح». وقت الإنشاء يختلف حسب المحرك.</p>
+              <p className="mt-2 text-center text-[10px] leading-5 text-stone-400">الأولوية لمزودي الذكاء الاصطناعي المتصلين في تبويب «المفاتيح». يوجد قالب لعب داخلي احتياطي يعمل بدون API عند تعطل جميع المزودين، وسيتم توضيح استخدامه.</p>
             </section>
           ) : (
             <section className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
