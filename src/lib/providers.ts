@@ -368,6 +368,9 @@ async function callLLMWithChoice(
 
   // OpenAI-Compatible: openai / ollama / openrouter / groq / xai / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
   if (!choice.baseUrl) throw new Error("المزود المخصص محتاج Base URL");
+  if (choice.provider === "cloudflare" && !/\/accounts\/[^/]+\/ai\/v1/.test(choice.baseUrl)) {
+    throw new Error("Cloudflare محتاج Base URL كامل بشكل https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1 (الافتراضي ناقص الـ account id)");
+  }
   const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: openAIHeaders(choice.apiKey),
@@ -381,10 +384,31 @@ async function callLLMWithChoice(
   });
   if (!res.ok) throw new Error(`${choice.provider} error ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = await res.json();
-  const text = json?.choices?.[0]?.message?.content ?? "";
-  if (!text.trim()) throw new Error(`${choice.provider} رد فاضي`);
+  const { text, reasoningOnly, finish } = extractChatText(json);
+  if (!text.trim()) {
+    if (reasoningOnly) {
+      throw new Error(`${REASONING_ONLY_MARK} ${choice.provider}/${choice.model}: الموديل فكّر بس ما كتبش رد نهائي (finish_reason=${finish || "؟"}) — ارفع max_tokens أو جرب موديل تاني`);
+    }
+    throw new Error(`${choice.provider} رد فاضي (finish_reason=${finish || "؟"})`);
+  }
+  return text;
   return text;
 }
+
+
+// يطلّع نص الرد من شكل OpenAI-compatible — يدعم content كنص أو كمصفوفة أجزاء،
+// وموديلات التفكير (Kimi/GLM/Qwen) اللي ممكن ترجّع content=null وتحط الكلام في reasoning.
+function extractChatText(json: any): { text: string; reasoningOnly: boolean; finish: string } {
+  const choice = json?.choices?.[0];
+  const msg = choice?.message ?? {};
+  let text = "";
+  if (typeof msg.content === "string") text = msg.content;
+  else if (Array.isArray(msg.content)) text = msg.content.map((c: { text?: string }) => c?.text || "").join("");
+  const reasoning = String(msg.reasoning_content ?? msg.reasoning ?? "");
+  return { text, reasoningOnly: !text.trim() && !!reasoning.trim(), finish: String(choice?.finish_reason ?? "") };
+}
+
+export const REASONING_ONLY_MARK = "[reasoning-only]";
 
 // ============ Streaming — القلب الجديد ============
 
@@ -932,6 +956,10 @@ export async function testProviderKey(
     return { ok: true, message: `المفتاح شغال والرد وصل فعلاً عبر ${choice.model || provider}` };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+    // موديل تفكير: المفتاح والموديل شغالين فعلاً، بس الرد النهائي ما وصلش في حدود التوكنز
+    if (msg.includes(REASONING_ONLY_MARK)) {
+      return { ok: true, message: `المفتاح شغال — ${choice.model} موديل تفكير (بيحتاج max_tokens أعلى للرد النهائي)` };
+    }
     return { ok: false, message: msg.slice(0, 400) };
   }
 }
