@@ -143,3 +143,18 @@ Licence read from each repo's LICENSE file at ingestion.
 - rust-lang/edition-guide (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0).
 - rust-lang/async-book (src/*.md): MIT (LICENSE file).
 - rust-lang/rustc-dev-guide (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0).
+
+## Rounds 19 to 25 (courses-225..232 re-add of 213..221 rows, 233..281)
+
+Licence read from each repo's LICENSE file at ingestion. Row licence is listed per repo.
+
+- vuejs/pinia (packages/docs, English): MIT.
+- tokio-rs/website (content/tokio): MIT.
+- sveltejs/svelte (documentation/docs) and sveltejs/kit (documentation/docs): MIT.
+- microsoft/TypeScript-Website (packages/documentation/copy/en): CC BY 4.0.
+- django/django (docs/intro, topics, howto) and pallets/flask (docs): BSD-3-Clause.
+- psf/requests (docs/user, docs/api): Apache-2.0.
+- fastapi/fastapi (docs/en/docs) and pydantic/pydantic (docs): MIT.
+- reduxjs/redux (docs): MIT.
+- pandas-dev/pandas (doc/source/user_guide) and pytorch/tutorials (beginner_source): BSD-3-Clause.
+- microsoft/Web-Dev-For-Beginners, microsoft/ML-For-Beginners, microsoft/Data-Science-For-Beginners, microsoft/AI-For-Beginners (lesson README files, translations folders excluded): MIT. Possible later edits: these four repos now contain an AGENTS.md file, so some later edits may have had model help. The ingested text is the original 2020 to 2022 curriculum. No lessons added after 2023 are taken from these repos. generative-ai-for-beginners is not ingested.
