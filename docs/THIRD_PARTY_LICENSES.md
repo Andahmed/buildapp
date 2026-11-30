@@ -268,3 +268,14 @@ Every LICENSE was read in the repo at the ingested commit; commits before 2023-0
 - MIT: realworld-apps/golang-gin-realworld-example-app, mutoe/vue3-realworld-example-app, davidtakac/prognoza (Kotlin Android), AndrewBastin/Drizzle (Android), eckyputrady/haskell-scotty-realworld-example-app.
 - Apache-2.0: wisnukurniawan/Compose-ToDo, cmota/wwweather (Android Kotlin).
 - Not taken: adr1enbe4udou1n/fastapi-realworld-example-app, rhoboro/async-fastapi-sqlalchemy, fairingrey/actix-realworld-example-app, wolf4ood/realworld-axum (no LICENSE).
+
+## Round 39 (popular libraries, frameworks and engines)
+
+Every LICENSE was read in the repo at the ingested commit; commits before 2023-01-01 only (the last commit up to 2022-12-30); no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party libraries skipped. Rows with literal keys or secrets (for example the ngx-admin files that carry a Google Maps key) were left out.
+
+- MIT: bvaughn/react-window, vercel/swr, downshift-js/downshift, pmndrs/zustand, JedWatson/react-select, react-dnd/react-dnd, akveo/ngx-admin, ngrx/platform, vuejs/vuex, PanJiaChen/vue-element-admin, vueuse/vueuse, bootstrap-vue/bootstrap-vue, typicode/json-server, koajs/koa, winstonjs/winston, expressjs/express, fastify/fastify, pythonarcade/arcade, gin-gonic/gin, go-chi/chi, labstack/echo, ggez/ggez, primefaces/primeng, melonjs/melonJS, photonstorm/phaser, playcanvas/engine, kitao/pyxel.
+- Dual licensed, taken under MIT: BurntSushi/ripgrep (MIT or Unlicense), sharkdp/bat (MIT or Apache-2.0), not-fl3/macroquad (MIT or Apache-2.0).
+- Apache-2.0: jaredpalmer/formik, spf13/cobra, hajimehoshi/ebiten, libgdx/libgdx.
+- BSD-3-Clause: encode/httpx, pallets/click.
+- zlib: raysan5/raylib.
+- Not taken (already ingested in earlier rounds): psf/requests, pallets/flask, vuejs/pinia, godotengine/godot-demo-projects, excaliburjs/Excalibur, pixijs/pixijs, bevyengine/bevy. valor-software/ng2-charts is link-only (ISC is not on the allowed list).
