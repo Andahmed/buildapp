@@ -120,6 +120,26 @@ function coolKey(keyId: string | null, err?: unknown) {
   keyCooldown.set(keyId, Date.now() + ms);
 }
 
+/**
+ * موديلنا الخاص: لو BUILDAPP_MODEL_URL متحدد (endpoint متوافق مع OpenAI، مثلاً vLLM أو llama.cpp عبر نفق)
+ * بيتحط أول في السلسلة، وكل المحركات التانية (المفاتيح والمجانية) بتفضل احتياطي لو سيرفر الموديل وقع.
+ * المتغيرات: BUILDAPP_MODEL_URL (لازم ينتهي بـ /v1)، BUILDAPP_MODEL_NAME، BUILDAPP_MODEL_KEY (اختياري).
+ * مفيش قيمة افتراضية ومفيش مفتاح في الكود.
+ */
+function ownModelChoice(): ProviderChoice | null {
+  const baseUrl = (process.env.BUILDAPP_MODEL_URL ?? "").trim().replace(/\/+$/, "");
+  const model = (process.env.BUILDAPP_MODEL_NAME ?? "").trim();
+  if (!baseUrl || !model) return null;
+  return {
+    provider: "custom",
+    model,
+    apiKey: (process.env.BUILDAPP_MODEL_KEY ?? "").trim(),
+    baseUrl,
+    id: null,
+    label: "موديل BuildApp الخاص",
+  };
+}
+
 export async function listEnabledKeys(): Promise<ProviderChoice[]> {
   let keys: { id: string; provider: string; model: string; apiKey: string; baseUrl: string; label: string; isDefault: boolean }[] = [];
   try {
@@ -128,7 +148,8 @@ export async function listEnabledKeys(): Promise<ProviderChoice[]> {
       orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }],
     });
   } catch {
-    return [];
+    const own = ownModelChoice();
+    return own ? [own] : [];
   }
   const choices: ProviderChoice[] = keys.map((k) => ({
     provider: k.provider,
@@ -145,7 +166,8 @@ export async function listEnabledKeys(): Promise<ProviderChoice[]> {
   const now = Date.now();
   const hot = rotated.filter((c) => !c.id || (keyCooldown.get(c.id) ?? 0) < now);
   const cold = rotated.filter((c) => c.id && (keyCooldown.get(c.id) ?? 0) >= now);
-  return [...hot, ...cold];
+  const own = ownModelChoice();
+  return [...(own ? [own] : []), ...hot, ...cold];
 }
 
 export async function pickProvider(preferred?: string): Promise<ProviderChoice | null> {
