@@ -158,3 +158,8 @@ Licence read from each repo's LICENSE file at ingestion. Row licence is listed p
 - reduxjs/redux (docs): MIT.
 - pandas-dev/pandas (doc/source/user_guide) and pytorch/tutorials (beginner_source): BSD-3-Clause.
 - microsoft/Web-Dev-For-Beginners, microsoft/ML-For-Beginners, microsoft/Data-Science-For-Beginners, microsoft/AI-For-Beginners (lesson README files, translations folders excluded): MIT. Possible later edits: these four repos now contain an AGENTS.md file, so some later edits may have had model help. The ingested text is the original 2020 to 2022 curriculum. No lessons added after 2023 are taken from these repos. generative-ai-for-beginners is not ingested.
+
+## Round 26 (courses-282..293)
+
+- kubernetes/website (content/en/docs: workloads, services-networking, configuration, kubernetes-basics tutorial, run-application tasks): CC BY 4.0 (LICENSE file). Row licence: CC BY 4.0.
+- microsoft/IoT-For-Beginners (lesson README files, translations excluded): MIT. Possible later edits: original 2021 curriculum text; no lessons added after 2023.
