@@ -14,7 +14,7 @@ if not os.path.isdir("buildapp"):
     subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", BRANCH, REPO, "buildapp"], check=True)
 
 rows = []
-for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + ["buildapp/data/training/pass.jsonl"]:
+for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + sorted(glob.glob("buildapp/data/training/hf-*.jsonl")) + ["buildapp/data/training/pass.jsonl"]:
     if not os.path.exists(path):
         continue
     for line in open(path, encoding="utf-8"):
@@ -23,9 +23,11 @@ for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + ["buil
             rows.append(json.loads(line))
 print("rows:", len(rows))
 
-# hold out every 10th row for evaluation (the real evaluation is the scored tasks, not this split)
-train = [r for i, r in enumerate(rows) if i % 10]
-heldout = [r for i, r in enumerate(rows) if i % 10 == 0]
+# fixed heldout rows (data/training/heldout.jsonl) are never trained on; the real evaluation is the scored tasks
+heldout = [json.loads(l) for l in open("buildapp/data/training/heldout.jsonl", encoding="utf-8") if l.strip()]
+held_keys = {r["instruction"] for r in heldout}
+train = [r for r in rows if r["instruction"] not in held_keys]
+print("train rows:", len(train), "heldout rows:", len(heldout))
 
 from datasets import Dataset
 from unsloth import FastLanguageModel
