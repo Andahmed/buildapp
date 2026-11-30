@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Dominoes Game</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .tile { width: 50px; height: 100px; border: 1px solid black; display: flex; align-items: center; justify-content: center; margin: 2px; cursor: pointer; }
+  .board { display: flex; flex-direction: column; align-items: center; }
+  .hand { display: flex; gap: 4px; margin-top: 10px; }
+  .status { margin-top: 20px; font-size: 1.2em; color: green; }
+</style>
+</head>
+<body>
+
+<div class="board">
+  <div id="boneyard" style="display: none;"></div>
+  <div id="player-hand" class="hand"></div>
+  <div id="computer-hand" class="hand"></div>
+  <div id="line"></div>
+  <button onclick="newGame()">New Game</button>
+  <div class="status" id="status">Click 'New Game' to start.</div>
+</div>
+
+<script>
+const tiles = Array.from({ length: 28 }, (_, i) => [Math.floor(i / 7), i % 7]);
+tiles.sort(() => Math.random() - 0.5);
+const playerHand = tiles.slice(0, 7);
+const computerHand = tiles.slice(7, 14);
+const boneyard = tiles.slice(14);
+
+function renderBoard() {
+  const line = document.getElementById('line');
+  line.innerHTML = '';
+  playerHand.forEach(tile => {
+    const div = document.createElement('div');
+    div.className = 'tile';
+    div.textContent = `${tile[0]}-${tile[1]}`;
+    div.onclick = () => playTile(playerHand.indexOf(tile));
+    line.appendChild(div);
+  });
+}
+
+function renderHands() {
+  const playerHandDiv = document.getElementById('player-hand');
+  const computerHandDiv = document.getElementById('computer-hand');
+  playerHandDiv.innerHTML = '';
+  computerHandDiv.innerHTML = '';
+  playerHand.forEach(tile => {
+    const div = document.createElement('div');
+    div.className = 'tile';
+    div.textContent = `${tile[0]}-${tile[1]}`;
+    playerHandDiv.appendChild(div);
+  });
+  computerHand.forEach(tile => {
+    const div = document.createElement('div');
+    div.className = 'tile';
+    div.textContent = `${tile[0]}-${tile[1]}`;
+    computerHandDiv.appendChild(div);
+  });
+}
+
+function playTile(index) {
+  const tile = playerHand[index];
+  const lastTile = document.querySelector('#line > .tile:last-child');
+  if (!lastTile || lastTile.textContent.split('-').pop() == tile[0]) {
+    playerHand.splice(index, 1);
+    document.querySelector(`#line > .tile:nth-last-child(${index + 2})`).remove();
+    document.querySelector('#line').appendChild(createTileElement(tile));
+    if (playerHand.length === 0) {
+      document.getElementById('status').textContent = 'Congratulations! You won!';
+      return;
+    }
+    computerPlay();
+  } else if (!lastTile || lastTile.textContent.split('-')[0] == tile[1]) {
+    playerHand.splice(index, 1);
+    document.querySelector(`#line > .tile:nth-last-child(${index + 2})`).remove();
+    document.querySelector('#line').prepend(createTileElement(tile));
+    if (playerHand.length === 0) {
+      document.getElementById('status').textContent = 'Congratulations! You won!';
+      return;
+    }
+    computerPlay();
+  }
+}
+
+function createTileElement(tile) {
+  const div = document.createElement('div');
+  div.className = 'tile';
+  div.textContent = `${tile[0]}-${tile[1]}`;
+  return div;
+}
+
+function computerPlay() {
+  if (computerHand.length === 0) {
+    document.getElementById('status').textContent = 'Computer wins!';
+    return;
+  }
+  let bestMoveIndex = -1;
+  for (let i = 0; i < computerHand.length; i++) {
+    const tile = computerHand[i];
+    const lastTile = document.querySelector('#line > .tile:last-child');
+    if (lastTile && lastTile.textContent.split('-').pop() == tile[0]) {
+      bestMoveIndex = i;
+      break;
+    } else if (lastTile && lastTile.textContent.split('-')[0] == tile[1]) {
+      bestMoveIndex = i;
+      break;
+    }
+  }
+  if (bestMoveIndex !== -1) {
+    const tile = computerHand.splice(bestMoveIndex, 1)[0];
+    const lastTile = document.querySelector('#line > .tile:last-child');
+    if (lastTile && lastTile.textContent.split('-').pop() == tile[0]) {
+      document.querySelector('#line').appendChild(createTileElement(tile));
+    } else if (lastTile && lastTile.textContent.split('-')[0] == tile[1]) {
+      document.querySelector('#line').prepend(createTileElement(tile));
+    }
+  } else {
+    if (boneyard.length > 0) {
+      const tile = boneyard.pop();
+      computerHand.push(tile);
+    }
+  }
+}
+
+function newGame() {
+  playerHand.splice(0, playerHand.length);
+  computerHand.splice(0, computerHand.length);
+  boneyard.splice(0, boneyard.length);
+  playerHand.push(...tiles.slice(0, 7));
+  computerHand.push(...tiles.slice(7, 14));
+  boneyard.push(...tiles.slice(14));
+  renderHands();
+  renderBoard();
+  document.getElementById('status').textContent = 'Your turn.';
+}
+</script>
+
+</body>
+</html>
