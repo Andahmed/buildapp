@@ -316,3 +316,13 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - Apache-2.0: puppeteer/puppeteer, home-assistant/core, square/moshi, google/gson.
 - BSD-2-Clause: motdotla/dotenv.
 - Not taken: flutter/flutter (no root LICENSE file at the pre-2023 commit), photonstorm/phaser3-examples and greensock/GSAP and kittykatattack/learningPixi (no LICENSE file), and the repos already ingested in earlier rounds.
+
+## Round 44 (C and C++ libraries, Python data and ML libraries, Go and Rust tools)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs left out); vendored third-party directories skipped; content secret scan on every file. Large C and Python repos can carry a few small files with their own permissive notices in the file header; those headers are kept in the rows.
+
+- MIT: spf13/viper, fdehau/tui-rs, crossterm-rs/crossterm, stretchr/testify, openai/gym, fastapi/typer, urfave/cli, fmtlib/fmt, plotly/dash, nlohmann/json, Textualize/textual, gabime/spdlog. diesel-rs/diesel is dual licensed MIT or Apache-2.0 and was taken under MIT.
+- Apache-2.0: keras-team/keras, streamlit/streamlit, docker/cli, huggingface/transformers.
+- BSD-3-Clause: jupyter/notebook, redis/redis, scikit-learn/scikit-learn, numpy/numpy.
+- zlib: glfw/glfw, SFML/SFML, libsdl-org/SDL.
+- Not taken: neovim/neovim (mixed Apache and Vim licences), tensorflow/tensorflow (too large), and the repos already ingested in earlier rounds.
