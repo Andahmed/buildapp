@@ -121,3 +121,17 @@ Licenses read from each repo's LICENSE file. Every row carries its source URL an
 - LuaLS/lua-language-server Lua source (MIT).
 - excaliburjs/Excalibur engine source (BSD-2-Clause), kaplayjs/kaplay examples (MIT), pixijs/pixijs source (MIT), dimforge/rapier.js TypeScript sources (Apache-2.0).
 
+
+## Round 16 (courses-177..195)
+
+Licence read from each repo's LICENSE file at ingestion.
+
+- rust-lang/book (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0). Row licence: MIT.
+- rust-lang/rust-by-example (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0). Row licence: MIT.
+- vuejs/docs (src/*.md): CC BY 4.0 for everything except image files (images not ingested). Row licence: CC BY 4.0.
+
+## Round 17 (courses-196..212)
+
+- vitejs/vite (docs/*.md): MIT.
+- vuejs/router (packages/docs, English guide, data loaders, file-based routing and API pages): MIT.
+- rust-lang/cargo (doc/book/src/*.md, The Cargo Book): MIT (LICENSE-MIT, dual with Apache-2.0).
