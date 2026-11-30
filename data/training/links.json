@@ -688,5 +688,30 @@
   "source": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
   "claimed_license": "text unlicensed",
   "lang": "game-ai-pcg"
+ },
+ {
+  "source": "https://github.com/defold/defold",
+  "claimed_license": "Defold License (not an OSI permissive licence)",
+  "lang": "lua"
+ },
+ {
+  "source": "https://github.com/JonFermin/babylon-template",
+  "claimed_license": "no LICENSE file; AI assistant marker files (AGENTS.md, CLAUDE.md); 2026 repo",
+  "lang": "typescript"
+ },
+ {
+  "source": "https://github.com/turbokirichenko/pixijs-typescript-vite-template",
+  "claimed_license": "no LICENSE file found; first commit 2023",
+  "lang": "typescript"
+ },
+ {
+  "source": "https://github.com/excaliburjs/template-ts-webpack",
+  "claimed_license": "no LICENSE file found",
+  "lang": "typescript"
+ },
+ {
+  "source": "https://github.com/Unity-Technologies/UniversalRenderingExamples",
+  "claimed_license": "Unity-specific licence (not permissive)",
+  "lang": "csharp"
  }
 ]
