@@ -1,0 +1,80 @@
+{
+  "ref": "retrieval-paired-13cf715",
+  "task": "Mastermind (held out: 0 mentions in data/training and retrieval/templates)",
+  "commit": "13cf715",
+  "model": "gpt-oss-120b",
+  "temperature": 0,
+  "seed": 7,
+  "off": {
+    "arm": "off",
+    "commit": "13cf715",
+    "model": "gpt-oss-120b",
+    "configured_model": "gpt-oss-120b",
+    "temperature": 0,
+    "seed": 7,
+    "indexDocs": 23501,
+    "retrievedBlockChars": 0,
+    "retrievedSources": [],
+    "genSeconds": 24.63,
+    "non200": [],
+    "testSeconds": 4.647,
+    "htmlBytes": 5754,
+    "report": {
+      "clicks": 40,
+      "submits": 10,
+      "maxRows": 10,
+      "colorButtons": 6,
+      "hasSubmit": true,
+      "hasRestart": true,
+      "hasStatus": true,
+      "over": true,
+      "finalStatus": "LOSE! The code was: ",
+      "badText": false,
+      "errors": []
+    },
+    "score": {
+      "completed_to_end": true,
+      "controls_ok": true,
+      "visible_board_rows": 10,
+      "render_errors": 0
+    }
+  },
+  "on": {
+    "arm": "on",
+    "commit": "13cf715",
+    "model": "gpt-oss-120b",
+    "configured_model": "gpt-oss-120b",
+    "temperature": 0,
+    "seed": 7,
+    "indexDocs": 23501,
+    "retrievedBlockChars": 1223,
+    "retrievedSources": [
+      "https://github.com/iluwatar/java-design-patterns/blob/master/circuit-breaker/README.md"
+    ],
+    "genSeconds": 62.158,
+    "non200": [],
+    "testSeconds": 2.937,
+    "htmlBytes": 5260,
+    "report": {
+      "clicks": 40,
+      "submits": 10,
+      "maxRows": 10,
+      "colorButtons": 6,
+      "hasSubmit": true,
+      "hasRestart": true,
+      "hasStatus": true,
+      "over": true,
+      "finalStatus": "LOSE! The code was: red, green, orange, red",
+      "badText": false,
+      "errors": []
+    },
+    "score": {
+      "completed_to_end": true,
+      "controls_ok": true,
+      "visible_board_rows": 10,
+      "render_errors": 0
+    }
+  },
+  "verdict": "tie on harness score; inconclusive about data benefit (n=1, retrieval returned an irrelevant Java circuit-breaker README, ON arm ran 32 min after OFF after 429 retries)",
+  "rate_limit_log": "ON arm: 429 x6 at ~9:38, 9:41, 9:53 PM (and a timed-out try 9:39); OFF arm and final ON arm had no 429"
+}
