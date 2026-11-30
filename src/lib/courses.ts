@@ -2,13 +2,13 @@ import { db } from "@/lib/db";
 
 /**
  * استقبال مواد الكورسات (نصوص وروابط) بالجملة. كل قطعة بتتوسّم بلغة وموضوع.
- * قاعدة الرخصة: النص بيتخزّن وبيدخل في الدروس وبيانات التدريب بس لو الرخصة MIT أو Apache-2.0 أو CC BY
+ * قاعدة الرخصة: النص بيتخزّن وبيدخل في الدروس وبيانات التدريب بس لو الرخصة MIT أو Apache-2.0 أو CC BY أو CC0
  * (والمصدر مذكور)، أو own-original (مواد كتبها أحمد بنفسه وأكد إنها ملكه ومسموح استخدامها، واتأكد في 1:39 بتاريخ 30 نوفمبر 2026). أي رخصة تانية أو مجهولة: بنحفظ العنوان والرابط والوسوم بس (أفكار وروابط)، والنص بيتشال.
  * التخزين في AppMeta (مفتاح course:<id>)، من غير تغيير في المخطط.
  */
 export type CourseChunk = { id: string; title: string; lang: string; topic: string; license: string; source: string; usable: boolean; text: string; at: string };
 
-const OK_LICENSE = /^(mit|apache[- ]?2(\.0)?|cc[- ]?by([- ]?4\.0)?|own-original)$/i;
+const OK_LICENSE = /^(mit|apache[- ]?2(\.0)?|cc[- ]?by([- ]?4\.0)?|cc0([- ]?1\.0)?|zlib|own-original)$/i;
 const SECRET_RE = /(sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{12,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|password|secret|token)\s*[:=]\s*['"]?[A-Za-z0-9_\-]{12,})/i;
 const BLIND_RE = /\[blind\]/i;
 
