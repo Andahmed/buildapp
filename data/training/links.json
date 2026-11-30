@@ -458,5 +458,195 @@
   "source": "https://github.com/rui314/chibicc",
   "claimed_license": "MIT, C compiler source, not ingested",
   "lang": "general"
+ },
+ {
+  "source": "https://drawabox.com",
+  "claimed_license": "author copyright (unverified)",
+  "lang": "pixel-art-drawing"
+ },
+ {
+  "source": "https://www.ctrlpaint.com",
+  "claimed_license": "author copyright (unverified)",
+  "lang": "drawing"
+ },
+ {
+  "source": "https://lospec.com",
+  "claimed_license": "site terms (unverified)",
+  "lang": "pixel-art"
+ },
+ {
+  "source": "https://www.aseprite.org/docs",
+  "claimed_license": "unverified",
+  "lang": "pixel-art"
+ },
+ {
+  "source": "https://inkscape.org/learn",
+  "claimed_license": "unverified",
+  "lang": "vector-graphics"
+ },
+ {
+  "source": "https://www.lineofaction.com",
+  "claimed_license": "unverified",
+  "lang": "drawing"
+ },
+ {
+  "source": "https://docs.gimp.org",
+  "claimed_license": "GFDL (claimed)",
+  "lang": "image-editing"
+ },
+ {
+  "source": "https://saint11.art",
+  "claimed_license": "unverified",
+  "lang": "pixel-art"
+ },
+ {
+  "source": "https://www.derekyu.com",
+  "claimed_license": "unverified",
+  "lang": "pixel-art"
+ },
+ {
+  "source": "https://www.blenderguru.com",
+  "claimed_license": "unverified",
+  "lang": "3d"
+ },
+ {
+  "source": "https://lawsofux.com",
+  "claimed_license": "unverified",
+  "lang": "ui-ux"
+ },
+ {
+  "source": "https://m3.material.io",
+  "claimed_license": "unverified",
+  "lang": "ui-ux"
+ },
+ {
+  "source": "https://developer.apple.com/design/human-interface-guidelines",
+  "claimed_license": "Apple terms",
+  "lang": "ui-ux"
+ },
+ {
+  "source": "https://www.nngroup.com/articles",
+  "claimed_license": "author copyright",
+  "lang": "ui-ux"
+ },
+ {
+  "source": "https://easings.net",
+  "claimed_license": "unverified",
+  "lang": "animation"
+ },
+ {
+  "source": "https://gdcvault.com",
+  "claimed_license": "free vault, copyright by speakers",
+  "lang": "game-design"
+ },
+ {
+  "source": "https://ocw.mit.edu",
+  "claimed_license": "CC BY-NC-SA (claimed)",
+  "lang": "math"
+ },
+ {
+  "source": "https://openstax.org",
+  "claimed_license": "CC BY or NC-SA per book (unverified)",
+  "lang": "math"
+ },
+ {
+  "source": "https://www.3blue1brown.com",
+  "claimed_license": "author copyright (unverified)",
+  "lang": "math"
+ },
+ {
+  "source": "https://tutorial.math.lamar.edu",
+  "claimed_license": "author copyright (unverified)",
+  "lang": "math"
+ },
+ {
+  "source": "https://web.stanford.edu/~boyd/cvxbook",
+  "claimed_license": "author copyright (unverified)",
+  "lang": "math"
+ },
+ {
+  "source": "https://greenteapress.com",
+  "claimed_license": "per-book (unverified)",
+  "lang": "math"
+ },
+ {
+  "source": "https://emshort.blog",
+  "claimed_license": "author copyright",
+  "lang": "narrative"
+ },
+ {
+  "source": "https://twinery.org",
+  "claimed_license": "unverified",
+  "lang": "narrative"
+ },
+ {
+  "source": "https://www.renpy.org/doc/html",
+  "claimed_license": "unverified",
+  "lang": "narrative"
+ },
+ {
+  "source": "https://www.choiceofgames.com/make-your-own-games/choicescript-intro",
+  "claimed_license": "unverified",
+  "lang": "narrative"
+ },
+ {
+  "source": "https://inform7.com",
+  "claimed_license": "unverified",
+  "lang": "narrative"
+ },
+ {
+  "source": "https://github.com/Tencent/behaviac",
+  "claimed_license": "BSD-3 (LICENSE read, code only, not ingested)",
+  "lang": "game-ai-pcg"
+ },
+ {
+  "source": "https://www.redblobgames.com",
+  "claimed_license": "text unlicensed",
+  "lang": "game-ai-pcg"
+ },
+ {
+  "source": "https://github.com/ssloy/tinyrenderer",
+  "claimed_license": "custom licence (unclear)",
+  "lang": "graphics-programming"
+ },
+ {
+  "source": "https://vkguide.dev",
+  "claimed_license": "unverified",
+  "lang": "graphics-programming"
+ },
+ {
+  "source": "https://github.com/webgpu/webgpu-samples",
+  "claimed_license": "BSD-3 (LICENSE read, not ingested)",
+  "lang": "graphics-programming"
+ },
+ {
+  "source": "https://github.com/baldurk/renderdoc",
+  "claimed_license": "MIT (LICENSE read, docs are rst, not ingested)",
+  "lang": "graphics-programming"
+ },
+ {
+  "source": "https://openal-soft.org",
+  "claimed_license": "LGPL",
+  "lang": "audio"
+ },
+ {
+  "source": "https://www.fmod.com/docs",
+  "claimed_license": "proprietary",
+  "lang": "audio"
+ },
+ {
+  "source": "https://www.audiokinetic.com/library",
+  "claimed_license": "proprietary",
+  "lang": "audio"
+ },
+ {
+  "source": "https://www.w3.org/TR/webaudio",
+  "claimed_license": "W3C licence",
+  "lang": "audio"
+ },
+ {
+  "source": "https://supercollider.github.io",
+  "claimed_license": "GPL",
+  "lang": "audio"
  }
 ]
