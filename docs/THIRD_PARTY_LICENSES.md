@@ -271,9 +271,9 @@ Every LICENSE was read in the repo at the ingested commit; commits before 2023-0
 
 ## Round 39 (popular libraries, frameworks and engines)
 
-Every LICENSE was read in the repo at the ingested commit; commits before 2023-01-01 only (the last commit up to 2022-12-30); no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party libraries skipped. Rows with literal keys or secrets (for example the ngx-admin files that carry a Google Maps key) were left out.
+Every LICENSE was read in the repo at the ingested commit; commits before 2023-01-01 only (the last commit up to 2022-12-30); no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party libraries skipped. Rows with literal keys or secrets were left out.
 
-- MIT: bvaughn/react-window, vercel/swr, downshift-js/downshift, pmndrs/zustand, JedWatson/react-select, react-dnd/react-dnd, akveo/ngx-admin, ngrx/platform, vuejs/vuex, PanJiaChen/vue-element-admin, vueuse/vueuse, bootstrap-vue/bootstrap-vue, typicode/json-server, koajs/koa, winstonjs/winston, expressjs/express, fastify/fastify, pythonarcade/arcade, gin-gonic/gin, go-chi/chi, labstack/echo, ggez/ggez, primefaces/primeng, melonjs/melonJS, photonstorm/phaser, playcanvas/engine, kitao/pyxel.
+- MIT: bvaughn/react-window, vercel/swr, downshift-js/downshift, pmndrs/zustand, JedWatson/react-select, react-dnd/react-dnd, ngrx/platform, vuejs/vuex, PanJiaChen/vue-element-admin, vueuse/vueuse, bootstrap-vue/bootstrap-vue, typicode/json-server, koajs/koa, winstonjs/winston, expressjs/express, fastify/fastify, pythonarcade/arcade, gin-gonic/gin, go-chi/chi, labstack/echo, ggez/ggez, primefaces/primeng, melonjs/melonJS, photonstorm/phaser, playcanvas/engine, kitao/pyxel.
 - Dual licensed, taken under MIT: BurntSushi/ripgrep (MIT or Unlicense), sharkdp/bat (MIT or Apache-2.0), not-fl3/macroquad (MIT or Apache-2.0).
 - Apache-2.0: jaredpalmer/formik, spf13/cobra, hajimehoshi/ebiten, libgdx/libgdx.
 - BSD-3-Clause: encode/httpx, pallets/click.
