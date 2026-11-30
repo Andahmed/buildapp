@@ -1,6 +1,6 @@
 # Templates (retrieval only)
 
-These files are a retrieval set, not training rows. Do not mix them into data/training. Each row is one code file (or one 6000 character part of a long file) from an open-source game template, with its source URL (which includes the exact commit) and its license. Files are templates-01..07.jsonl.
+These files are a retrieval set, not training rows. Do not mix them into data/training. Each row is one code file (or one 6000 character part of a long file) from an open-source game template, with its source URL (which includes the exact commit) and its license. Files are templates-01..08.jsonl.
 
 Row fields (same as data/training): instruction, input, output, lang, source, license. The source URL carries the exact commit.
 
@@ -10,6 +10,7 @@ Included (all MIT, LICENSE read in the repo at the listed commit, file contents 
 - pixijs/create-pixi at 1c874f743e24
 - pixijs/open-games at cf9a69b4cdca: bubbo-bubbo and puzzling-potions only (each has its own MIT LICENSE), plus the top-level README
 - pmndrs/racing-game at 7816a5d954b7
+- defold/sample-rive-game at 49acfb7a033d (Defold game scripts and project files, 12 rows in templates-08; game.collection left out because it is longer than one row)
 
 Left out on purpose:
 
