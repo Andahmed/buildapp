@@ -250,3 +250,12 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - iammukeshm/CleanArchitecture.WebApi, kgrzybek/sample-dotnet-core-cqrs-api (ASP.NET Core), slashfan/symfony-realworld-example-app (Symfony).
 - matthias-schuetz/webgl-platforms-game (WebGL game), simondiep/node-multiplayer-snake (Node multiplayer Snake).
 - Not taken: gothinkster/slim-php-realworld-example-app, Pobermeier/battleship, statist32/bomberman_multiplayer (no LICENSE), hrashid13/texas-holdem (first commit after 2022).
+
+## Round 37 (Flutter, Swift, NestJS, Pygame, Java and C games and apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only (art, audio, fonts and models left out); tests, vendor and minified files skipped. The secrets scan found only env references and placeholder names.
+
+- tylersavery/flutter-cardgame, martinoyovo/flutter-banking-app, suragch/minimalist_state_management_timer_app (Flutter), IEEE-VIT/ToDo-iOS (Swift).
+- mutoe/nestjs-realworld-example-app, Example-Collection/NestJS-TypeORM-Example (NestJS).
+- 000Nobody/Pygame-Platformer-Shooter (Pygame), harismuneer/Minesweeper-Desktop-Game, armin-reichert/pacman (Java), tsoding/nothing (C), milesturin/SDL2-Falling-Sand-Game (SDL2).
+- Not taken: tim-hub/nestjs-typeorm-typescript-starter, krystiankaluzny/Tanks, PolyMarsDev/Cursor-Custodian, kubowania/space-invaders (no LICENSE), gitmitllc/nextjs-blog (licence not clearly the repo's own).
