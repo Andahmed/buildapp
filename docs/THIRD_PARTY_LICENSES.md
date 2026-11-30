@@ -163,3 +163,15 @@ Licence read from each repo's LICENSE file at ingestion. Row licence is listed p
 
 - kubernetes/website (content/en/docs: workloads, services-networking, configuration, kubernetes-basics tutorial, run-application tasks): CC BY 4.0 (LICENSE file). Row licence: CC BY 4.0.
 - microsoft/IoT-For-Beginners (lesson README files, translations excluded): MIT. Possible later edits: original 2021 curriculum text; no lessons added after 2023.
+
+## Round 27 (complete small games, single projects; MIT)
+
+Each repo's LICENSE file was read at the exact commit ingested. Source URLs in rows point to that commit. Only commits dated before 2023-01-01 were used, and no repo with an AGENTS.md, CLAUDE.md, .cursorrules or similar marker was taken. Test, vendor, minified and library files were skipped.
+
+- MJ10/Minimax-Chess-AI, kbjorklu/chess, zeyu2001/chess-ai (chess with AI opponents).
+- louishobson/Checkers, smitc29/Checkers_HTML-Javascript (checkers).
+- sadeqsheikhi/reversi_python_ai, eigenfoo/otto-othello (Reversi and Othello with AI).
+- dionyziz/canvas-tetris, llop/classic-tetris-js, parzibyte/tetris-javascript, simonlc/tetr.js (Tetris).
+- binaryluke/Minesweeper (Minesweeper), gabrielecirulli/2048 (2048), completejavascript/tic-tac-toe (Tic-tac-toe).
+- Squirrelbear/Uno (Uno), Simon-Lee-UK/blackjack-game (Blackjack).
+- mmenavas/memory-game, taniarascia/memory (memory card game), dbrizov/PySnake (Snake), ourcade/sidescrolling-platformer-template-phaser3 (platformer template).
