@@ -135,3 +135,11 @@ Licence read from each repo's LICENSE file at ingestion.
 - vitejs/vite (docs/*.md): MIT.
 - vuejs/router (packages/docs, English guide, data loaders, file-based routing and API pages): MIT.
 - rust-lang/cargo (doc/book/src/*.md, The Cargo Book): MIT (LICENSE-MIT, dual with Apache-2.0).
+
+## Round 18 (courses-213..224)
+
+Licence read from each repo's LICENSE file at ingestion.
+
+- rust-lang/edition-guide (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0).
+- rust-lang/async-book (src/*.md): MIT (LICENSE file).
+- rust-lang/rustc-dev-guide (src/*.md): MIT (LICENSE-MIT, dual with Apache-2.0).
