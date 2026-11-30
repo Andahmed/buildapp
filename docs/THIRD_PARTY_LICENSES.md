@@ -87,3 +87,15 @@ https://github.com/obra/superpowers. مقتطفات من مهارات التصح
 - Ingested as text, license read from the repo: reactjs/react.dev learn pages (CC-BY-4.0, Meta Platforms, Inc. and affiliates), TheAlgorithms/Python selected files (MIT, TheAlgorithms contributors).
 - Verified but not ingested (generic content): twelve-factor/twelve-factor (CC-BY-4.0), github/docs (CC BY 4.0 for content), docker/docs (Apache-2.0), a11yproject/a11yproject.com (Apache-2.0).
 - Link only: vuejs/docs and donnemartin/system-design-primer (repo showed no clear license), SQLite docs (public domain), PostgreSQL docs (PostgreSQL license), freeCodeCamp (BSD-3) because these are not on the allowed list MIT / Apache-2.0 / CC BY / own-original, and all CC BY-SA, NC and ND sources.
+
+## Rounds 7 to 9 (courses-14 to courses-92)
+Licenses read from each repo's LICENSE file (or API for the ones marked). Each row in data/training/courses-*.jsonl carries its source URL and license.
+- CC0-1.0: RayTracing/raytracing.github.io (Ray Tracing in One Weekend series), atcoder/ac-library (English docs).
+- Apache-2.0: rust-lang/nomicon, rust-lang/reference, JetBrains/kotlin-web-site (docs/topics), microsoft/playwright (docs/src), prometheus/docs, swiftlang/swift-evolution (proposals), apple/swift-argument-parser, google-deepmind/open_spiel (docs), KhronosGroup/Vulkan-Samples, google/filament, galaxykate/tracery.
+- MIT: rust-unofficial/too-many-lists, dgkanatsios/CKAD-exercises, conventional-commits/conventionalcommits.org, KennethWangDotDev/TypographyHandbook, adr/adr.github.io, iluwatar/java-design-patterns, TheAlgorithms Java / Go / Kotlin / Lua, inkle/ink, YarnSpinnerTool/YarnSpinner, mxgmn/WaveFunctionCollapse, mxgmn/MarkovJunior, BorisTheBrave/DeBroglie, Auburn/FastNoiseLite, hundredrabbits/Orca, HaliteChallenge/Halite, sotrh/learn-wgpu, microsoft/DirectX-Graphics-Samples.
+- CC BY 4.0: kubernetes/website (Kubernetes Basics), open-telemetry/opentelemetry.io (concepts), github/docs (Actions get-started), dotnet/docs (C# pages), microsoft/DirectX-Specs.
+- zlib: recastnavigation/recastnavigation (markdown docs).
+- Earlier rounds, no record yet: Bevy website (MIT), JoltPhysics (MIT), matter-js (MIT).
+- Not ingested: TheAlgorithms/C-Sharp (GPL-3.0), tinyrenderer (custom license, unclear), behaviac and webgpu-samples (BSD-3, code only), docs without a repo license.
+- Art manifest (data/art): ambientCG, Poly Haven and Kenney, all CC0, read at the sources' license pages. No images are stored, only metadata and captions.
+
