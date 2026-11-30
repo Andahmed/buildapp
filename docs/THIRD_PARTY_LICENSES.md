@@ -356,3 +356,13 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - BSD-2-Clause: gorilla/websocket, redis/go-redis.
 - zlib: bulletphysics/bullet3 (own source only), DDNet/ddnet and teeworlds/teeworlds (code only; art, sound and maps not ingested).
 - Not taken: opencv/opencv (rows came only from 3rdparty/), nginx/nginx (no root LICENSE file), scipy/scipy (bundled third-party licences), duckdb/duckdb and excalidraw/excalidraw (flagged, link-only), and the repos already ingested in earlier rounds or partly ingested (SDL, glfw, redis, transformers, keras, gym, axios, lodash, gorm, werkzeug, jinja, pytest, black, scikit-learn, nlohmann/json, imgui, spdlog, protobuf, Chart.js, JoltPhysics, open_spiel, traefik, caddy, prometheus).
+
+## Round 48 (physics, math, science and quantum libraries, plus Go and JS projects: C++, Python, Go, JS)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored and third-party directories skipped; content secret scan on every file.
+
+- MIT: emberjs/ember.js, pyvista/pyvista.
+- Apache-2.0: deepmind/mujoco, taichi-dev/taichi, quantumlib/Cirq, Qiskit/qiskit-terra, etcd-io/etcd.
+- BSD-3-Clause: NVIDIAGameWorks/PhysX (its LICENSE.md is the NVIDIA BSD 3-clause text), sympy/sympy, networkx/networkx, xtensor-stack/xtensor, astropy/astropy, rdkit/rdkit, qutip/qutip.
+- BSD-2-Clause: dartsim/dart (LICENSE is the BSD 2-clause text), sunpy/sunpy.
+- Not taken: Unity-Technologies/ml-agents (no rows left after keeping only the package and trainer source), tauri-apps/tauri (root LICENSE is an SPDX manifest), scikit-image/scikit-image (LICENSE.txt is a per-file copyright manifest with mixed licences), and repos already partly ingested (alacritty, hugo, fzf, lazygit, jquery, nuxt).
