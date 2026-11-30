@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دومينو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#0b3d2e;color:#fff;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:12px}
+h1{margin:4px 0;font-size:22px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{background:#f2b705;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#msg{margin:8px 0;padding:8px 12px;background:#00000040;border-radius:8px;min-height:38px}
+.zone{margin:8px 0}.zone h3{margin:4px 0;font-size:14px;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+#board{background:#116149;border-radius:12px;padding:12px;min-height:130px;gap:3px;align-content:flex-start;align-items:center;justify-content:center}
+.tile{display:flex;background:#fffdf5;border:2px solid #333;border-radius:6px;color:#111}
+.tile .half{width:34px;height:34px;padding:4px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+.tile .half+.half{border-left:2px solid #333}
+.tile.v{flex-direction:column}.tile.v .half+.half{border-left:0;border-top:2px solid #333}
+.pip{width:6px;height:6px;border-radius:50%;background:#111;place-self:center}
+.hand .tile{cursor:pointer;transition:transform .1s}.hand .tile.ok{box-shadow:0 0 0 3px #f2b705}
+.hand .tile.ok:hover{transform:translateY(-6px)}.hand .tile.no{opacity:.45}
+.back{width:34px;height:68px;border-radius:6px;border:2px solid #333;background:repeating-linear-gradient(45deg,#7a1f1f,#7a1f1f 6px,#932b2b 6px,#932b2b 12px)}
+#pick{display:none;margin:6px 0}
+.info{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+</style></head><body><div class="wrap">
+<div class="bar"><h1>دومينو - إنت ضد الكمبيوتر</h1><button id="restart">لعبة جديدة</button></div>
+<div class="info"><span>السحب (stock): <b id="stock">0</b></span><span>الكمبيوتر: <b id="cc">0</b> طوبة</span><span>نتيجتك: <b id="sw">0</b></span><span>نتيجة الكمبيوتر: <b id="sl">0</b></span></div>
+<div id="msg"></div>
+<div class="zone"><h3>طوب الكمبيوتر (مخفي)</h3><div class="row" id="chand"></div></div>
+<div class="zone"><h3>الطاولة</h3><div class="row" id="board"></div></div>
+<div id="pick">حط الطوبة على: <button id="pl">الشمال</button> <button id="pr">اليمين</button></div>
+<div class="zone"><h3>طوبك</h3><div class="row hand" id="hand"></div></div>
+<div class="bar"><button id="draw">اسحب من الستوك</button><button id="pass">باس</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const PIPS={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let S; const score={w:0,l:0};
+function half(n){let h=document.createElement('div');h.className='half';for(let i=0;i<9;i++){let c=document.createElement('div');if(PIPS[n].includes(i))c.className='pip';h.appendChild(c)}return h}
+function tileEl(t,vertical){let e=document.createElement('div');e.className='tile'+(vertical?' v':'');e.append(half(t[0]),half(t[1]));return e}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){
+  let all=[];for(let i=0;i<=6;i++)for(let j=i;j<=6;j++)all.push([i,j]);shuffle(all);
+  S={hand:all.splice(0,7),comp:all.splice(0,7),stock:all,chain:[],turn:'h',over:false,passes:0,steps:0};
+  // highest double starts, else highest tile
+  const best=(h)=>{let b=null,bv=-1;h.forEach(t=>{let v=(t[0]==t[1]?100:0)+t[0]+t[1];if(v>bv){bv=v;b=t}});return [b,bv]};
+  let [hb,hv]=best(S.hand),[cb,cv]=best(S.comp);
+  let who=hv>cv?'h':'c',t=who=='h'?hb:cb,arr=who=='h'?S.hand:S.comp;
+  arr.splice(arr.indexOf(t),1);S.chain=[t.slice()];S.turn=who=='h'?'c':'h';
+  say((who=='h'?'بدأت إنت':'الكمبيوتر بدأ')+' بأعلى طوبة ['+t[0]+'|'+t[1]+']');
+  render();if(S.turn=='c')setTimeout(compMove,700);
+}
+let sayText='';function say(m){sayText=m;$('msg').textContent=m}
+function ends(){return [S.chain[0][0],S.chain[S.chain.length-1][1]]}
+function sides(t){let [l,r]=ends(),o=[];if(t[0]==l||t[1]==l)o.push('L');if(t[0]==r||t[1]==r)o.push('R');return o}
+function place(t,side){ // orient & attach
+  let [l,r]=ends();
+  if(side=='L'){let x=t[1]==l?[t[0],t[1]]:[t[1],t[0]];S.chain.unshift(x)}
+  else{let x=t[0]==r?[t[0],t[1]]:[t[1],t[0]];S.chain.push(x)}
+}
+function legal(hand){return hand.some(t=>sides(t).length)}
+function remove(arr,t){arr.splice(arr.indexOf(t),1)}
+function pipsum(h){return h.reduce((s,t)=>s+t[0]+t[1],0)}
+function checkEnd(){
+  if(!S.hand.length){return finish('h','كسبت! خلصت كل طوبك.')}
+  if(!S.comp.length){return finish('c','الكمبيوتر خلّص طوبه وكسب.')}
+  if(S.passes>=2&&!S.stock.length){let a=pipsum(S.hand),b=pipsum(S.comp);
+    return finish(a<b?'h':a>b?'c':'d','اللعبة اتقفلت. نقطك '+a+' ونقط الكمبيوتر '+b+(a<b?' - إنت كسبت':a>b?' - الكمبيوتر كسب':' - تعادل'))}
+  return false;
+}
+function finish(w,m){S.over=true;if(w=='h')score.w++;if(w=='c')score.l++;say(m);render();return true}
+function humanPlay(t,side){
+  if(S.over||S.turn!='h')return;
+  if(!sides(t).includes(side))return;
+  place(t,side);remove(S.hand,t);S.passes=0;S.steps++;S.turn='c';$('pick').style.display='none';pending=null;
+  say('لعبت ['+t[0]+'|'+t[1]+']');render();
+  if(!checkEnd())setTimeout(compMove,600);
+}
+let pending=null;
+function clickTile(t){
+  if(S.over||S.turn!='h')return;let s=sides(t);
+  if(!s.length){say('الطوبة دي مش ينفع تتلعب');return}
+  if(s.length==1||ends()[0]==ends()[1]&&false)return humanPlay(t,s[0]);
+  pending=t;$('pick').style.display='block';
+}
+$('pl').onclick=()=>pending&&humanPlay(pending,'L');
+$('pr').onclick=()=>pending&&humanPlay(pending,'R');
+function humanDraw(){
+  if(S.over||S.turn!='h')return;
+  if(legal(S.hand)){say('عندك طوبة تتلعب، مينفعش تسحب');return}
+  if(!S.stock.length){say('الستوك فاضي، قول باس');return}
+  let t=S.stock.pop();S.hand.push(t);say('سحبت ['+t[0]+'|'+t[1]+']');render();
+}
+function humanPass(){
+  if(S.over||S.turn!='h')return;
+  if(legal(S.hand)){say('عندك طوبة تتلعب، مينفعش تعمل باس');return}
+  if(S.stock.length){say('لازم تسحب الأول');return}
+  S.passes++;S.turn='c';say('عملت باس');render();if(!checkEnd())setTimeout(compMove,600);
+}
+function compMove(){
+  if(S.over||S.turn!='c')return;
+  let drew=0;
+  while(!legal(S.comp)&&S.stock.length){S.comp.push(S.stock.pop());drew++}
+  let opts=[];S.comp.forEach(t=>sides(t).forEach(s=>opts.push([t,s])));
+  if(!opts.length){S.passes++;S.turn='h';say('الكمبيوتر سحب '+drew+' وعمل باس. دورك.');render();checkEnd();return}
+  // prefer doubles / highest pips
+  opts.sort((a,b)=>(b[0][0]+b[0][1]+(b[0][0]==b[0][1]?3:0))-(a[0][0]+a[0][1]+(a[0][0]==a[0][1]?3:0)));
+  let [t,s]=opts[0];place(t,s);remove(S.comp,t);S.passes=0;S.turn='h';
+  say('الكمبيوتر'+(drew?' سحب '+drew+' و':' ')+'لعب ['+t[0]+'|'+t[1]+']. دورك.');render();
+  if(!checkEnd()&&!legal(S.hand)&&!S.stock.length){S.passes++;say(sayText+' ماعندكش حاجة تتلعب، دور باس تلقائي.');S.turn='c';render();if(!checkEnd())setTimeout(compMove,600)}
+}
+function render(){
+  const b=$('board');b.innerHTML='';
+  S.chain.forEach(t=>b.appendChild(tileEl(t,false)));
+  const h=$('hand');h.innerHTML='';
+  S.hand.forEach(t=>{let e=tileEl(t,true);let ok=!S.over&&S.turn=='h'&&sides(t).length;e.classList.add(ok?'ok':'no');e.onclick=()=>clickTile(t);h.appendChild(e)});
+  const c=$('chand');c.innerHTML='';S.comp.forEach(()=>{let d=document.createElement('div');d.className='back';c.appendChild(d)});
+  $('stock').textContent=S.stock.length;$('cc').textContent=S.comp.length;$('sw').textContent=score.w;$('sl').textContent=score.l;
+  $('draw').disabled=S.over||S.turn!='h'||legal(S.hand)||!S.stock.length;
+  $('pass').disabled=S.over||S.turn!='h'||legal(S.hand)||S.stock.length>0;
+  document.body.dataset.state=S.over?'over':'play';
+}
+$('draw').onclick=humanDraw;$('pass').onclick=humanPass;$('restart').onclick=()=>{$('pick').style.display='none';newGame()};
+// test hook: ?auto=1 lets a bot play the human side
+const q=new URLSearchParams(location.search);
+if(q.get('auto')){
+  const stopAt=+q.get('stop')||999;
+  setInterval(()=>{
+    if(S.over||S.turn!='h'||S.steps>=stopAt)return;
+    let o=null;for(const t of S.hand){let s=sides(t);if(s.length){o=[t,s[0]];break}}
+    if(o)humanPlay(o[0],o[1]);else if(S.stock.length)humanDraw();else humanPass();
+  },120);
+}
+newGame();
+const sc=q.get('scenario');
+if(sc){S.chain=[[3,3]];S.stock=[];S.passes=0;
+ if(sc=='compwin'){S.comp=[[3,4]];S.hand=[[0,1],[1,2]];S.turn='c';render();compMove()}
+ if(sc=='block'){S.comp=[[0,2]];S.hand=[[5,6]];S.turn='h';render()}
+}
+</script></body></html>
