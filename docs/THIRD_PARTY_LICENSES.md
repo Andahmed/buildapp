@@ -307,3 +307,12 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - Apache-2.0: caddyserver/caddy, square/okhttp, gohugoio/hugo, ReactiveX/RxJava, aio-libs/aiohttp, alacritty/alacritty, square/retrofit.
 - BSD-3-Clause: pallets/werkzeug, encode/django-rest-framework, httpie/httpie, celery/celery, encode/starlette.
 - Not taken: tauri-apps/tauri (licence file is an SPDX manifest, not read as a plain licence), remix-run/react-router (no LICENSE file at the commit), mui/material-ui (too large), and the repos already ingested in earlier rounds.
+
+## Round 43 (JavaScript tooling, UI libraries and Android/Java libraries)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs left out); vendored third-party libraries skipped; content secret scan on every file.
+
+- MIT: gothinkster/react-redux-realworld-example-app, Dogfalo/materialize, mochajs/mocha, ColorlibHQ/AdminLTE, ionic-team/capacitor, ionic-team/ionic-framework, framer/motion, twbs/bootstrap, jestjs/jest, webpack/webpack, expressjs/multer, rollup/rollup (its own code only), gulpjs/gulp, sindresorhus/got, moment/moment, mobxjs/mobx.
+- Apache-2.0: puppeteer/puppeteer, home-assistant/core, square/moshi, google/gson.
+- BSD-2-Clause: motdotla/dotenv.
+- Not taken: flutter/flutter (no root LICENSE file at the pre-2023 commit), photonstorm/phaser3-examples and greensock/GSAP and kittykatattack/learningPixi (no LICENSE file), and the repos already ingested in earlier rounds.
