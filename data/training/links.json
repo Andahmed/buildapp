@@ -648,5 +648,45 @@
   "source": "https://supercollider.github.io",
   "claimed_license": "GPL",
   "lang": "audio"
+ },
+ {
+  "source": "https://github.com/johnmorrisdotca/domino",
+  "claimed_license": "MIT, licence year 2026, not ingested (possible model-written)",
+  "lang": "game-dev"
+ },
+ {
+  "source": "https://github.com/ppyne/dominoes",
+  "claimed_license": "BSD-3 (2023), not ingested",
+  "lang": "game-dev"
+ },
+ {
+  "source": "https://github.com/loks0n/rapid-draughts",
+  "claimed_license": "MIT (2023), not ingested",
+  "lang": "game-dev"
+ },
+ {
+  "source": "https://github.com/coffeylabs",
+  "claimed_license": "AGPL",
+  "lang": "game-dev"
+ },
+ {
+  "source": "https://github.com/bocaletto-luca/Dama",
+  "claimed_license": "GPL",
+  "lang": "game-dev"
+ },
+ {
+  "source": "https://github.com/Unity-Technologies/com.unity.netcode.gameobjects",
+  "claimed_license": "Unity Companion License",
+  "lang": "netcode"
+ },
+ {
+  "source": "https://gabrielgambetta.com/client-server-game-architecture.html",
+  "claimed_license": "author copyright",
+  "lang": "netcode"
+ },
+ {
+  "source": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+  "claimed_license": "text unlicensed",
+  "lang": "game-ai-pcg"
  }
 ]
