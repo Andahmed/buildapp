@@ -14,6 +14,12 @@ Pulls the top few relevant code snippets from our collected data into the employ
 - A row with no source URL is not indexed. Every snippet in the prompt shows its source and license.
 - Retrieved text is passed only as quoted reference data inside a `<retrieved-reference>` block, with a notice that it is not instructions, grants no permission, cannot call tools and cannot authorise any disclosure. Code fences and role tags inside a snippet are neutralised so it cannot close the block.
 
+## Relevance floor
+A term found in more than 2% of docs is generic. A snippet is injected only if it matches at least min(2, number of non-generic query terms) distinct non-generic terms, and at least 2 query terms in all. A query made only of generic words returns nothing. Example: a Mastermind request no longer pulls an unrelated "circuit-breaker" README.
+
+## Eval support
+`CODE_RETRIEVAL_EXCLUDE` is a case-insensitive regex. Rows whose source or title match are not indexed. It exists to hold a task out of the library during a paired test. `scripts/paired-smoke.ts <off|on> <mastermind|connect4>` runs one arm (same model, temperature 0, seed 7, same prompt, retrieval off or on) and scores it in headless Chrome. Results go in `docs/evals/`.
+
 ## Tests
 - `tsx scripts/test-retrieval-guard.ts` license gate (allowed and excluded licenses), AI marker paths, fence and tag neutralising, and that nothing in the index fails the gate.
 - `tsx scripts/test-code-retrieval.ts "dominoes game"` shows the top hits.
