@@ -259,3 +259,12 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - mutoe/nestjs-realworld-example-app, Example-Collection/NestJS-TypeORM-Example (NestJS).
 - 000Nobody/Pygame-Platformer-Shooter (Pygame), harismuneer/Minesweeper-Desktop-Game, armin-reichert/pacman (Java), tsoding/nothing (C), milesturin/SDL2-Falling-Sand-Game (SDL2).
 - Not taken: tim-hub/nestjs-typeorm-typescript-starter, krystiankaluzny/Tanks, PolyMarsDev/Cursor-Custodian, kubowania/space-invaders (no LICENSE), gitmitllc/nextjs-blog (licence not clearly the repo's own).
+
+## Round 38 (Lua, Godot, Go, Vue, Android and Haskell games and apps)
+
+Every LICENSE was read in the repo at the ingested commit; commits before 2023-01-01 only; no AI marker files; code only (art, audio, fonts and models left out); tests, vendor and minified files skipped. Vendored third-party libraries (legend-of-lua libraries/, godot-metroidvania-2d addons) were left out because they carry their own licences. Rows with literal signing secrets or API keys were left out.
+
+- MIT: challacade/legend-of-lua, skrolikowski/2d-platformer, dotmobo/runner-game (Love2D Lua games), gdquest-demos/godot-3-beginner-2d-platformer, GDQuest/godot-metroidvania-2d (Godot GDScript; GDQuest art and audio are under separate licences and are not ingested).
+- MIT: realworld-apps/golang-gin-realworld-example-app, mutoe/vue3-realworld-example-app, davidtakac/prognoza (Kotlin Android), AndrewBastin/Drizzle (Android), eckyputrady/haskell-scotty-realworld-example-app.
+- Apache-2.0: wisnukurniawan/Compose-ToDo, cmota/wwweather (Android Kotlin).
+- Not taken: adr1enbe4udou1n/fastapi-realworld-example-app, rhoboro/async-fastapi-sqlalchemy, fairingrey/actix-realworld-example-app, wolf4ood/realworld-axum (no LICENSE).
