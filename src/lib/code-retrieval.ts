@@ -52,7 +52,7 @@ export function tokenize(s: string): string[] {
 }
 
 // Eval support: CODE_RETRIEVAL_EXCLUDE is a case-insensitive regex; rows whose source or title match are not indexed.
-const EXCLUDE = process.env.CODE_RETRIEVAL_EXCLUDE ? new RegExp(process.env.CODE_RETRIEVAL_EXCLUDE, "i") : null;
+const excludeRe = () => (process.env.CODE_RETRIEVAL_EXCLUDE ? new RegExp(process.env.CODE_RETRIEVAL_EXCLUDE, "i") : null);
 const title0 = (r: any) => String(r?.instruction || "");
 let docs: Doc[] | null = null;
 let inv: Map<string, [number, number][]> | null = null;
@@ -67,7 +67,7 @@ function dirs(): { dir: string; ro: boolean }[] {
 
 export function buildIndex(force = false) {
   if (docs && !force) return { docs: docs.length, terms: inv!.size };
-  docs = []; inv = new Map();
+  docs = []; inv = new Map(); const EXCLUDE = excludeRe(); // read at build time so a script can set it after imports
   for (const { dir, ro } of dirs()) {
     let files: string[] = [];
     try { files = fs.readdirSync(dir).filter((f) => f.endsWith(".jsonl")); } catch { continue; }
