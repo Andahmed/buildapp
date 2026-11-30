@@ -373,3 +373,12 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 
 - MIT: exercism/rust, exercism/go, exercism/cpp, exercism/java, TheAlgorithms/C-Plus-Plus, TheAlgorithms/Rust.
 - Not taken: TheAlgorithms/C and TheAlgorithms/JavaScript (GPL-3.0), TheAlgorithms/Go and TheAlgorithms/Java (already partly ingested), OpenStax (CC BY-NC-SA 4.0), Python Data Science Handbook (text is CC BY-NC-ND), fastai/course22 (no licence file at the commit), hendrycks/math (contest problem rights unconfirmed).
+
+## Round 50 (science, chemistry, quantum, signals and robotics libraries: Python and C++)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, notebooks prose, tests, configs and data left out); vendored and third-party directories skipped; content secret scan on every file. RobotLocomotion/drake: the LICENSE says some portions may carry other permissive licences, so every ingested file was checked and none carries another copyright or licence header.
+
+- MIT: AtsushiSakai/PythonRobotics, deepchem/deepchem.
+- Apache-2.0: pyscf/pyscf, quantumlib/OpenFermion, Qiskit/qiskit-tutorials.
+- BSD-3-Clause: RobotLocomotion/drake, psi4/psi4numpy, scikit-bio/scikit-bio, mne-tools/mne-python, python-control/python-control.
+- Not taken: biopython (Biopython License Agreement is outside the allowed list), rlabbe/Kalman-and-Bayesian-Filters-in-Python (only a license.html at the commit), swcarpentry/python-novice-inflammation (no root LICENSE file at the commit), NxRLab/ModernRobotics (no rows matched the code filter), volkamerlab/teachopencadd and galaxyproject/training-material (prose and notebooks, deferred), and OpenMM, pymatgen, wrangling-genomics (upstream skips).
