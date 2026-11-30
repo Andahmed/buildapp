@@ -336,3 +336,12 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - BSD-3-Clause: encode/uvicorn.
 - zlib: love2d/love (the LICENSE for the LOVE source; only src/common files were taken, no bundled libraries).
 - Not taken: ktorio/ktor, Kotlin/kotlinx.coroutines, grpc/grpc-go, eslint/eslint (already partly ingested), cocos2d/cocos2d-x (bundles code under other licences in external/), square/okhttp and mui/material-ui (excluded earlier), and the repos already ingested in earlier rounds (three.js, redux, vue core, django, fastapi, sqlalchemy, fiber, tokio, spring-boot, SFML, retrofit, webpack, prettier, jest, numpy, pandas, celery, scrapy, rich, viper, testify, mux, clap, Rocket, actix-web, diesel).
+
+## Round 46 (large apps, engines and games: .NET, Elixir, Swift, Android, C++, Rust, PHP, Go, Ruby)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party directories skipped; content secret scan on every file.
+
+- MIT: dotnet/aspnetcore, dotnet/efcore, AutoMapper/AutoMapper, phoenixframework/phoenix, vapor/vapor, Alamofire/Alamofire, godotengine/godot (engine source only; thirdparty/ skipped), OGRECave/ogre, FyroxEngine/Fyrox, ppy/osu (code only; osu-resources not ingested), fogleman/Craft, CorsixTH/CorsixTH (its LICENSE.txt is an MIT licence), chatwoot/chatwoot (files outside enterprise/ only; the enterprise/ directory is under a separate licence and was not ingested), BookStackApp/BookStack, pocketbase/pocketbase, gotify/server, huginn/huginn, getzola/zola.
+- Apache-2.0: elixir-lang/elixir, android/compose-samples, miniflux/v2.
+- BSD-3-Clause: appwrite/appwrite.
+- Not taken: TryGhost/Ghost (no root LICENSE found at the ingested snapshot by the build check), android/architecture-samples (nothing matched the code filter), excalidraw/excalidraw and mui/material-ui (excluded), and the repos already ingested in earlier rounds.
