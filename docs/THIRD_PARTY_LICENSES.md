@@ -345,3 +345,14 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - Apache-2.0: elixir-lang/elixir, android/compose-samples, miniflux/v2.
 - BSD-3-Clause: appwrite/appwrite.
 - Not taken: TryGhost/Ghost (no root LICENSE found at the ingested snapshot by the build check), android/architecture-samples (nothing matched the code filter), excalidraw/excalidraw and mui/material-ui (excluded), and the repos already ingested in earlier rounds.
+
+## Round 47 (engines, games, editors, infra and ML libraries: C, C++, Go, Rust, JS, Python)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs, art, audio, maps and models left out); vendored and third-party directories skipped (for example Extras/ThirdPartyLibs in bullet3); content secret scan on every file.
+
+- MIT: erincatto/box2d, iamkun/dayjs, fabricjs/fabric.js, paperjs/paper.js, microsoft/monaco-editor, sirupsen/logrus, DLR-RM/stable-baselines3, explosion/spaCy, smogon/pokemon-showdown (code only), mitmproxy/mitmproxy, and the dual-licensed rayon-rs/rayon, crossbeam-rs/crossbeam and dtolnay/anyhow (LICENSE-MIT read at the commit).
+- Apache-2.0: nats-io/nats-server, helm/helm, containerd/containerd.
+- BSD-3-Clause: google/googletest, google/leveldb, memcached/memcached (bipbuffer files with their own licence not ingested).
+- BSD-2-Clause: gorilla/websocket, redis/go-redis.
+- zlib: bulletphysics/bullet3 (own source only), DDNet/ddnet and teeworlds/teeworlds (code only; art, sound and maps not ingested).
+- Not taken: opencv/opencv (rows came only from 3rdparty/), nginx/nginx (no root LICENSE file), scipy/scipy (bundled third-party licences), duckdb/duckdb and excalidraw/excalidraw (flagged, link-only), and the repos already ingested in earlier rounds or partly ingested (SDL, glfw, redis, transformers, keras, gym, axios, lodash, gorm, werkzeug, jinja, pytest, black, scikit-learn, nlohmann/json, imgui, spdlog, protobuf, Chart.js, JoltPhysics, open_spiel, traefik, caddy, prometheus).
