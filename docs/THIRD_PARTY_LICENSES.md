@@ -279,3 +279,12 @@ Every LICENSE was read in the repo at the ingested commit; commits before 2023-0
 - BSD-3-Clause: encode/httpx, pallets/click.
 - zlib: raysan5/raylib.
 - Not taken (already ingested in earlier rounds): psf/requests, pallets/flask, vuejs/pinia, godotengine/godot-demo-projects, excaliburjs/Excalibur, pixijs/pixijs, bevyengine/bevy. valor-software/ng2-charts is link-only (ISC is not on the allowed list).
+
+## Round 40 (apps, tools and 3D libraries)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party libraries skipped. Rows with literal keys or secrets were left out.
+
+- MIT: sveltejs/realworld, vercel/commerce, koel/koel, hoppscotch/hoppscotch, excalidraw/excalidraw, getgrav/grav, facebook/docusaurus (code only; the separate LICENSE-docs file covers its docs and none are ingested), tldraw/tldraw, mrdoob/three.js, medusajs/medusa, pmndrs/drei.
+- Apache-2.0: mozilla/pdf.js, supabase/supabase, appsmithorg/appsmith.
+- BSD-3-Clause: saleor/saleor, wagtail/wagtail.
+- Not taken: TryGhost/Ghost (the pre-2023 snapshot has no root LICENSE), strapi/strapi (portions under a separate licence), tastejs/todomvc (mixed licences), clumsy-bird (GPL), lichess lila-ws (AGPL), payload and laravel/laravel (no LICENSE file at that commit).
