@@ -423,5 +423,40 @@
   "source": "https://github.com/a11yproject/a11yproject.com",
   "claimed_license": "Apache-2.0 verified, not ingested (generic)",
   "lang": "frontend"
+ },
+ {
+  "source": "https://github.com/GDQuest/learn-gdscript",
+  "claimed_license": "code MIT, art CC BY claimed; repo shows no clear license",
+  "lang": "gdscript"
+ },
+ {
+  "source": "https://github.com/dimforge/rapier.rs",
+  "claimed_license": "no license found in repo",
+  "lang": "physics"
+ },
+ {
+  "source": "https://raytracing.github.io",
+  "claimed_license": "CC0 (not on the allowed list)",
+  "lang": "physics"
+ },
+ {
+  "source": "https://github.com/Overv/VulkanTutorial",
+  "claimed_license": "CC-BY-SA-4.0",
+  "lang": "general"
+ },
+ {
+  "source": "https://github.com/kaityo256/simulation_engineering",
+  "claimed_license": "CC-BY-4.0, Japanese language",
+  "lang": "physics"
+ },
+ {
+  "source": "https://github.com/atcoder/ac-library",
+  "claimed_license": "CC0 (not on the allowed list)",
+  "lang": "general"
+ },
+ {
+  "source": "https://github.com/rui314/chibicc",
+  "claimed_license": "MIT, C compiler source, not ingested",
+  "lang": "general"
  }
 ]
