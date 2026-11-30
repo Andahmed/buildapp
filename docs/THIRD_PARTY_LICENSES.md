@@ -382,3 +382,7 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - Apache-2.0: pyscf/pyscf, quantumlib/OpenFermion, Qiskit/qiskit-tutorials.
 - BSD-3-Clause: RobotLocomotion/drake, psi4/psi4numpy, scikit-bio/scikit-bio, mne-tools/mne-python, python-control/python-control.
 - Not taken: biopython (Biopython License Agreement is outside the allowed list), rlabbe/Kalman-and-Bayesian-Filters-in-Python (only a license.html at the commit), swcarpentry/python-novice-inflammation (no root LICENSE file at the commit), NxRLab/ModernRobotics (no rows matched the code filter), volkamerlab/teachopencadd and galaxyproject/training-material (prose and notebooks, deferred), and OpenMM, pymatgen, wrangling-genomics (upstream skips).
+
+## Round 51 (secret audit removal)
+
+A literal-key audit of every ingested row removed 4 rows that contained example secret keys: one row from SergioBenitez/Rocket (examples/config/Rocket.toml, a demo secret_key) and three rows from pallets/flask (docs/config.rst, example SECRET_KEY values). No other row matched.
