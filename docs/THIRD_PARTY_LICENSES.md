@@ -107,6 +107,17 @@ Licenses read from each repo's LICENSE file. Every row carries its source URL an
 - Graphics and tools: sotrh/learn-wgpu (MIT), microsoft/DirectX-Specs (CC BY 4.0), microsoft/DirectX-Graphics-Samples (MIT), KhronosGroup/Vulkan-Samples and google/filament (Apache-2.0).
 - Game source (batch 21): louishobson/Checkers, marcomelilli/four-in-a-row-js-minimax, nenslen/connect-four, James-P-D/Connect4Minimax, ahr9n/unbeatable-tic-tac-toe, nongaap/minimax, taniarascia/memory, mmenavas/memory-game, gitChaoslord/Basic-Javascript-Memory-Card-Game, einaregilsson/cards.js, kbjr/node-cards, oakmac/chessboardjs, boardgameio/boardgame.io, jakesgordon/javascript-pong (all MIT), igapyon/klondike (Apache-2.0), jhlywa/chess.js (BSD-2-Clause).
 - Human-written check: for game source repos we only took projects whose license year is 2022 or earlier (or long-lived projects), to avoid model-written code. Skipped for that reason or for no license: johnmorrisdotca/domino, felipersteles/checkers-with-ai, jhatzimalis/solitaire, space-rodeo/playingcards, PedroVillasBoas/Domino-But-Web, bberkay/chess, ppyne/dominoes, loks0n/rapid-draughts, kubowania/memory-game.
-- Earlier rounds, still to add here: Bevy website, JoltPhysics and matter-js (MIT).
+- Earlier rounds (courses-10 to courses-13): bevyengine/bevy-website (MIT), jrouwe/JoltPhysics docs (MIT), liabru/matter-js README (MIT), all read at the repo.
 - Not ingested for license: Unity netcode (Unity Companion License), TheAlgorithms/C-Sharp (GPL-3.0), tinyrenderer (custom).
+
+## Rounds 13 to 15 (courses-132 to courses-176)
+- golang/website doc pages (BSD-3-Clause, The Go Authors).
+- dotnet/docs C# language reference, LINQ and async pages (CC BY 4.0, Microsoft).
+- JetBrains/kotlin-web-site docs/topics, further pages (Apache-2.0).
+- godotengine/godot-demo-projects GDScript files (MIT, Godot Engine contributors).
+- GDQuest/learn-gdscript GDScript source code only (MIT; its art assets are CC BY 4.0 and are not used).
+- winterbe/java8-tutorial Java files (MIT).
+- swiftlang/swift-package-manager docs and swiftlang/swift-testing docs (Apache-2.0).
+- LuaLS/lua-language-server Lua source (MIT).
+- excaliburjs/Excalibur engine source (BSD-2-Clause), kaplayjs/kaplay examples (MIT), pixijs/pixijs source (MIT), dimforge/rapier.js TypeScript sources (Apache-2.0).
 
