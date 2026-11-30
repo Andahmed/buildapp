@@ -14,7 +14,7 @@ if not os.path.isdir("buildapp"):
     subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", BRANCH, REPO, "buildapp"], check=True)
 
 rows = []
-for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + sorted(glob.glob("buildapp/data/training/hf-*.jsonl")) + ["buildapp/data/training/pass.jsonl"]:
+for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + ["buildapp/data/training/pass.jsonl"]:
     if not os.path.exists(path):
         continue
     for line in open(path, encoding="utf-8"):
@@ -23,10 +23,12 @@ for path in sorted(glob.glob("buildapp/data/training/courses-*.jsonl")) + sorted
             rows.append(json.loads(line))
 print("rows:", len(rows))
 
-# fixed heldout rows (data/training/heldout.jsonl) are never trained on; the real evaluation is the scored tasks
-heldout = [json.loads(l) for l in open("buildapp/data/training/heldout.jsonl", encoding="utf-8") if l.strip()]
-held_keys = {r["instruction"] for r in heldout}
-train = [r for r in rows if r["instruction"] not in held_keys]
+# small held-out slice by hash (about 5%), never trained on. The real evaluation is the scored tasks.
+import hashlib
+def is_held(r):
+    return int(hashlib.md5(r["instruction"].encode()).hexdigest(), 16) % 20 == 0
+heldout = [r for r in rows if is_held(r)]
+train = [r for r in rows if not is_held(r)]
 print("train rows:", len(train), "heldout rows:", len(heldout))
 
 from datasets import Dataset
