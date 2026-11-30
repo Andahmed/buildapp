@@ -192,3 +192,10 @@ The pack was used as leads only. Each LICENSE was read in the repo at the ingest
 - defold/sample-pixel-line-platformer (MIT), pmndrs/racing-game (MIT), godotengine/godot-demo-projects (MIT, .gd, C# and Go demo code only).
 - NiklasEi/bevy_game_template (CC0-1.0), raysan5/raylib-game-template (zlib), rustwasm/wasm-pack-template (MIT or Apache-2.0).
 - Not ingested because the repo did not exist before 2023: phaserjs/template-vite, template-vite-ts, template-react-ts, pixijs/create-pixi, pixijs/open-games (also AGENTS.md), pmndrs/ecctrl, heagandev/threejs-agent-starter. Link-only: defold/defold, JonFermin/babylon-template, turbokirichenko/pixijs-typescript-vite-template, excaliburjs/template-ts-webpack, Unity-Technologies/UniversalRenderingExamples (see links.json).
+
+## Round 30 (larger complete multi-file apps and games)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only; tests, vendor and minified files skipped. One file with a hard-coded signing secret was left out.
+
+- kevinbeaty/flask-todomvc (Flask TodoMVC), rtzll/flask-todolist (Flask todo list app), Varun-Hegde/Conduit_NodeJS (Conduit REST API), vandenn/fullstack-react-blog (React blog), TonyMckes/conduit-realworld-example-app (React and Express Conduit).
+- nohponex/snake.js (Snake), thesam73/wordle (Wordle), robatron/sudoku.js and remarkablegames/sudoku (Sudoku).
