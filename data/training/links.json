@@ -348,5 +348,80 @@
   "source": "https://runestone.academy/ns/books/published/thinkcspy",
   "claimed_license": "GNU FDL",
   "lang": "python"
+ },
+ {
+  "source": "https://vuejs.org",
+  "claimed_license": "claimed CC BY 4.0, repo license unclear",
+  "lang": "frontend"
+ },
+ {
+  "source": "https://github.com/donnemartin/system-design-primer",
+  "claimed_license": "claimed CC BY 4.0, repo license unclear",
+  "lang": "general"
+ },
+ {
+  "source": "https://developer.mozilla.org",
+  "claimed_license": "CC BY-SA",
+  "lang": "frontend"
+ },
+ {
+  "source": "https://theodinproject.com",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://fullstackopen.com",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://cp-algorithms.com",
+  "claimed_license": "CC BY-SA",
+  "lang": "general"
+ },
+ {
+  "source": "https://owasp.org",
+  "claimed_license": "CC BY-SA",
+  "lang": "backend"
+ },
+ {
+  "source": "https://git-scm.com/book",
+  "claimed_license": "CC BY-NC-SA",
+  "lang": "general"
+ },
+ {
+  "source": "https://beej.us/guide",
+  "claimed_license": "link-only",
+  "lang": "general"
+ },
+ {
+  "source": "https://sqlite.org/docs.html",
+  "claimed_license": "public domain (not on allowed list)",
+  "lang": "backend"
+ },
+ {
+  "source": "https://postgresql.org/docs",
+  "claimed_license": "PostgreSQL license (not on allowed list)",
+  "lang": "backend"
+ },
+ {
+  "source": "https://github.com/freeCodeCamp/freeCodeCamp",
+  "claimed_license": "BSD-3 (not on allowed list)",
+  "lang": "javascript"
+ },
+ {
+  "source": "https://github.com/docker/docs",
+  "claimed_license": "Apache-2.0 verified, not ingested (generic)",
+  "lang": "general"
+ },
+ {
+  "source": "https://github.com/github/docs",
+  "claimed_license": "CC BY 4.0 verified, not ingested (generic)",
+  "lang": "general"
+ },
+ {
+  "source": "https://github.com/a11yproject/a11yproject.com",
+  "claimed_license": "Apache-2.0 verified, not ingested (generic)",
+  "lang": "frontend"
  }
 ]
