@@ -175,3 +175,12 @@ Each repo's LICENSE file was read at the exact commit ingested. Source URLs in r
 - binaryluke/Minesweeper (Minesweeper), gabrielecirulli/2048 (2048), completejavascript/tic-tac-toe (Tic-tac-toe).
 - Squirrelbear/Uno (Uno), Simon-Lee-UK/blackjack-game (Blackjack).
 - mmenavas/memory-game, taniarascia/memory (memory card game), dbrizov/PySnake (Snake), ourcade/sidescrolling-platformer-template-phaser3 (platformer template).
+
+## Round 28 (more complete games; MIT)
+
+Same checks as round 27 (LICENSE read at the ingested commit, commits before 2023-01-01, no AI-assistant marker files, tests/vendor/minified skipped).
+
+- skyler-myers-db/Dominoes (dominoes), joeframbach/battleship-ai (Battleship AI), rlg2161/Backgammon (Backgammon), dsanno/mancala (Mancala).
+- pooky1955/connect4AI, jotaen/connect4-ai, marcomelilli/four-in-a-row-js-minimax (Connect 4 / four in a row AI).
+- Russell-A/gomoku-ai, junxiaosong/AlphaZero_Gomoku (Gomoku AI; no trained model files taken, text and code only).
+- SirRender00/texasholdem (Texas Hold'em engine), remarkablegames/flappy-bird (Flappy Bird clone), lucasmends/GameAI (game AI).
