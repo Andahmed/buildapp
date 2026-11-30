@@ -1,0 +1,83 @@
+{
+  "ref": "retrieval-paired2-connect4",
+  "task": "Connect Four, held out: rows matching connect|four-in-a-row|4-in-a-row|fourinarow removed from the index for the run",
+  "commit": "13cf715 + retrieval v4 patch",
+  "model": "gpt-oss-120b",
+  "temperature": 0,
+  "seed": 7,
+  "off": {
+    "arm": "off",
+    "task": "connect4",
+    "exclude": "connect|four.?in.?a.?row|4.?in.?a.?row|fourinarow",
+    "commit": "13cf715+v3patch",
+    "model": "gpt-oss-120b",
+    "configured_model": "gpt-oss-120b",
+    "temperature": 0,
+    "seed": 7,
+    "indexDocs": 23501,
+    "retrievedBlockChars": 0,
+    "retrievedSources": [],
+    "genSeconds": 22.535,
+    "non200": [],
+    "testSeconds": 4.6,
+    "htmlBytes": 4739,
+    "report": {
+      "clicks": 6,
+      "maxPieces": 11,
+      "colButtons": 7,
+      "cells": 42,
+      "hasRestart": true,
+      "hasStatus": true,
+      "over": true,
+      "finalStatus": "WIN",
+      "badText": false,
+      "errors": []
+    },
+    "score": {
+      "completed_to_end": true,
+      "controls_ok": true,
+      "visible_board_pieces": 11,
+      "render_errors": 0
+    }
+  },
+  "on": {
+    "arm": "on",
+    "task": "connect4",
+    "exclude": "connect|four.?in.?a.?row|4.?in.?a.?row|fourinarow",
+    "commit": "13cf715+v4patch",
+    "model": "gpt-oss-120b",
+    "configured_model": "gpt-oss-120b",
+    "temperature": 0,
+    "seed": 7,
+    "indexDocs": 23297,
+    "retrievedBlockChars": 5798,
+    "retrievedSources": [
+      "https://github.com/louishobson/Checkers/blob/master/checkers_game.js",
+      "https://github.com/louishobson/Checkers/blob/master/README.md",
+      "https://github.com/louishobson/Checkers/blob/daf5ebe691ee2bced61038fc8b7aaf9fd34a8bdf/checkers_board.js"
+    ],
+    "genSeconds": 19.392,
+    "non200": [],
+    "testSeconds": 2.947,
+    "htmlBytes": 5182,
+    "report": {
+      "clicks": 6,
+      "maxPieces": 11,
+      "colButtons": 7,
+      "cells": 42,
+      "hasRestart": true,
+      "hasStatus": true,
+      "over": true,
+      "finalStatus": "WIN",
+      "badText": false,
+      "errors": []
+    },
+    "score": {
+      "completed_to_end": true,
+      "controls_ok": true,
+      "visible_board_pieces": 11,
+      "render_errors": 0
+    }
+  },
+  "caveats": "n=1 per arm; OFF 10:26 PM, ON 10:41 PM; an earlier ON run at 10:27 was invalid (exclusion bug, discarded)"
+}
