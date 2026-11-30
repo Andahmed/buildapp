@@ -81,7 +81,7 @@ https://github.com/obra/superpowers. مقتطفات من مهارات التصح
 - Course lessons written by the owner (source label "011-original", license "own-original"): the owner confirmed on 2026-11-30 that they are his and free to use. Stored in the local database only.
 - Link-only entries (no text kept): sources whose license is not MIT, Apache-2.0 or CC BY, or is unverified.
 - Also ingested as text (license read from each repo or README): godotengine/godot-docs selected pages (CC BY 3.0, attributed to Juan Linietsky, Ariel Manzur and the Godot community, classes/ folder excluded), rust-lang/rustlings (MIT), rust-lang/rust-by-example (Apache-2.0 or MIT), google/comprehensive-rust (Apache-2.0 and CC BY 4.0), rust-lang/async-book (MIT), mmcgrana/gobyexample (CC BY 3.0, Mark McGranaghan), quii/learn-go-with-tests (MIT), swiftlang/swift-book (Apache-2.0 per GitHub license detection), erincatto/box2d docs (MIT), AnthonyCalandra/modern-cpp-features (MIT). Only selected pages from each.
-- Link only because the license is outside MIT, Apache-2.0, CC BY or is unverified: golang/tour (BSD-3-Clause), RandyGaul/ImpulseEngine (Zlib), rust-unofficial/patterns (MPL-2.0), rust-embedded/book (conflicting), kotlin-koans (repo not found), OpenStax books (page showed no license, unverified), MIT OCW and other NC-SA courses.
+- Link only because the license is outside MIT, Apache-2.0, CC BY or is unverified: golang/tour (BSD-3-Clause), RandyGaul/ImpulseEngine (Zlib), rust-unofficial/patterns (MPL-2.0), rust-embedded/book (conflicting), kotlin-koans (repo not found), OpenStax books (confirmed CC BY-NC-SA 4.0 from each book's front matter; never ingested, permanently link-only, no re-admission path), MIT OCW and other NC-SA courses.
 
 ## Round 6 (CS map batch)
 - Ingested as text, license read from the repo: reactjs/react.dev learn pages (CC-BY-4.0, Meta Platforms, Inc. and affiliates), TheAlgorithms/Python selected files (MIT, TheAlgorithms contributors).
@@ -366,3 +366,10 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - BSD-3-Clause: NVIDIAGameWorks/PhysX (its LICENSE.md is the NVIDIA BSD 3-clause text), sympy/sympy, networkx/networkx, xtensor-stack/xtensor, astropy/astropy, rdkit/rdkit, qutip/qutip.
 - BSD-2-Clause: dartsim/dart (LICENSE is the BSD 2-clause text), sunpy/sunpy.
 - Not taken: Unity-Technologies/ml-agents (no rows left after keeping only the package and trainer source), tauri-apps/tauri (root LICENSE is an SPDX manifest), scikit-image/scikit-image (LICENSE.txt is a per-file copyright manifest with mixed licences), and repos already partly ingested (alacritty, hugo, fzf, lazygit, jquery, nuxt).
+
+## Round 49 (coding exercises and algorithm collections: Rust, Go, C++, Java)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only; vendored directories skipped; content secret scan on every file.
+
+- MIT: exercism/rust, exercism/go, exercism/cpp, exercism/java, TheAlgorithms/C-Plus-Plus, TheAlgorithms/Rust.
+- Not taken: TheAlgorithms/C and TheAlgorithms/JavaScript (GPL-3.0), TheAlgorithms/Go and TheAlgorithms/Java (already partly ingested), OpenStax (CC BY-NC-SA 4.0), Python Data Science Handbook (text is CC BY-NC-ND), fastai/course22 (no licence file at the commit), hendrycks/math (contest problem rights unconfirmed).
