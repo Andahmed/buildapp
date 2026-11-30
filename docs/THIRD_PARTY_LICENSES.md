@@ -288,3 +288,13 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - Apache-2.0: mozilla/pdf.js, supabase/supabase, appsmithorg/appsmith.
 - BSD-3-Clause: saleor/saleor, wagtail/wagtail.
 - Not taken: TryGhost/Ghost (the pre-2023 snapshot has no root LICENSE), strapi/strapi (portions under a separate licence), tastejs/todomvc (mixed licences), clumsy-bird (GPL), lichess lila-ws (AGPL), payload and laravel/laravel (no LICENSE file at that commit).
+
+## Round 41 (web, Python, Rust, Go and Java frameworks and libraries)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs left out); vendored third-party libraries skipped; content secret scan on every file.
+
+- MIT: facebook/react, nuxt/nuxt, nestjs/nest, TanStack/query, reduxjs/redux-toolkit, axios/axios, trpc/trpc, tiangolo/fastapi, psf/black, pytest-dev/pytest, sqlalchemy/sqlalchemy, gofiber/fiber, tokio-rs/tokio.
+- Dual licensed MIT or Apache-2.0, taken under MIT (LICENSE-MIT read at the commit): clap-rs/clap, actix/actix-web, SergioBenitez/Rocket.
+- Apache-2.0: spring-projects/spring-boot, spring-projects/spring-petclinic, google/guava.
+- BSD-3-Clause: gorilla/mux, pallets/jinja, scrapy/scrapy.
+- Not taken (already ingested or not clean): vuejs/core, vite, vue-router, vue-cli, redux, svelte, django (earlier rounds); tokio-rs/axum, socket.io (no LICENSE file at the pre-2023 commit).
