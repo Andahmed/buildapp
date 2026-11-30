@@ -207,3 +207,12 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - llop/classic-tetris-js, bangjelkoski/tetris-js (Tetris), philipptrenz/pacman, chatton/Pacman (Pac-Man).
 - rofr/2048js, jparish9/2048-Autoplay (2048, the latter from Gabriele Cirulli's MIT code), zeyu2001/chess-ai (Chess AI).
 - haku-kiro/poll-app-django-tut (Django polls), hanoak/simple-todo-mern-stack-app (MERN todo), themud2001/React-Todo-App (React todo).
+
+## Round 32 (complete games, apps and libraries; leads from a second-account pack, every licence re-read at the source)
+
+The pack was used as leads only. For each repo the LICENSE, commit date and absence of AI marker files were checked at the exact ingested commit (all commits before 2023-01-01). Code only; art, audio, models, tests, vendored third-party libraries, snapshots and minified files skipped. Only environment-variable references were found by the secrets scan, no literal secrets.
+
+- MIT: gabrielecirulli/2048 (fc1ef4f), jakesgordon/javascript-racer (79198ab), jakesgordon/javascript-tetris (ff7354b), BKcore/HexGL (6addc95, game code only: libs/, geometries and audio left out; audio/LICENSE is separate), owenashurst/agar.io-clone (8c8d26c).
+- MIT: vuejs/vue-hackernews-2.0 (98399b5), umami-software/umami (f3879c9), pmndrs/react-spring (83b58b1), pmndrs/react-three-fiber (dd6975a), react-hook-form/react-hook-form (1647bb2), konvajs/react-konva (8dfa515), ng-bootstrap/ng-bootstrap (7f2146d), swimlane/ngx-charts (5538c39), ngx-translate/core (5d04bd8), angular/components (638be65, representative subset).
+- Apache-2.0: nebez/floppybird (383fe08), filebrowser/filebrowser (11e9202), atlassian/react-beautiful-dnd (468c710).
+- BSD-3-Clause: wayou/t-rex-runner (5455bfa; only the README and index.css fit the size limits, the CSS header is a Chromium BSD-style notice).
