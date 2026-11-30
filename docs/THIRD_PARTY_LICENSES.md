@@ -199,3 +199,11 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 
 - kevinbeaty/flask-todomvc (Flask TodoMVC), rtzll/flask-todolist (Flask todo list app), Varun-Hegde/Conduit_NodeJS (Conduit REST API), vandenn/fullstack-react-blog (React blog), TonyMckes/conduit-realworld-example-app (React and Express Conduit).
 - nohponex/snake.js (Snake), thesam73/wordle (Wordle), robatron/sudoku.js and remarkablegames/sudoku (Sudoku).
+
+## Round 31 (larger complete games and apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only; tests, vendor and minified files skipped. One settings file with a hard-coded Django secret key was left out.
+
+- llop/classic-tetris-js, bangjelkoski/tetris-js (Tetris), philipptrenz/pacman, chatton/Pacman (Pac-Man).
+- rofr/2048js, jparish9/2048-Autoplay (2048, the latter from Gabriele Cirulli's MIT code), zeyu2001/chess-ai (Chess AI).
+- haku-kiro/poll-app-django-tut (Django polls), hanoak/simple-todo-mern-stack-app (MERN todo), themud2001/React-Todo-App (React todo).
