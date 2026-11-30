@@ -240,3 +240,13 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - caleb531/connect-four, IEEE-VIT/tic-tac-toe-react, ldgit/react-tic-tac-toe (board games), MoritzKn/ggez-snake, yds12/rusnake (Rust Snake), daltonbr/Undercooked (Unity C# game code only).
 - taniarascia/takenote (React notes app), mesili/react-shopping-cart, cyface/simplest-django-rest-framework-example, juanbeniteza/django-rest-framework-crud.
 - Not taken: tyson-tlo/vue3-vuex-shopping-cart, nweat/shopping-cart-react-redux, marcusbuffett/bevy_snake, intramuros/tetris-ggez (no LICENSE), turtiesocks/rustris (first commit after 2022).
+
+## Round 36 (Angular, Elixir, .NET, PHP and game apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only (art, audio and models left out); tests, vendor and minified files skipped. Rows with literal development secret keys or database passwords were left out.
+
+- r-park/todo-angular-ngrx, tomastrajan/angular-ngrx-material-starter (Angular).
+- gothinkster/elixir-phoenix-realworld-example-app, shankardevy/mango (Elixir Phoenix).
+- iammukeshm/CleanArchitecture.WebApi, kgrzybek/sample-dotnet-core-cqrs-api (ASP.NET Core), slashfan/symfony-realworld-example-app (Symfony).
+- matthias-schuetz/webgl-platforms-game (WebGL game), simondiep/node-multiplayer-snake (Node multiplayer Snake).
+- Not taken: gothinkster/slim-php-realworld-example-app, Pobermeier/battleship, statist32/bomberman_multiplayer (no LICENSE), hrashid13/texas-holdem (first commit after 2022).
