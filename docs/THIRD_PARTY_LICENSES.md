@@ -184,3 +184,11 @@ Same checks as round 27 (LICENSE read at the ingested commit, commits before 202
 - pooky1955/connect4AI, jotaen/connect4-ai, marcomelilli/four-in-a-row-js-minimax (Connect 4 / four in a row AI).
 - Russell-A/gomoku-ai, junxiaosong/AlphaZero_Gomoku (Gomoku AI; no trained model files taken, text and code only).
 - SirRender00/texasholdem (Texas Hold'em engine), remarkablegames/flappy-bird (Flappy Bird clone), lucasmends/GameAI (game AI).
+
+## Round 29 (templates and demos; leads from a second-account pack, every licence re-read at the source)
+
+The pack was used as leads only. Each LICENSE was read in the repo at the ingested commit; commits before 2023-01-01 only; no AI marker files; code only (no art, audio or models); tests, vendor and minified files skipped.
+
+- defold/sample-pixel-line-platformer (MIT), pmndrs/racing-game (MIT), godotengine/godot-demo-projects (MIT, .gd, C# and Go demo code only).
+- NiklasEi/bevy_game_template (CC0-1.0), raysan5/raylib-game-template (zlib), rustwasm/wasm-pack-template (MIT or Apache-2.0).
+- Not ingested because the repo did not exist before 2023: phaserjs/template-vite, template-vite-ts, template-react-ts, pixijs/create-pixi, pixijs/open-games (also AGENTS.md), pmndrs/ecctrl, heagandev/threejs-agent-starter. Link-only: defold/defold, JonFermin/babylon-template, turbokirichenko/pixijs-typescript-vite-template, excaliburjs/template-ts-webpack, Unity-Technologies/UniversalRenderingExamples (see links.json).
