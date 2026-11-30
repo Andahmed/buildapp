@@ -51,6 +51,9 @@ export function tokenize(s: string): string[] {
   return out;
 }
 
+// Eval support: CODE_RETRIEVAL_EXCLUDE is a case-insensitive regex; rows whose source or title match are not indexed.
+const EXCLUDE = process.env.CODE_RETRIEVAL_EXCLUDE ? new RegExp(process.env.CODE_RETRIEVAL_EXCLUDE, "i") : null;
+const title0 = (r: any) => String(r?.instruction || "");
 let docs: Doc[] | null = null;
 let inv: Map<string, [number, number][]> | null = null;
 let avgLen = 1;
@@ -74,6 +77,7 @@ export function buildIndex(force = false) {
         let r: any; try { r = JSON.parse(line); } catch { continue; }
         const text = String(r.output || "");
         const source = String(r.source || ""), license = String(r.license || "");
+        if (EXCLUDE && (EXCLUDE.test(source) || EXCLUDE.test(title0(r)))) continue;
         if (text.length < 80 || !source || !licenseAllowed(license) || !sourceAllowed(source) || (!ro && rowTooNew(r))) continue; // no source/license, no snippet
         const title = String(r.instruction || "");
         // title and source path weigh more: repeated 3x
@@ -103,8 +107,17 @@ export function searchCode(query: string, limit = 3): Snippet[] {
       const e = score.get(id) || { s: 0, m: 0 }; e.s += v; e.m++; score.set(id, e);
     }
   }
+  // Relevance floor: a term found in more than 2% of docs is "generic". A snippet must match
+  // at least min(2, number of non-generic query terms) distinct non-generic terms, so one stray word
+  // (for example "breaker" in a Mastermind request) cannot pull in an unrelated file.
+  const generic = (t: string) => (inv!.get(t)?.length || 0) / N > 0.02;
+  const ng = q.filter((t) => !generic(t));
+  if (!ng.length) return [];
+  const needNG = Math.min(2, ng.length);
+  const ngHit = new Map<number, number>();
+  for (const t of ng) for (const [id] of inv!.get(t) || []) ngHit.set(id, (ngHit.get(id) || 0) + 1);
   const need = Math.min(2, q.length);
-  const ranked = [...score.entries()].filter(([, e]) => e.m >= need).sort((a, b) => b[1].s - a[1].s);
+  const ranked = [...score.entries()].filter(([id, e]) => e.m >= need && (ngHit.get(id) || 0) >= needNG).sort((a, b) => b[1].s - a[1].s);
   if (!ranked.length) return [];
   const cut = ranked[0][1].s * 0.6;
   const seen = new Set<string>(), out: Snippet[] = [];
