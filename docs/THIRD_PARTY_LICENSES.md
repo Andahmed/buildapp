@@ -224,3 +224,11 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - davidpomerenke/checkers, felipeap92/othello-game, krzkaczor/Chess.ai.js, eliascotto/JsChess (board games and chess AI).
 - tung/ruggrogue (Rust roguelike; the CC0 tileset is not ingested), EdwardDunn/Platform-Game (Java platform game).
 - benmccann/realworld-1 (RealWorld), alstojanovic/nodejs-rest-api, DilipCoder/node-express-starter, annahowell/Laravel-Blog-API, davidesaporita/laravel-basic-blog, hayriaral/spring-boot-rest-example, rhamedy/sample-rest-service (web app and API examples).
+
+## Round 34 (emulators, engines and web apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only; tests, vendor and minified files skipped. Rows with literal development secret keys or placeholder cookie secrets were left out.
+
+- taniarascia/chip8, alessandrocuzzocrea/chip-8-emulator-js (CHIP-8 emulators), juchi/gameboy.js (Game Boy emulator), arthurb123/Lynx2D (2D game engine).
+- ybkuroki/go-webapp-sample, mkdika/go-rest-api (Go), rafrasenberg/svelte-kanban (Svelte), esausilva/live-markdown-editor (React), miguelgrinberg/microblog-2018 (Flask), shivangmedhekar/eCommerce-Website-Django (Django).
+- Not taken: JetBrains/sample_rails_app (mixed Rails Tutorial licence), mhartl/hello_app_original, RailsApps/learn-rails, 7h1b0/todos (no LICENSE), Timendus/chip-8 (GPL).
