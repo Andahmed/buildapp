@@ -232,3 +232,11 @@ Every LICENSE was read in the repo at the ingested commit (all MIT); commits bef
 - taniarascia/chip8, alessandrocuzzocrea/chip-8-emulator-js (CHIP-8 emulators), juchi/gameboy.js (Game Boy emulator), arthurb123/Lynx2D (2D game engine).
 - ybkuroki/go-webapp-sample, mkdika/go-rest-api (Go), rafrasenberg/svelte-kanban (Svelte), esausilva/live-markdown-editor (React), miguelgrinberg/microblog-2018 (Flask), shivangmedhekar/eCommerce-Website-Django (Django).
 - Not taken: JetBrains/sample_rails_app (mixed Rails Tutorial licence), mhartl/hello_app_original, RailsApps/learn-rails, 7h1b0/todos (no LICENSE), Timendus/chip-8 (GPL).
+
+## Round 35 (more complete games and apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only (art, audio and models left out); tests, vendor and minified files skipped. Rows with literal development secret keys were left out.
+
+- caleb531/connect-four, IEEE-VIT/tic-tac-toe-react, ldgit/react-tic-tac-toe (board games), MoritzKn/ggez-snake, yds12/rusnake (Rust Snake), daltonbr/Undercooked (Unity C# game code only).
+- taniarascia/takenote (React notes app), mesili/react-shopping-cart, cyface/simplest-django-rest-framework-example, juanbeniteza/django-rest-framework-crud.
+- Not taken: tyson-tlo/vue3-vuex-shopping-cart, nweat/shopping-cart-react-redux, marcusbuffett/bevy_snake, intramuros/tetris-ggez (no LICENSE), turtiesocks/rustris (first commit after 2022).
