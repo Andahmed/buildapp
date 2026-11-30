@@ -326,3 +326,13 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 - BSD-3-Clause: jupyter/notebook, redis/redis, scikit-learn/scikit-learn, numpy/numpy.
 - zlib: glfw/glfw, SFML/SFML, libsdl-org/SDL.
 - Not taken: neovim/neovim (mixed Apache and Vim licences), tensorflow/tensorflow (too large), and the repos already ingested in earlier rounds.
+
+## Round 45 (frameworks, engines and apps: 3D, UI, PHP, .NET, Ruby, Rust, Go, Dart)
+
+Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12-30 only; no AI marker files at that commit; code only (docs, tests, configs, art, audio and models left out); vendored third-party directories skipped; content secret scan on every file.
+
+- MIT: ant-design/ant-design, uber-go/zap, JamesNK/Newtonsoft.Json, laravel/framework, symfony/symfony, jekyll/jekyll, nesbox/TIC-80 (code and demo scripts), AvaloniaUI/Avalonia, Automattic/mongoose, rubocop/rubocop, slimphp/Slim, sinatra/sinatra, hyperium/hyper, guzzle/guzzle, flame-engine/flame, sequelize/sequelize.
+- Apache-2.0: BabylonJS/Babylon.js, serilog/serilog, DapperLib/Dapper (its License.txt states Apache 2.0 and links the licence text; the Dapper logo is not ingested).
+- BSD-3-Clause: encode/uvicorn.
+- zlib: love2d/love (the LICENSE for the LOVE source; only src/common files were taken, no bundled libraries).
+- Not taken: ktorio/ktor, Kotlin/kotlinx.coroutines, grpc/grpc-go, eslint/eslint (already partly ingested), cocos2d/cocos2d-x (bundles code under other licences in external/), square/okhttp and mui/material-ui (excluded earlier), and the repos already ingested in earlier rounds (three.js, redux, vue core, django, fastapi, sqlalchemy, fiber, tokio, spring-boot, SFML, retrofit, webpack, prettier, jest, numpy, pandas, celery, scrapy, rich, viper, testify, mux, clap, Rocket, actix-web, diesel).
