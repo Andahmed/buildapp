@@ -216,3 +216,11 @@ The pack was used as leads only. For each repo the LICENSE, commit date and abse
 - MIT: vuejs/vue-hackernews-2.0 (98399b5), umami-software/umami (f3879c9), pmndrs/react-spring (83b58b1), pmndrs/react-three-fiber (dd6975a), react-hook-form/react-hook-form (1647bb2), konvajs/react-konva (8dfa515), ng-bootstrap/ng-bootstrap (7f2146d), swimlane/ngx-charts (5538c39), ngx-translate/core (5d04bd8), angular/components (638be65, representative subset).
 - Apache-2.0: nebez/floppybird (383fe08), filebrowser/filebrowser (11e9202), atlassian/react-beautiful-dnd (468c710).
 - BSD-3-Clause: wayou/t-rex-runner (5455bfa; only the README and index.css fit the size limits, the CSS header is a Chromium BSD-style notice).
+
+## Round 33 (more complete games and web apps)
+
+Every LICENSE was read in the repo at the ingested commit (all MIT); commits before 2023-01-01 only; no AI marker files; code only (art, audio, tilesets and models left out); tests, vendor and minified files skipped. The secrets scan found only environment-variable references and placeholders; one README row with a sample secret value was left out.
+
+- davidpomerenke/checkers, felipeap92/othello-game, krzkaczor/Chess.ai.js, eliascotto/JsChess (board games and chess AI).
+- tung/ruggrogue (Rust roguelike; the CC0 tileset is not ingested), EdwardDunn/Platform-Game (Java platform game).
+- benmccann/realworld-1 (RealWorld), alstojanovic/nodejs-rest-api, DilipCoder/node-express-starter, annahowell/Laravel-Blog-API, davidesaporita/laravel-basic-blog, hayriaral/spring-boot-rest-example, rhamedy/sample-rest-service (web app and API examples).
