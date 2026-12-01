@@ -664,3 +664,34 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - openfl/openfl MIT 0ada5b9e: 16 rows
 - HeapsIO/heaps MIT 7cdb887c: 4 rows
 
+
+## Round 65 (Rust and Go libraries and tools, batch 37)
+
+3,411 rows from 25 projects, each verified at the pinned pre-2023 commit (LICENSE text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text against the corpus). Dual-licensed Rust crates (MIT or Apache-2.0) are ingested under the license named per row; rustls offers Apache-2.0, ISC and MIT and its rows are labelled MIT. chrono LICENSE.txt carries both MIT and Apache-2.0 terms. Excluded or zero-row paths: chi testdata/key.pem, rustls bogo/keys/*.pem, smol examples certificate and identity files (not code extensions), image tests/images/tga/testsuite/, bat tests/syntax-tests/source/, bat 82 gitlinks (zero rows), test directories generally. Secret-scan judgments: reqwest src/proxy.rs test proxy URLs (foo:bar, username:password) are placeholders, kept; reqwest src/tls.rs has a PEM header test string with an empty body, no key material, kept; cli/cli liveshare test server key is under a test path and produced no rows. bat: the corpus already held bat at b6b9d3a6 (30 rows); the batch-37 pin 4e34b362 is a different commit, so only rows with output text not already in the corpus were added (126). chi: 33 rows already in the corpus at the same commit were skipped. Not ingested: tokio-rs/axum (no root LICENSE file at the pinned commit; MIT LICENSE files exist only inside the axum, axum-core, axum-extra and axum-macros crate dirs; held for a decision), rust-lang/regex (link-only).
+
+- dandavison/delta MIT 5cef3872: 310 rows
+- image-rs/image MIT b34c9c97: 306 rows
+- chronotope/chrono MIT 7c5e631f: 264 rows
+- rustls/rustls MIT 6087246d: 228 rows
+- time-rs/time MIT b5c4bc1a: 196 rows
+- prometheus/client_golang Apache-2.0 27f0506d: 193 rows
+- seanmonstar/reqwest MIT cdbf84fe: 181 rows
+- rust-random/rand MIT b9e7d84c: 176 rows
+- rust-ndarray/ndarray MIT 2c0ae321: 175 rows
+- PyO3/pyo3 Apache-2.0 8af48bbb: 174 rows
+- nushell/nushell MIT ececca7a: 170 rows
+- sharkdp/bat MIT 4e34b362: 126 rows
+- tower-rs/tower MIT 6f305061: 116 rows
+- cli/cli MIT 6618baaf: 112 rows
+- dimforge/nalgebra Apache-2.0 b2da4609: 111 rows
+- charmbracelet/bubbletea MIT b63a0ae3: 97 rows
+- sharkdp/hyperfine MIT 4fe8db41: 84 rows
+- dimforge/rapier Apache-2.0 68d7cedf: 73 rows
+- tokio-rs/tracing MIT b28c9351: 72 rows
+- urfave/cli MIT 8c0fb2db: 61 rows
+- go-chi/chi MIT 528cd326: 60 rows
+- bitflags/bitflags MIT 89f03d5c: 38 rows
+- smol-rs/smol MIT f5c45807: 34 rows
+- sharkdp/fd MIT de611c88: 30 rows
+- ajeetdsouza/zoxide MIT 7af4da1d: 24 rows
+
