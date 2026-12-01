@@ -1129,3 +1129,9 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - hanzhi713/thinkcs-python3-solutions MIT 290b34df: 55 rows
 - eigenhombre/smallscheme MIT 4045b012: 18 rows
 - PacktPublishing/SciPy-Recipes MIT 470a6b03: 1 rows
+## Round 89 (extended selection from round 83 repos, batch 55)
+
+175 new rows from 2 projects already vetted in round 83, re-verified at the same pre-2023 pins (MIT license text read at each pin; no AI-assistant marker files; own content secret scan with zero hits). Extended per-file selection; round-83 rows deduped out by source+instruction plus output text (80 dropped). Exclusions verified by path at each pin: kyclark/tiny_python_projects 90 paths (all txt/pdf/zip incl. 07_gashlycrumb third-party texts, 16_scrambler/intro.txt, inputs/issa.txt, spiders.txt, words.txt.zip, PDF docs, and all .md), danhalligan/rosalind.info 278 paths (rosalind/resources/test-data/, blosum62.txt, pam250.txt, images/logo.png, and all .md). No round-83 row came from an excluded path (excluded files are outside the code format map).
+
+- danhalligan/rosalind.info MIT a4e7ddc1: 165 new rows
+- kyclark/tiny_python_projects MIT 0e73a0d1: 10 new rows
