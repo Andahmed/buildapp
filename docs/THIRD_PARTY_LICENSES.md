@@ -1028,3 +1028,21 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 
 - ZoranPandovski/al-go-rithms CC0-1.0 79943aa2: 12 rows
 - tommyod/PythonAlgorithms MIT f0a0f67b: 8 rows
+
+## Round 83 (Advent of Code, cryptopals, Rosalind, LeetCode and interview solutions, batch 49)
+
+600 rows from 13 projects, each verified at a pre-2023 commit (MIT license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 2 dropped). Per-repo cap about 200 rows. Advent of Code personal puzzle input files are not covered by the repo licenses and are excluded, verified by path at each pin: MoeFourtyTwo data/ (19 paths), SolenLeRoux */inputs/ (23), derailed-dash src/AoC_*/*/input/ (241), marcelblijleven src/adventofcode/inputs/ (137). andrewdoss book data *.txt files (69, no separate license) excluded.
+
+- andrewdoss/algorithms_illuminated MIT 671ae4a4: 72 rows
+- Skrekulko/cryptopals-crypto-challenges MIT c5faa365: 64 rows
+- derailed-dash/advent-of-code MIT 29dae1ef: 64 rows
+- marcelblijleven/adventofcode MIT 92f204b9: 54 rows
+- MoeFourtyTwo/advent-of-code MIT c070e56f: 42 rows
+- tqa236/leetcode-solutions MIT 55614798: 41 rows
+- wiseaidev/awesome-code MIT 788df852: 41 rows
+- danhalligan/rosalind.info MIT a4e7ddc1: 40 rows
+- huajianmao/pyleet MIT fd6bb9fe: 40 rows
+- kyclark/tiny_python_projects MIT 0e73a0d1: 40 rows
+- vinta/fuck-coding-interviews MIT 915ff559: 40 rows
+- SolenLeRoux/AdventOfCode MIT ae8773e1: 39 rows
+- sir-gon/algorithm-exercises-py MIT 66925073: 23 rows
