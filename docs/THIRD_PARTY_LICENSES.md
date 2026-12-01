@@ -619,3 +619,31 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - grantjenks/python-sortedcontainers Apache-2.0 92ef5001: 24 rows
 - jcrist/msgspec BSD-3-Clause c8e316fa: 20 rows
 - more-itertools/more-itertools MIT 401a2c11: 17 rows
+
+
+## Round 63 (apps and game engines, discovery wave 3)
+
+1,998 rows from 21 projects, each verified at the pinned pre-2023 commit (LICENSE text read and classified at that commit; no AI-assistant marker files; content secret scan clean; dedupe by source+instruction against the corpus). wallabag COPYING.md, concrete5 LICENSE.TXT and CorsixTH LICENSE.txt each resolve to the MIT terms text; teeworlds license.txt is zlib. Secret-scan judgments: keystone docs Header.tsx carries a published Algolia docsearch key (search-only, public by design) - that row was dropped as a literal key string; vendure dev-server dev-config.ts postgres admin/secret on 127.0.0.1 and wekan api.py testtest/testtest are local dev/test placeholders, kept. Lychee 1 gitlink and ct-js 4 gitlinks produced zero rows; corona 21 gitlinks produced zero rows (no submodule content ingested). OUT forever: octobercms/october (proprietary EULA at the pinned commit), SFTtech/openage (GPLv3+ at the pinned commit), mapeditor/tiled (COPYING maps src/tiled and src/plugins to GPL; only the small libtiled dirs are BSD-2, not worth a partial ingest).
+
+- LWJGL/lwjgl3 BSD-3-Clause ee2dc3bb: 272 rows
+- coronalabs/corona MIT 11763100: 170 rows
+- concrete5/concrete5 MIT 629088a1: 145 rows
+- wekan/wekan MIT 55913192: 136 rows
+- CorsixTH/CorsixTH MIT ebf48979: 122 rows
+- teeworlds/teeworlds zlib d10829d7: 117 rows
+- aframevr/aframe MIT e3912e50: 109 rows
+- keystonejs/keystone MIT b52713b1: 103 rows
+- mrdoob/three.js MIT 4fa01465: 103 rows
+- ct-js/ct-js MIT c1d5f688: 101 rows
+- gogs/gogs MIT c53b7e96: 77 rows
+- vendure-ecommerce/vendure MIT f904b855: 65 rows
+- Sylius/Sylius MIT 83ee7d38: 64 rows
+- LycheeOrg/Lychee MIT 27ba2b2c: 63 rows
+- kimai/kimai MIT 95e06746: 63 rows
+- AdamsLair/duality MIT ed635393: 62 rows
+- bagisto/bagisto MIT 716cc2ee: 50 rows
+- kanboard/kanboard MIT 7c0a239e: 50 rows
+- replit/kaboom MIT c28a93b9: 48 rows
+- wallabag/wallabag MIT a6cb4e7b: 45 rows
+- huginn/huginn MIT d72301b4: 33 rows
+
