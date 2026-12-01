@@ -1107,3 +1107,18 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - JFF-Bohdan/tdd-kata MIT 2b113d31: 5 rows
 - georgezlei/algorithm-prep-py MIT 6302a005: 5 rows
 - trekhleb/learn-python MIT 8344a56d: 1 rows
+## Round 87 (Python exercises, katas and book code, batch 53)
+
+252 rows from 11 projects, each verified at a pre-2023 commit by UTC (license text read at that commit: 9 MIT, 2 Apache-2.0; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 0 dropped). Per-repo cap about 200 rows. Exclusions verified by path at each pin: aalhour/Assembler.hack assets/ (diagram images), pandrei7/cptest tests/loaders/data/ (10 saved third-party judge HTML pages) and img/, packtworkshops/the-python-workshop Datasets/ and all csv/xlsx/json/pkl/dat data files (19 paths, third-party data). Every .md file dropped in all repos (code-only). tangowithcode/tango_with_django_2_code contributed 0 rows (all code under progress_tests paths, excluded by the test-path filter).
+
+- SimeonChifligarov/SoftUni_Judge_Python_Problems MIT 2d99beb6: 51 rows
+- packtpublishing/clean-code-in-python MIT 54029f5d: 51 rows
+- SimeonChifligarov/Algorithms_with_Python MIT 73d90d8e: 45 rows
+- JCPedroza/algorithms-and-data-structures-py MIT ad81fb8e: 36 rows
+- orfeasa/data-structure-problems MIT 62bf26ad: 18 rows
+- packtworkshops/the-python-workshop MIT b5299959: 18 rows
+- nyu-devops/lab-flask-tdd Apache-2.0 02834696: 13 rows
+- healeycodes/andoma MIT 0863acb9: 11 rows
+- aalhour/Assembler.hack MIT 86fc08f5: 7 rows
+- pandrei7/cptest MIT e1e481dd: 1 rows
+- automationpanda/tau-pytest-bdd Apache-2.0 9b4f790c: 1 rows
