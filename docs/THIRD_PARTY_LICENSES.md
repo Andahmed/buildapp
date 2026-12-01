@@ -1046,3 +1046,29 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - vinta/fuck-coding-interviews MIT 915ff559: 40 rows
 - SolenLeRoux/AdventOfCode MIT ae8773e1: 39 rows
 - sir-gon/algorithm-exercises-py MIT 66925073: 23 rows
+## Round 84 (kata, competitive-programming and algorithm exercise solutions, batch 50)
+
+933 rows from 22 projects, each verified at a pre-2023 commit by UTC (license text read at that commit: 19 MIT, 3 Apache-2.0; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 36 dropped as duplicates). Per-repo cap about 200 rows. Exclusions verified by path at each pin: the-zebulan/CodeWars README.md (code-only; Codewars problem text is not license-covered), lincode/SICP-Exercise Source/test-manager/ (21 files, GPL-3), yosupo06/library-checker-problems common/testlib.h (no license grant at the pin) and all 165 .md problem statements (code-only). All other repos: every .md file dropped. lincode/SICP-Exercise contributed 0 rows (Scheme sources outside the format map).
+
+- competitive-verifier/competitive-verifier MIT be486a1b: 89 rows
+- online-judge-tools/template-generator MIT c0e74ba6: 84 rows
+- online-judge-tools/verification-helper MIT 5f110cdd: 82 rows
+- knuu/contest_library MIT 0d3bff34: 76 rows
+- yosupo06/library-checker-problems Apache-2.0 2a1ddf9a: 68 rows
+- jilljenn/tryalgo MIT 0e73d70e: 67 rows
+- the-zebulan/CodeWars MIT 1eafd124: 67 rows
+- rvrheenen/OpenKattis MIT 53e3dd06: 64 rows
+- cheran-senthil/PyRival Apache-2.0 cecb6231: 58 rows
+- deniscostadsc/playground MIT 047c5ad7: 54 rows
+- AncientMariner/TDD-Katas MIT 95846819: 53 rows
+- reala10n/cptk Apache-2.0 e500d948: 38 rows
+- djeada/Algorithms-And-Data-Structures MIT cad2d06b: 30 rows
+- Akshive/Exercism-Python-Solutions MIT 1d26e3ef: 24 rows
+- clair3st/code-katas MIT 213bfc66: 24 rows
+- musflood/code-katas MIT 43691af3: 18 rows
+- ukBaz/python-practice-with-unittests MIT 72235a58: 11 rows
+- Thavarshan/python-code-katas MIT 496d9224: 11 rows
+- ewjoachim/pyler MIT e672f790: 8 rows
+- ivandelcz/katas MIT b7d9a979: 5 rows
+- mu-hun/SICP-Exercise MIT 3fda5c21: 2 rows
+- lincode/SICP-Exercise MIT 372a5999: 0 rows
