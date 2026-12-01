@@ -446,3 +446,28 @@ pydicom is OUT and link-only: its project-specific MIT-style license is not on t
 - openai/grade-school-math (GSM8K) MIT 3101c7d5 (2021-11-19): 14,946 rows - train.jsonl (7,473) and train_socratic.jsonl (7,473) only; the test splits are excluded permanently so the benchmark stays usable. Rows are question -> step-by-step answer with calculator annotations stripped and the #### final marker kept.
 - facebookresearch/miniF2F MIT 876a7fa8 (2022-11-25): 38 rows - Lean sources only (lean/src/minif2f_import.lean, test.lean, valid.lean), chunked code rows, TRAINING-ONLY. hollight/isabelle/metamath skipped.
 - leanprover-community/mathlib4 Apache-2.0 70c3e2a (pre-2023): 126 rows - normal .lean code rows.
+
+## Round 56 (ML/data libraries, batch 32)
+
+2,524 rows from 18 libraries, each verified at the pinned pre-2023 commit (LICENSE text read at that commit; no AI-assistant marker files; per-file content scan; one bokeh row from release/credentials.py dropped for a credential-shaped literal). Submodule gitlinks (xgboost cub/dmlc-core/gputreeshap, LightGBM external_libs, cantera eigen/fmt/sundials and others) are commit pointers, not file content, and produced zero rows.
+
+- albumentations-team/albumentations MIT 2a1826d4 (2022-12-21): 180 rows
+- arviz-devs/arviz Apache-2.0 a2bdfda1 (2022-12-28): 171 rows
+- bokeh/bokeh BSD-3-Clause 54d01a9b (2022-12-29): 63 rows (bokehjs/test/assets/fonts excluded - SIL OFL; no font rows were produced)
+- deepmind/dm-haiku Apache-2.0 9c9624a5 (2022-12-22): 95 rows
+- dmlc/xgboost Apache-2.0 9a98c372 (2022-12-29): 99 rows
+- google/jax Apache-2.0 8df97ff2 (2022-12-30): 78 rows
+- holoviz/holoviews BSD-3-Clause 1077a7cc (2022-12-30): 251 rows
+- kornia/kornia Apache-2.0 5842c1bc (2022-12-31): 116 rows
+- microsoft/LightGBM MIT 80f5666c (2022-12-30): 210 rows
+- nltk/nltk Apache-2.0 a199b8e9 (2022-12-31): 250 rows
+- pyg-team/pytorch_geometric MIT abc3ad21 (2022-12-31): 62 rows
+- pymc-devs/pymc Apache-2.0 a7f361bd (2022-12-29): 201 rows
+- pyqtgraph/pyqtgraph MIT b2de5fc5 (2022-12-31): 138 rows
+- pytorch/vision BSD-3-Clause 32d254bb (2022-12-21): 145 rows
+- scverse/anndata BSD-3-Clause 312e6ff7 (2022-12-20): 86 rows
+- scverse/scanpy BSD-3-Clause d7e13025 (2022-11-03): 175 rows
+- xgcm/xgcm MIT 8ef57b6d (2022-12-13): 57 rows
+- Cantera/cantera BSD-3-Clause 2ce92eac (2022-12-15): 147 rows
+
+Link-only, never ingested: librosa (ISC license is not on the allowed list), matplotlib (PSF license plus bundled fonts), optuna (unconfirmed upstream scan hit), Open3D (mixed third-party licenses).
