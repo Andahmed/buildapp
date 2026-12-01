@@ -1091,3 +1091,19 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - mhozza/string_algorithms MIT 88a77f96: 18 rows
 - martiusweb/asynctest Apache-2.0 4b1284d6: 14 rows
 - talkpython/getting-started-with-pytest-course MIT 012b6949: 8 rows
+## Round 86 (Python katas, course and book exercises, data structures, batch 52)
+
+305 rows from 12 projects, each verified at a pre-2023 commit by UTC (license text read at that commit: 10 MIT, 2 Apache-2.0; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 0 dropped). Per-repo cap about 200 rows. Exclusions verified by path at each pin: andersy005/artificial-intelligence all 11 notebooks (code only), donsheehy/datastructures all of docs/ (119 paths, Sphinx build output including OFL Lato fonts), gardncl/elements-of-programming-interviews eopi.jpg, reikamoon/CS_1.3 Lessons/assets/ (9 course images), jashburn8020/the-python-tutorial README.md (PSF-derived notes). Every .md file dropped in all repos (code-only).
+
+- dsysoev/fun-with-algorithms MIT c4d3344b: 66 rows
+- donsheehy/datastructures MIT 7b9cd1c0: 52 rows
+- gardncl/elements-of-programming-interviews MIT 3684e4ff: 50 rows
+- reikamoon/CS_1.3_Core_Data_Structures MIT df7dae34: 37 rows
+- DALPy-Developers/DALPy MIT 7877f118: 26 rows
+- jkratz55/game-of-life-kata Apache-2.0 ef1fad1f: 24 rows
+- ZordoC/py_bank MIT 51e915da: 21 rows
+- andersy005/artificial-intelligence MIT dcf5ebb1: 12 rows
+- jashburn8020/the-python-tutorial Apache-2.0 025e2b93: 6 rows
+- JFF-Bohdan/tdd-kata MIT 2b113d31: 5 rows
+- georgezlei/algorithm-prep-py MIT 6302a005: 5 rows
+- trekhleb/learn-python MIT 8344a56d: 1 rows
