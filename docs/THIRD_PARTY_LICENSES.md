@@ -726,3 +726,16 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - sass/dart-sass MIT 288bbdde: 30 rows
 - chalk/chalk MIT a370f468: 13 rows
 
+
+## Round 67 (JavaScript and TypeScript libraries, batch 38 follow-up)
+
+684 rows from 7 projects, each verified at a pre-2023 commit (root LICENSE text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text). These seven were first marked link-only on unconfirmed scan hits and re-read afterwards; the hits were public search or map keys in website config files and placeholder DB or broker logins. Files dropped as literal key strings: immutable-js website/src/DocSearch.tsx, redux-toolkit website/docusaurus.config.js (2 rows), puppeteer website/docusaurus.config.js (3 rows) and packages/testserver/key.pem, Leaflet docs/_layouts/v2.html, plotly.js tasks/util/constants.js (the last four produced no rows through the builder's file filters). pino docs transports examples use guest:guest@localhost and username:password placeholders, kept. knex example and test DB logins are placeholders, kept. simple-statistics stays out (ISC).
+
+- knex/knex MIT 962bb0a6: 137 rows
+- puppeteer/puppeteer Apache-2.0 29a50764: 112 rows
+- immutable-js/immutable-js MIT 7e33ca96: 105 rows
+- pinojs/pino MIT 86c7b3ac: 104 rows
+- plotly/plotly.js MIT 16aa4be5: 87 rows
+- Leaflet/Leaflet BSD-2-Clause 9f351794: 73 rows
+- reduxjs/redux-toolkit MIT 6a7879f2: 66 rows
+
