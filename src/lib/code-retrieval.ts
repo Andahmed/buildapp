@@ -23,6 +23,8 @@ export function licenseAllowed(license: unknown): boolean {
 // Files that mark AI-written or AI-directed content are never indexed.
 const AI_MARKER = /(^|\/)(agents\.md|claude\.md|gemini\.md|\.cursorrules|\.cursor\/|\.github\/copilot-instructions\.md|\.claude\/|\.windsurfrules)/i;
 export function sourceAllowed(source: string): boolean { return !AI_MARKER.test(source); }
+// Rows flagged training_only (for example benchmark train/test-split protection) must never be retrieved.
+export function trainingOnly(r: any): boolean { const v = r?.training_only; return v === true || (typeof v === "string" && v.toLowerCase() === "true") || v === 1; }
 // Optional per-row date fields (ISO). In data/training a row dated 2023 or later is skipped (retrieval-only dirs are exempt from the date rule); rows without a date rely on the pre-2023 collection rule.
 function rowTooNew(r: any): boolean {
   for (const k of ["commit_date", "date", "first_commit"]) { const y = Number(String(r?.[k] || "").slice(0, 4)); if (y >= 2023) return true; }
@@ -77,6 +79,7 @@ export function buildIndex(force = false) {
         let r: any; try { r = JSON.parse(line); } catch { continue; }
         const text = String(r.output || "");
         const source = String(r.source || ""), license = String(r.license || "");
+        if (trainingOnly(r)) continue;
         if (EXCLUDE && (EXCLUDE.test(source) || EXCLUDE.test(title0(r)))) continue;
         if (text.length < 80 || !source || !licenseAllowed(license) || !sourceAllowed(source) || (!ro && rowTooNew(r))) continue; // no source/license, no snippet
         const title = String(r.instruction || "");
