@@ -471,3 +471,16 @@ pydicom is OUT and link-only: its project-specific MIT-style license is not on t
 - Cantera/cantera BSD-3-Clause 2ce92eac (2022-12-15): 147 rows
 
 Link-only, never ingested: librosa (ISC license is not on the allowed list), matplotlib (PSF license plus bundled fonts), optuna (unconfirmed upstream scan hit), Open3D (mixed third-party licenses).
+
+## Round 57 (tutorial notebooks and course code, queue round)
+
+736 rows from 8 teaching repositories, each verified at the pinned pre-2023 commit (LICENSE read at that commit; no AI-assistant marker files; content secret scan clean). Rows are code cells from Jupyter notebooks (code cells only, notebook outputs excluded) and, for PennyLaneAI/qml, the tutorial .py modules; notebook prose (markdown cells) is not ingested.
+
+- PennyLaneAI/qml Apache-2.0 0e76f071 (2022-09-23): 307 rows
+- ageron/handson-ml3 Apache-2.0 72a54664 (2022-12-12): 222 rows (code cells only)
+- astropy/astropy-tutorials BSD-3-Clause 29edb599 (2022-11-09): 57 rows
+- barbagroup/AeroPython BSD-3-Clause (software) and CC BY 4.0 (instructional text) 06894fc2 (2022-06-30): 48 rows
+- karpathy/nn-zero-to-hero MIT 74aac39a (2022-11-28): 32 rows
+- huggingface/deep-rl-class Apache-2.0 5a411763 (2022-12-15): 32 rows
+- barbagroup/CFDPython BSD-3-Clause (software) and CC BY 3.0 (instructional text) 92c82200 (2022-08-03): 23 rows
+- huggingface/diffusion-models-class Apache-2.0 ba9e79ed (2022-12-01): 15 rows
