@@ -695,3 +695,34 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - sharkdp/fd MIT de611c88: 30 rows
 - ajeetdsouza/zoxide MIT 7af4da1d: 24 rows
 
+
+## Round 66 (JavaScript and TypeScript libraries, batch 38, plus axum)
+
+2,509 rows from 25 projects, each verified at the pinned pre-2023 commit (root LICENSE text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text against the corpus). rollup: LICENSE.md and LICENSE-CORE.md are MIT; the bundled-package notices in LICENSE.md are for untracked bundled packages and none of those packages are in the pinned tree. mocha: docs/ excluded (CC BY 4.0 attribution content, 22 rows dropped); source ingested under MIT. typeorm: sample and src files use localhost placeholder DB logins (root/admin, test/test), kept; two sample files with LAN-host example passwords (sample1-simple-entity/app.ts, sample4-many-to-many/app.ts) were dropped. ajv and date-fns gitlinks produced zero rows. tokio-rs/axum has no root LICENSE at the pinned commit, so by the owner's decision only the four crate directories axum/, axum-core/, axum-extra/ and axum-macros/ were ingested, each of which carries its own MIT LICENSE file at the pin (axum/LICENSE, axum-core/LICENSE, axum-extra/LICENSE, axum-macros/LICENSE); examples/ and everything else skipped (the TLS example key.pem files are never ingested). Link-only/OUT unchanged.
+
+- tokio-rs/axum MIT 978ae633: 349 rows
+- evanw/esbuild MIT d59ca108: 211 rows
+- terser/terser BSD-2-Clause b90215a1: 177 rows
+- sinonjs/sinon BSD-3-Clause ef76b5bb: 123 rows
+- apache/echarts Apache-2.0 eaa332bb: 120 rows
+- postcss/postcss MIT 1d4c509c: 111 rows
+- josdejong/mathjs Apache-2.0 61a21da6: 107 rows
+- tj/commander.js MIT 5f3f004b: 104 rows
+- less/less Apache-2.0 eefe33a4: 103 rows
+- ajv-validator/ajv MIT 35034b6b: 101 rows
+- tailwindlabs/tailwindcss MIT 8b13ecfe: 98 rows
+- typeorm/typeorm MIT 15a4eb94: 97 rows
+- gulpjs/gulp MIT 85896d4f: 94 rows
+- moment/moment MIT 000ac180: 89 rows
+- cheeriojs/cheerio MIT 0e1a9789: 84 rows
+- rollup/rollup MIT 87f20273: 75 rows
+- chaijs/chai MIT 84abea19: 71 rows
+- SBoudrias/Inquirer.js MIT 898ad75d: 70 rows
+- immerjs/immer MIT 5721bb7c: 65 rows
+- mochajs/mocha MIT 202e9b8b: 61 rows
+- node-fetch/node-fetch MIT 55a4870a: 59 rows
+- uuidjs/uuid MIT 62ef29ee: 50 rows
+- date-fns/date-fns MIT fadbd4eb: 47 rows
+- sass/dart-sass MIT 288bbdde: 30 rows
+- chalk/chalk MIT a370f468: 13 rows
+
