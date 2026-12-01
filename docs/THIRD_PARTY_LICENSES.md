@@ -859,3 +859,51 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 
 - pytorch/captum BSD-3-Clause b398d52e: 229 rows
 - mlflow/mlflow Apache-2.0 aef0936a: 183 rows
+
+## Round 73 (scientific libraries, batch 42)
+
+4998 rows from 43 projects, each verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text). specutils license read from licenses/LICENSE.rst (BSD-3). starry vendor/ (Eigen and Boost) is excluded by the builder's vendor path filter. Left out after reading the text: ARM-DOE/pyart (Argonne license adds a modification-marking paragraph before the BSD terms, project-specific) and mdshw5/pyfaidx (BSD-3 text with a customised name clause for Johns Hopkins; held for a ruling).
+
+- snakemake/snakemake MIT e03a3b42: 257 rows
+- tskit-dev/tskit MIT ec992daa: 226 rows
+- NCAR/wrf-python Apache-2.0 98931ec0: 210 rows
+- hackingmaterials/matminer BSD-3-Clause e1b83b3a: 209 rows
+- astropy/photutils BSD-3-Clause 52e0e303: 201 rows
+- SimPEG/simpeg MIT 5dc044af: 183 rows
+- hackingmaterials/atomate BSD-3-Clause e3ca65ca: 181 rows
+- atztogo/spglib BSD-3-Clause 00df16d2: 157 rows
+- open2c/cooler BSD-3-Clause db9478a3: 150 rows
+- giswqs/geemap MIT a11ba3ad: 150 rows
+- atztogo/phonopy BSD-3-Clause 945eed50: 148 rows
+- open2c/pairtools MIT 4a6a76ec: 135 rows
+- atomistic-machine-learning/schnetpack MIT 23699dd7: 133 rows
+- nextflow-io/nextflow Apache-2.0 326b3839: 131 rows
+- zqfang/GSEApy BSD-3-Clause 3ae736ff: 130 rows
+- fatiando/verde BSD-3-Clause 0a4478ad: 130 rows
+- SINGROUP/dscribe Apache-2.0 686065bd: 127 rows
+- chemprop/chemprop MIT dce031f8: 124 rows
+- sncosmo/sncosmo BSD-3-Clause a18a8e54: 123 rows
+- aiqm/torchani MIT 3f99e405: 123 rows
+- GenericMappingTools/pygmt BSD-3-Clause b1cc11b2: 121 rows
+- datamol-io/datamol Apache-2.0 6571e705: 120 rows
+- intake/intake BSD-2-Clause e0fd3c37: 117 rows
+- astropy/regions BSD-3-Clause bcd3e9a7: 114 rows
+- tanghaibao/goatools BSD-2-Clause 8e098296: 111 rows
+- rodluger/starry MIT b72dff08: 108 rows
+- marcelm/cutadapt MIT 20d5c46a: 103 rows
+- dfm/george MIT 769a7136: 96 rows
+- deeptools/pyBigWig MIT 4f5bdb43: 95 rows
+- daler/pybedtools MIT c83d48b7: 92 rows
+- exoplanet-dev/exoplanet MIT a20a9b7e: 89 rows
+- dfm/celerite MIT 4ea7dee3: 83 rows
+- corteva/rioxarray Apache-2.0 ca313645: 74 rows
+- fatiando/harmonica BSD-3-Clause 6e1419f0: 69 rows
+- mordred-descriptor/mordred BSD-3-Clause c9de906f: 64 rows
+- astropy/reproject BSD-3-Clause d39de23b: 64 rows
+- fatiando/pooch BSD-3-Clause c77fd013: 52 rows
+- astropy/ccdproc BSD-3-Clause b91533d0: 50 rows
+- dfm/emcee MIT 6c41b069: 48 rows
+- pangeo-data/xESMF MIT c5e62a77: 35 rows
+- swolock/scrublet MIT 67f8ecba: 33 rows
+- dfm/corner.py BSD-2-Clause fccea83b: 28 rows
+- astropy/specutils BSD-3-Clause afa148cd: 4 rows
