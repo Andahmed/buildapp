@@ -814,3 +814,10 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - moq/moq4 MIT d5861e8b: 55 rows
 - Kotlin/kotlinx.serialization Apache-2.0 33104957: 40 rows
 - JakeWharton/timber Apache-2.0 9954d94a: 26 rows
+
+## Round 70 (netty and composer)
+
+525 rows from 2 projects, verified at pre-2023 commits (Apache-2.0 and MIT read at those commits; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text). Path exclusions for netty: handler/src/main/java/io/netty/handler/ssl/OpenSsl.java and microbench/src/main/resources/io/netty/microbench/handler/ssl/test_unencrypted.pem; netty test-resource key files and rows carrying inline key material are excluded by the test-path filter and the content scan. Composer ingested as-is.
+
+- composer/composer MIT f07614f1: 297 rows
+- netty/netty Apache-2.0 bc49c4b1: 228 rows
