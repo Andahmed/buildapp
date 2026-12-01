@@ -438,3 +438,11 @@ scikit-bio and python-control from the same batch were already ingested in round
 - yt-project/yt BSD-3-Clause 9725a7da (2022-12-30): 164 rows (yt/frontends/artio/artio_headers/ excluded - LGPL-3 headers; no rows came from it)
 
 pydicom is OUT and link-only: its project-specific MIT-style license is not on the allowed license list (same ruling as Biopython). astroquery, dask, geopandas, nibabel, pysal and rasterio are link-only pending confirmation of the upstream scan flags.
+
+## Round 55 (GSM8K, miniF2F, mathlib4)
+
+15,110 rows. GSM8K and miniF2F are TRAINING-ONLY: every row carries training_only=true and they must never be used in any eval set.
+
+- openai/grade-school-math (GSM8K) MIT 3101c7d5 (2021-11-19): 14,946 rows - train.jsonl (7,473) and train_socratic.jsonl (7,473) only; the test splits are excluded permanently so the benchmark stays usable. Rows are question -> step-by-step answer with calculator annotations stripped and the #### final marker kept.
+- facebookresearch/miniF2F MIT 876a7fa8 (2022-11-25): 38 rows - Lean sources only (lean/src/minif2f_import.lean, test.lean, valid.lean), chunked code rows, TRAINING-ONLY. hollight/isabelle/metamath skipped.
+- leanprover-community/mathlib4 Apache-2.0 70c3e2a (pre-2023): 126 rows - normal .lean code rows.
