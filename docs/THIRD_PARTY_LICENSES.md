@@ -592,3 +592,30 @@ OUT this wave: pretix/pretix (LICENSE at the pinned commit is AGPLv3, not Apache
 - moderngl/moderngl MIT 1c33db79 (2022-12-22): 63 rows
 
 Link-only, never ingested: filament (real-looking private key in old examples), entt (credential-like pattern in a deploy workflow, unconfirmed).
+
+## Round 62 (Python libraries, batch 36)
+
+2,123 rows from 22 libraries, each verified at the pinned pre-2023 commit (LICENSE text read and classified at that commit; no AI-assistant marker files; content secret scan clean; dedupe by source+instruction against the corpus). Secret-scan judgments this round: peewee examples/twitter/app.py contains a hardcoded Flask SECRET_KEY literal, so that one row was dropped; urllib3 docstring proxy credentials, alembic docstring postgres user:pass@host placeholder, and the starlette password-mask in URL.__repr__ are all placeholders, kept. isort _vendored/ caught by the vendored-path filter (zero rows from it); jedi typeshed + django-stubs and lark nearley gitlinks produced zero rows. httpx re-audit outcome (batch 23 follow-up): the corpus's 58 httpx rows re-pinned to 10a3b68a scan clean (0 hits), and the flagged hits at 4cbf13e were all user:pass@host placeholders in docs/docstrings/tests - false alarm, nothing dropped. Reclassified this round per the re-read at these pins: starlette, alembic and peewee moved from link-only to ingested (placeholder/test credentials only); aiohttp ingested with examples/server.key excluded by the file-selection filter (the 27-line RSA demo key is never ingested; the rest of the aiohttp rows scan clean).
+
+- sqlalchemy/alembic MIT 7cda8187: 218 rows
+- aio-libs/aiohttp Apache-2.0 ed04b4da: 213 rows
+- urllib3/urllib3 MIT 6cfdca58: 176 rows
+- PyCQA/isort MIT 64c983ec: 129 rows
+- sdispater/pendulum MIT b20874b8: 128 rows
+- davidhalter/jedi MIT 66e97e5b: 126 rows
+- coleifer/peewee MIT 965f06fc: 125 rows
+- python-poetry/poetry MIT 7105971f: 120 rows
+- lark-parser/lark MIT f3d79040: 107 rows
+- yaml/pyyaml MIT 957ae4d4: 102 rows
+- tiangolo/typer MIT 35c63685: 88 rows
+- pytoolz/toolz BSD-3-Clause 9fef85aa: 86 rows
+- python-attrs/attrs MIT 88d2a377: 84 rows
+- ijl/orjson MIT 45ad4a45: 75 rows
+- python-attrs/cattrs MIT 9ff744f1: 64 rows
+- encode/starlette BSD-3-Clause 008e3a51: 64 rows
+- marshmallow-code/marshmallow MIT 0b0bdd36: 57 rows
+- arrow-py/arrow Apache-2.0 74a759b8: 52 rows
+- Delgan/loguru MIT 6196ab6d: 48 rows
+- grantjenks/python-sortedcontainers Apache-2.0 92ef5001: 24 rows
+- jcrist/msgspec BSD-3-Clause c8e316fa: 20 rows
+- more-itertools/more-itertools MIT 401a2c11: 17 rows
