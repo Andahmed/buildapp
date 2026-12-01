@@ -647,3 +647,20 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - wallabag/wallabag MIT a6cb4e7b: 45 rows
 - huginn/huginn MIT d72301b4: 33 rows
 
+
+## Round 64 (large applications and game engines, discovery wave 4)
+
+1,681 rows from 11 projects, each verified at the pinned pre-2023 commit (license text read and classified at that commit; no AI-assistant marker files; content secret scan clean with zero hits; dedupe by source+instruction against the corpus). rails/rails carries its MIT terms in MIT-LICENSE (root has no LICENSE file) - MIT. urho3d/Urho3D is MIT per README pointing at licenses/urho3d/LICENSE; its Source/ThirdParty/ vendored tree (25 bundled libraries with separate licenses) produced zero rows. openfl and heaps are thin trees with most content in submodules, hence their low row counts. drawio produced no rows (clone failed); llama.cpp, api-platform, payload, refine, code-server, matter.js, Crafty and hextris were not built this round.
+
+- apache/httpd Apache-2.0 f0bdbce5: 304 rows
+- meilisearch/meilisearch MIT 776acb5e: 262 rows
+- kivy/kivy MIT 3c173616: 224 rows
+- qdrant/qdrant Apache-2.0 7b59d2b4: 170 rows
+- weaviate/weaviate BSD-3-Clause f9423e63: 163 rows
+- restic/restic BSD-2-Clause 0de3b247: 161 rows
+- rclone/rclone MIT c6c67a29: 158 rows
+- urho3d/Urho3D MIT bd3d97f7: 139 rows
+- rails/rails MIT 29afcac5: 80 rows
+- openfl/openfl MIT 0ada5b9e: 16 rows
+- HeapsIO/heaps MIT 7cdb887c: 4 rows
+
