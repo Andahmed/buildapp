@@ -772,3 +772,45 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - JuliaStats/Distances.jl MIT aae27b25: 33 rows
 - SciML/DifferentialEquations.jl MIT c9632cc3: 18 rows
 - JuliaGeo/Proj.jl MIT 86b8b095: 14 rows
+
+## Round 69 (JVM, .NET, PHP, Ruby, Swift and OCaml libraries, batch 40)
+
+4147 rows from 37 projects, each verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text). Path exclusions: dune vendor/ (LGPL-2.1) and glide samples/flickr/.../api/Api.java (hardcoded API key). Licence corrections from the read text: moq4 is MIT (not BSD-3) and glide's root LICENSE is the 2-clause BSD form; devise keeps its MIT text in MIT-LICENSE. Public map/search keys in docs and website configs were not selected by the file filters.
+
+- assertj/assertj-core Apache-2.0 6c85bd33: 286 rows
+- apache/commons-lang Apache-2.0 78b4f09d: 278 rows
+- onevcat/Kingfisher MIT 3e091ee9: 212 rows
+- FasterXML/jackson-core Apache-2.0 1531fac1: 211 rows
+- nunit/nunit MIT dd0f1b8d: 196 rows
+- google/guava Apache-2.0 dd4a93a2: 161 rows
+- elm/compiler BSD-3-Clause 047d5026: 137 rows
+- ocaml/dune MIT b1ae0c77: 136 rows
+- google/gson Apache-2.0 1a2170b9: 129 rows
+- apache/commons-io Apache-2.0 7c9c5e4d: 126 rows
+- nikic/PHP-Parser BSD-3-Clause 8ad41294: 125 rows
+- bumptech/glide BSD-2-Clause 4f362632: 125 rows
+- PhilJay/MPAndroidChart Apache-2.0 0550d3f7: 124 rows
+- airbnb/lottie-android Apache-2.0 7479ebb2: 114 rows
+- JetBrains/Exposed Apache-2.0 367babcb: 107 rows
+- pointfreeco/swift-composable-architecture MIT 43291b21: 105 rows
+- xunit/xunit Apache-2.0 2b1f75b3: 104 rows
+- symfony/console MIT f453070a: 102 rows
+- briannesbitt/Carbon MIT fea280e2: 100 rows
+- Seldaek/monolog MIT 1387e026: 96 rows
+- FluentValidation/FluentValidation Apache-2.0 f97553ae: 94 rows
+- Humanizr/Humanizer MIT 25179e90: 92 rows
+- square/moshi Apache-2.0 6f9223af: 86 rows
+- heartcombo/devise MIT 41003bf5: 85 rows
+- realm/SwiftLint MIT 470d471e: 81 rows
+- google/dagger Apache-2.0 8aa7afe7: 80 rows
+- coil-kt/coil Apache-2.0 d47622bd: 79 rows
+- google/guice Apache-2.0 294065cc: 74 rows
+- ReactiveX/RxJava Apache-2.0 47d413d5: 70 rows
+- square/picasso Apache-2.0 00bc2a4b: 65 rows
+- mockito/mockito MIT ffb294c0: 64 rows
+- rspec/rspec-core MIT 522b7727: 63 rows
+- SnapKit/SnapKit MIT 58320fe8: 62 rows
+- faker-ruby/faker MIT a037265c: 57 rows
+- moq/moq4 MIT d5861e8b: 55 rows
+- Kotlin/kotlinx.serialization Apache-2.0 33104957: 40 rows
+- JakeWharton/timber Apache-2.0 9954d94a: 26 rows
