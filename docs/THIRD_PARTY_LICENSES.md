@@ -1135,3 +1135,10 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 
 - danhalligan/rosalind.info MIT a4e7ddc1: 165 new rows
 - kyclark/tiny_python_projects MIT 0e73a0d1: 10 new rows
+## Round 90 (TDD practice code, batch 56)
+
+27 new rows from 3 projects, each verified at a pre-2023 commit by UTC (MIT license text read at each pin; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 26 dropped - all of them the sir-gon rows already ingested in round 83, whose selectable set is unchanged). Exclusions verified by path at each pin: thejessleigh/test_driven_python font/, fonts/, js/, css/, assets/ (third-party Materialize/Roboto site framework, including the CC BY-SA font license directory) plus credits.html and index.html; lipegomes/python-tdd-unittest assets/ screenshots. Every .md file dropped in all repos (code-only).
+
+- thejessleigh/test_driven_python MIT db6f99df: 25 new rows
+- lipegomes/python-tdd-unittest MIT ea41247c: 2 new rows
+- sir-gon/algorithm-exercises-py MIT 66925073: 0 new rows
