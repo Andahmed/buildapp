@@ -913,3 +913,25 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 32 rows from mdshw5/pyfaidx at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text). Its BSD-3 clause 3 names the copyright holder and the affiliated Johns Hopkins institutions and adds no obligation beyond non-endorsement, so it is accepted as BSD-3-Clause.
 
 - mdshw5/pyfaidx BSD-3-Clause 2a14a6cd: 32 rows
+
+## Round 75 (quantum, robotics, geoscience and climate libraries, batch 43)
+
+2280 rows from 17 projects, each verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text). pinocchio's license file is named COPYING.LESSER but its text at the pin is BSD 2-Clause (CNRS/INRIA), so it is recorded as BSD-2-Clause. Two rows flagged by the secret scan contain only placeholders (your-password, yourusername) and are kept per the placeholder rule; niworkflows _version.py is versioneer boilerplate already ingested and is dropped as a duplicate.
+
+- openmc-dev/openmc MIT 80dad0f2: 242 rows
+- pvlib/pvlib-python BSD-3-Clause 5b059143: 222 rows
+- tequilahub/tequila MIT e9234e44: 216 rows
+- rigetti/pyquil Apache-2.0 36795638: 201 rows
+- nipreps/niworkflows Apache-2.0 9b878ba4: 179 rows
+- XanaduAI/strawberryfields Apache-2.0 9a9a352b: 165 rows
+- ros-planning/moveit BSD-3-Clause 8f4d3136: 142 rows
+- ESMValGroup/ESMValCore Apache-2.0 31328ede: 137 rows
+- dwavesystems/dwave-system Apache-2.0 3e15d25e: 134 rows
+- petercorke/robotics-toolbox-python MIT 358ba1f1: 117 rows
+- Unidata/siphon BSD-3-Clause fc507f62: 114 rows
+- dwavesystems/dimod Apache-2.0 8952fe84: 108 rows
+- ProjectQ-Framework/ProjectQ Apache-2.0 7cac5392: 100 rows
+- SimpleITK/SimpleITK Apache-2.0 0640d4aa: 74 rows
+- stack-of-tasks/pinocchio BSD-2-Clause 595c7631: 58 rows
+- ecmwf/cfgrib Apache-2.0 b2fc0edb: 43 rows
+- corteva/geocube BSD-3-Clause d9d5dae9: 28 rows
