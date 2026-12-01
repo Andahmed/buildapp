@@ -386,3 +386,12 @@ Every LICENSE was read in the repo at the ingested commit; commits up to 2022-12
 ## Round 51 (secret audit removal)
 
 A literal-key audit of every ingested row removed 4 rows that contained example secret keys: one row from SergioBenitez/Rocket (examples/config/Rocket.toml, a demo secret_key) and three rows from pallets/flask (docs/config.rst, example SECRET_KEY values). No other row matched.
+
+## Round 52 (re-pin of branch-pinned rows to pre-2023 commits)
+
+An audit found that rows snapshotted from main/master branches had drifted to 2026 content, breaking the pre-2023 rule. Every branch-pinned row was re-pinned: each source file was pinned to its repo's last commit before 2022-12-30; a row was kept only if its file's content at that commit matches verbatim (source URL updated to the pinned commit), rebuilt from the old tree with the same licence gates and secret scan when the file had changed, and dropped when the file did not exist at that commit or could not be rebuilt. LICENSE files were re-read at the pinned commits.
+
+- Phase 1, docs and website repos (37 repos): 10824 -> 5502 rows. Total dataset 31,503 -> 26,180 rows; 25 emptied course files were removed.
+- Phase 2, code repos (88 repos): 7968 -> 4152 rows, plus swiftlang/swift-testing (117 rows) and igapyon/klondike (44 rows) dropped entirely (both repos created after 2022; no pre-2023 commit exists). Total dataset 26,180 -> 22,203 rows; 25 more emptied course files were removed.
+- Repos fully dropped during the re-pin (no usable rows at the pinned commit): adr/adr.github.io, atcoder/ac-library, github/docs, google/filament, pixijs/pixijs, prometheus/docs, pydantic/pydantic, rust-lang/cargo, sveltejs/svelte.
+- Licence corrections from re-reading LICENSE at the pinned commits: vuejs/docs is MIT (rows were mislabeled CC BY 4.0); GoogleChrome/developer.chrome.com is Apache-2.0. colyseus/docs was dropped (no LICENSE file at the pinned commit).
