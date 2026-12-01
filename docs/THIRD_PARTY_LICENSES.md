@@ -739,3 +739,36 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - Leaflet/Leaflet BSD-2-Clause 9f351794: 73 rows
 - reduxjs/redux-toolkit MIT 6a7879f2: 66 rows
 
+## Round 68 (Julia scientific libraries, mlpack and doctest, batch 39)
+
+3554 rows from 29 projects, each verified at a pre-2023 commit (root LICENSE text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text). Path exclusions: StaticArrays src/eigen.jl (Boost license) and Interpolations src/lanczos/ (code ported from OpenCV under its own license). Nested licenses read: RecipesBase and RecipesPipeline (MIT), the YaoAPI, YaoArrayRegister, YaoBlocks and YaoSym libs (Apache-2.0), mlpack std_backport (Apache-2.0) and CMake Armadillo files (Apache-2.0).
+
+- SciML/OrdinaryDiffEq.jl MIT 891622a7: 404 rows
+- JuliaData/DataFrames.jl MIT f7b4769b: 362 rows
+- JuliaPlots/Plots.jl MIT 3fe21ae4: 313 rows
+- SciML/ModelingToolkit.jl MIT cfe34e3e: 250 rows
+- JuliaMolSim/Molly.jl MIT 08662399: 167 rows
+- QuantumBFS/Yao.jl Apache-2.0 a88f5e08: 166 rows
+- FluxML/Flux.jl MIT ee78ce3c: 148 rows
+- JuliaStats/Distributions.jl MIT 432a7f93: 142 rows
+- JuliaAstro/SPICE.jl MIT b8520532: 139 rows
+- JuliaCollections/DataStructures.jl MIT cb7ccdc8: 128 rows
+- TuringLang/Turing.jl MIT 5baed013: 123 rows
+- JuliaStats/StatsBase.jl MIT 0b64a9c8: 121 rows
+- JuliaMath/SpecialFunctions.jl MIT 2cbb4ae6: 96 rows
+- JuliaMath/Interpolations.jl MIT d1ce83ec: 95 rows
+- BioJulia/BioSequences.jl MIT 1cfea08e: 94 rows
+- JuliaLinearAlgebra/IterativeSolvers.jl MIT 4c4754c0: 89 rows
+- JuliaArrays/StaticArrays.jl MIT 0aefabe8: 79 rows
+- doctest/doctest MIT 86892fc4: 75 rows
+- JuliaAstro/AstroLib.jl MIT 826e5d81: 71 rows
+- JuliaDynamics/DynamicalSystems.jl MIT e7b7e566: 70 rows
+- JuliaPhysics/Measurements.jl MIT daa1ad28: 65 rows
+- mlpack/mlpack BSD-3-Clause e0db8a7e: 64 rows
+- JuliaDiff/ForwardDiff.jl MIT 6a195548: 63 rows
+- JuliaGeometry/GeometryBasics.jl MIT db65c41f: 58 rows
+- qojulia/QuantumOptics.jl MIT 64108bab: 55 rows
+- JuliaImages/Images.jl MIT 401d1465: 52 rows
+- JuliaStats/Distances.jl MIT aae27b25: 33 rows
+- SciML/DifferentialEquations.jl MIT c9632cc3: 18 rows
+- JuliaGeo/Proj.jl MIT 86b8b095: 14 rows
