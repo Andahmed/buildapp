@@ -484,3 +484,31 @@ Link-only, never ingested: librosa (ISC license is not on the allowed list), mat
 - huggingface/deep-rl-class Apache-2.0 5a411763 (2022-12-15): 32 rows
 - barbagroup/CFDPython BSD-3-Clause (software) and CC BY 3.0 (instructional text) 92c82200 (2022-08-03): 23 rows
 - huggingface/diffusion-models-class Apache-2.0 ba9e79ed (2022-12-01): 15 rows
+
+## Round 58 (large apps and game engines, discovery wave 1)
+
+2,526 rows from 22 large applications and game engines/frameworks, each verified at the pinned pre-2023 commit (LICENSE text read and classified at that commit; no AI-assistant marker files; per-file content scan). 9 home-assistant rows from auth/oauth modules were dropped for credential-shaped literals per the content-scan rule. Submodule gitlinks (libgdx, ddnet) are commit pointers and produced zero rows.
+
+- godotengine/godot MIT ea11ffc8 (2022-12-30): 362 rows
+- home-assistant/core Apache-2.0 d9aff9d7 (2022-12-29): 309 rows
+- melonjs/melonJS MIT bfc83573 (2022-12-30): 172 rows
+- zulip/zulip Apache-2.0 9c18641e (2022-12-27): 163 rows
+- vector-im/element-web Apache-2.0 b034ada6 (2022-12-29): 159 rows
+- excaliburjs/Excalibur BSD-2-Clause e96e9af5 (2022-12-02): 139 rows
+- libgdx/libgdx Apache-2.0 28223b61 (2022-12-28): 128 rows
+- OpenLoco/OpenLoco MIT 45d9fb29 (2022-12-29): 122 rows
+- go-gitea/gitea MIT a609cae9 (2022-12-30): 112 rows
+- BabylonJS/Babylon.js Apache-2.0 901e370c (2022-12-29): 105 rows
+- DDNet/ddnet zlib 2847d0f6 (2022-12-30): 100 rows
+- RocketChat/Rocket.Chat MIT 350a5233 (2022-12-29): 95 rows
+- pixijs/pixijs MIT d13ade4a (2022-12-19): 88 rows
+- louislam/uptime-kuma MIT 5554432b (2022-12-29): 76 rows
+- photonstorm/phaser MIT e737db21 (2022-12-27): 73 rows
+- miniflux/v2 Apache-2.0 c071201e (2022-12-29): 65 rows
+- BookStackApp/BookStack MIT 5393465e (2022-12-16): 63 rows
+- immich-app/immich MIT befd0f6e (2022-12-29): 61 rows
+- MovingBlocks/Terasology Apache-2.0 ecf17d98 (2022-12-18): 58 rows
+- getgrav/grav MIT 720a965c (2022-12-02): 50 rows
+- node-red/node-red Apache-2.0 f7371626 (2022-12-29): 26 rows
+
+Godot demo projects (godotengine/godot-demo-projects MIT d3cc6be6, 2022-12-19) were vetted and built (55 rows) but fully deduplicated against existing corpus content; no new rows were added. OUT: jgraph/drawio (default-branch history was squashed and no reachable commit predates 2023, so the pre-2023-commit gate cannot be satisfied).
