@@ -970,3 +970,13 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - ageron/handson-ml2 Apache-2.0 58e00c65: 25 rows
 - TheAlgorithms/Elixir MIT c24511e9: 18 rows
 - TheAlgorithms/Kotlin MIT e57a8888: 6 rows
+
+## Round 78 (docstring-to-body verified pairs, Python)
+
+288 rows from 5 projects, a new row type: instruction carries the function signature plus its docstring, output is the verified function body. Each repo verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan, benign algorithm text only). Extracted from re-cloned raw files at the pinned commits, never from corpus chunks. Every accepted pair is doctest-verified in isolated subprocesses (2 passing runs each). 13-gram decontamination (n=13) against HumanEval (164 tasks) and MBPP (974 tasks) applied before acceptance: 104 TheAlgorithms candidates and 28 library candidates dropped as contaminated. Per-repo cap 200 rows. Dedupe by source+instruction plus output text against the existing corpus: 0 dropped.
+
+- TheAlgorithms/Python MIT c6223c71: 200 rows
+- more-itertools/more-itertools MIT 401a2c11: 41 rows
+- mahmoud/boltons BSD-3-Clause 13724343: 26 rows
+- pytoolz/toolz BSD-3-Clause 9fef85aa: 20 rows
+- mpmath/mpmath BSD-3-Clause e2341c76: 1 row
