@@ -567,3 +567,28 @@ Link-only, never ingested: pysam (GPL-entangled), iminuit (LGPL), cellpose, nipy
 - medusajs/medusa MIT eda26f6e (2022-12-29): 36 rows
 
 OUT this wave: pretix/pretix (LICENSE at the pinned commit is AGPLv3, not Apache as assumed - link-only), TryGhost/Ghost (no usable pre-2023 tree on the default branch; root of the pinned commit is not the application).
+
+## Round 61 (C/C++ game-dev libraries, batch 35)
+
+2,845 rows from 18 libraries, each verified at the 011-pinned pre-2023 commit (LICENSE text read and classified at that commit; no AI-assistant marker files; content secret scan clean; zero dedupe losses). bx tests/url_test.cpp contains a URL-parser test vector with a placeholder password (scheme://username:password@host.rs) - clearly test data, kept per the relayed instruction. assimp contrib/ and test/models*/ and bgfx 3rdparty/ (glslang carries GPL-3 components) produced zero rows (assimp contrib and bgfx 3rdparty are vendored third-party; the builder's selection and the explicit filters kept them out). pyglet website/ excluded (CC BY icon). libtcod vcpkg gitlink produced zero rows. glad: LICENSE at the pin is MIT for the glad source code with generated code under the Khronos/Apache-2.0 terms - both allowlisted; the repo's checked-in generated code was ingested as ordinary rows. glm: dual "Happy Bunny License or MIT" - ingested under the MIT option. wgpu: LICENSE-MIT + LICENSE-APACHE dual, ingested under MIT (both allowlisted). stb: MIT or public domain per file header, ingested under MIT. panda3d: LICENSE text confirmed as a BSD-3-Clause variant (sender's "Modified BSD"); its CC BY 3.0 sample grass texture is outside the code set.
+
+- gfx-rs/wgpu MIT 224ff389 (2022-12-27): 250 rows
+- nothings/stb MIT 163fa11f (2022-12-28): 212 rows
+- SanderMertens/flecs MIT fd73b868 (2022-12-30): 208 rows
+- microsoft/DirectXTK MIT 80e64bc3 (2022-12-27): 207 rows
+- bkaradzic/bgfx BSD-2-Clause 5f435ea5 (2022-12-28): 195 rows
+- g-truc/glm MIT fc8f4bb4 (2022-10-26): 193 rows
+- assimp/assimp BSD-3-Clause 05279f8b (2022-12-31): 174 rows
+- recastnavigation/recastnavigation zlib b43c82c8 (2022-12-29): 167 rows
+- libtcod/libtcod BSD-3-Clause 405889de (2022-12-25): 164 rows
+- bkaradzic/bx BSD-2-Clause aed1086c (2022-11-15): 161 rows
+- panda3d/panda3d BSD-3-Clause b9cff340 (2022-12-28): 159 rows
+- pyglet/pyglet BSD-3-Clause fdf5fe24 (2022-12-28): 156 rows
+- slembcke/Chipmunk2D MIT fac6c342 (2022-04-26): 146 rows
+- tinyobjloader/tinyobjloader MIT 45f683cb (2022-12-13): 116 rows
+- fmtlib/fmt MIT 6056e071 (2022-12-30): 96 rows
+- Dav1dde/glad MIT (source) / Apache-2.0 (Khronos generated) f237a2bf (2022-10-28): 93 rows
+- Zulko/moviepy MIT 6b852307 (2022-10-16): 85 rows
+- moderngl/moderngl MIT 1c33db79 (2022-12-22): 63 rows
+
+Link-only, never ingested: filament (real-looking private key in old examples), entt (credential-like pattern in a deploy workflow, unconfirmed).
