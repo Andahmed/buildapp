@@ -512,3 +512,30 @@ Link-only, never ingested: librosa (ISC license is not on the allowed list), mat
 - node-red/node-red Apache-2.0 f7371626 (2022-12-29): 26 rows
 
 Godot demo projects (godotengine/godot-demo-projects MIT d3cc6be6, 2022-12-19) were vetted and built (55 rows) but fully deduplicated against existing corpus content; no new rows were added. OUT: jgraph/drawio (default-branch history was squashed and no reachable commit predates 2023, so the pre-2023-commit gate cannot be satisfied).
+
+## Round 59 (scientific/ML libraries, batch 33)
+
+2,332 rows from 20 libraries, each verified at the 011-pinned pre-2023 commit (LICENSE text read and classified at that commit; no AI-assistant marker files; content secret scan clean; zero dedupe losses). Vendored paths produced zero rows (napari _vendor/ and utils/colormaps/vendored/ are excluded by the builder's vendor filter; their bundled licenses - MIT/BSD-style - were not needed). scvi/external/ and dm_control/third_party/ were excluded as vendored/third-party (1 scvi/external/__init__.py row dropped; dm_control kinova models carry a non-allowlisted "all rights reserved" notice but are XML-only and produced no rows; dm_control ant models are MIT). Gitlinks (awkward awkward-cpp/rapidjson, scvi-tools docs/tutorials/notebooks) are commit pointers and produced zero rows. PettingZoo: the relayed MIT+Apache dual-license claim did not map to the tree at this commit - the root LICENSE is Apache-2.0, it is the only license file, and no MIT headers were found in any .py file; ingested as Apache-2.0.
+
+- cggh/scikit-allel MIT 0abf7ff9 (2021-11-24): 200 rows
+- sktime/sktime BSD-3-Clause 8144769c (2022-12-31): 180 rows
+- unit8co/darts Apache-2.0 fab7ddf7 (2022-12-29): 169 rows
+- scikit-rf/scikit-rf BSD-3-Clause 0f2fbc6e (2022-12-06): 165 rows
+- scverse/squidpy BSD-3-Clause 04eda27e (2022-12-26): 164 rows
+- scikit-hep/awkward BSD-3-Clause 42ec00bf (2022-12-31): 141 rows
+- tslearn-team/tslearn BSD-2-Clause a5157a65 (2022-12-22): 138 rows
+- deepmind/dm_control Apache-2.0 ae85a288 (2022-12-15): 131 rows
+- scikit-optimize/scikit-optimize BSD-3-Clause a2369ddb (2021-10-12): 126 rows
+- scikit-hep/vector BSD-3-Clause 182743d6 (2022-12-27): 114 rows
+- scikit-learn-contrib/category_encoders BSD-3-Clause 1def4282 (2022-12-29): 113 rows
+- blue-yonder/tsfresh MIT da062749 (2022-12-31): 103 rows
+- scverse/scvi-tools BSD-3-Clause 8b5c2aaa (2022-12-31): 98 rows
+- cclib/cclib BSD-3-Clause 49b0cd60 (2022-12-18): 96 rows
+- SALib/SALib MIT f993e457 (2022-12-25): 95 rows
+- Pyomo/pyomo BSD-3-Clause fe7f9d89 (2022-12-30): 85 rows
+- Farama-Foundation/PettingZoo Apache-2.0 d90483c4 (2022-12-28): 73 rows
+- napari/napari BSD-3-Clause 562cc7f8 (2022-12-27): 50 rows
+- anyoptimization/pymoo Apache-2.0 4be9cb01 (2022-12-21): 47 rows
+- yzhao062/pyod BSD-2-Clause b2d66066 (2022-12-21): 44 rows
+
+Link-only, never ingested: pysam (GPL-entangled), iminuit (LGPL), cellpose, nipype, ignite, uproot4, stardist, pyhf (unconfirmed upstream scan hits).
