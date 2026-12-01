@@ -18,11 +18,10 @@ const config: CapacitorConfig = {
   appName: 'كود ذكي',
   webDir: 'cap-www',
   server: {
-    // TODO(الرئيس التنفيذي): ضع رابط نشر التطبيق الحقيقي هنا قبل بناء الـ APK
-    url: 'https://kod-dhaki.example.com',
+    url: 'https://buildapp-production.up.railway.app',
     androidScheme: 'https',
     // السماح بالتنقل داخل نفس الدومين فقط
-    allowNavigation: ['kod-dhaki.example.com'],
+    allowNavigation: ['buildapp-production.up.railway.app'],
   },
 };
 
