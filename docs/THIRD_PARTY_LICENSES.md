@@ -821,3 +821,34 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 
 - composer/composer MIT f07614f1: 297 rows
 - netty/netty Apache-2.0 bc49c4b1: 228 rows
+
+## Round 71 (ML and data infrastructure libraries, batch 41)
+
+3758 rows from 26 projects, each verified at a pre-2023 commit (root LICENSE text read at that commit; no AI-assistant marker files; own content secret scan; dedupe by source+instruction plus output text). netcdf4-python carries plain MIT wording. Path exclusions: gradio test/test_external.py; distributed test TLS key files and other test paths are excluded by the builder's test filter. diffusers scan hits were placeholder_token CLI flags, not secrets.
+
+- huggingface/diffusers Apache-2.0 62608a91: 315 rows
+- imageio/imageio BSD-2-Clause 4658049b: 256 rows
+- huggingface/accelerate Apache-2.0 e60f3cab: 237 rows
+- google/trax Apache-2.0 a8fc2ce0: 227 rows
+- dask/distributed BSD-3-Clause b5a2078f: 224 rows
+- ipython/ipython BSD-3-Clause 6a4bff46: 192 rows
+- gradio-app/gradio Apache-2.0 f706dbdf: 175 rows
+- pyro-ppl/numpyro Apache-2.0 f7b70800: 166 rows
+- onnx/onnx Apache-2.0 ee7d2cdf: 158 rows
+- huggingface/tokenizers Apache-2.0 9b155b57: 148 rows
+- cupy/cupy MIT 309d0027: 148 rows
+- google/flax Apache-2.0 f3333ce1: 144 rows
+- rapidsai/cudf Apache-2.0 1b8c771f: 135 rows
+- huggingface/datasets Apache-2.0 310cdddd: 131 rows
+- deepmind/optax Apache-2.0 5f72d226: 130 rows
+- pydata/bottleneck BSD-2-Clause a825e209: 124 rows
+- zarr-developers/zarr-python MIT 4e633ad9: 122 rows
+- pydata/numexpr MIT 62cc0514: 121 rows
+- h5py/h5py BSD-3-Clause b3697ab2: 111 rows
+- jupyterlab/jupyterlab BSD-3-Clause edc294b0: 108 rows
+- streamlit/streamlit Apache-2.0 2dd9d682: 104 rows
+- PyAV-Org/PyAV BSD-3-Clause bc4eedd5: 67 rows
+- marcotcr/lime BSD-2-Clause fd7eb2e6: 66 rows
+- jupyter/notebook BSD-3-Clause 840b4256: 60 rows
+- Unidata/netcdf4-python MIT 0e1d3369: 55 rows
+- Blosc/python-blosc BSD-3-Clause 0466e71c: 34 rows
