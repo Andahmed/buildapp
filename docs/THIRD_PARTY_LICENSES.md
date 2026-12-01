@@ -995,3 +995,9 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - emilybache/GildedRose-Refactoring-Kata MIT 415a3945: 35 rows
 - karpathy/minGPT MIT 7218bcfa: 27 rows
 - karpathy/micrograd MIT c911406e: 4 rows
+
+## Round 80 (Exercism Python track)
+
+54 rows from exercism/python at a pre-2023 commit (MIT license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; no nested license files; dedupe by source+instruction plus output text, 0 dropped).
+
+- exercism/python MIT 5d384f23: 54 rows
