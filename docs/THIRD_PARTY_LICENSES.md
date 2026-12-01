@@ -416,3 +416,25 @@ An audit found that rows snapshotted from main/master branches had drifted to 20
 - poliastro/poliastro MIT f06d50d8 (2022-11-07): 113 rows
 
 scikit-bio and python-control from the same batch were already ingested in round 50 and were not re-ingested. scikit-bio's FASTQ test data remains excluded by its special terms (and .fastq is outside the code-file set, so no FASTQ content was ever ingested). cvxpy and xarray were excluded upstream.
+
+## Round 54 (science/math/visualization libraries, batch 31)
+
+1,849 rows from 15 libraries, each verified at the pinned pre-2023 commit (LICENSE text read at that commit; no AI-assistant marker files in the pinned trees; per-file content scan; one yt row dropped for a token-like literal in yt/config.py).
+
+- Unidata/MetPy BSD-3-Clause b1cf2ba8 (2022-12-29): 74 rows (wx_symbols.ttf excluded - CC BY 4.0 font requiring attribution; font files are outside the code set and no wx_symbols rows were ingested)
+- dipy/dipy BSD-3-Clause 089a02ad (2022-12-21): 208 rows
+- has2k1/plotnine MIT 4d60b353 (2022-12-31): 107 rows
+- lightkurve/lightkurve MIT 843f0b5f (2022-11-23): 199 rows
+- lmcinnes/umap BSD-3-Clause 3f19ce19 (2022-12-28): 102 rows
+- mwaskom/seaborn BSD-3-Clause 10c3ed87 (2022-12-30): 42 rows
+- nilearn/nilearn BSD-3-Clause f40ecbae (2022-12-13): 108 rows
+- pyproj4/pyproj MIT 52cba958 (2022-12-27): 134 rows
+- pyro-ppl/pyro Apache-2.0 e082c09c (2022-12-29): 135 rows
+- scikit-learn-contrib/hdbscan BSD-3-Clause e55f9574 (2022-11-10): 85 rows
+- scikit-learn-contrib/imbalanced-learn MIT 8a42dfc7 (2022-12-28): 96 rows
+- shapely/shapely BSD-3-Clause 9105bd32 (2022-12-28): 163 rows (ci/wheelbuilder/ excluded - GEOS/MSVC notices; no rows came from it)
+- statsmodels/statsmodels BSD-3-Clause e2dc74a6 (2022-12-28): 113 rows
+- tensorly/tensorly BSD-3-Clause 0db7d20b (2022-12-31): 119 rows
+- yt-project/yt BSD-3-Clause 9725a7da (2022-12-30): 164 rows (yt/frontends/artio/artio_headers/ excluded - LGPL-3 headers; no rows came from it)
+
+pydicom is OUT and link-only: its project-specific MIT-style license is not on the allowed license list (same ruling as Biopython). astroquery, dask, geopandas, nibabel, pysal and rasterio are link-only pending confirmation of the upstream scan flags.
