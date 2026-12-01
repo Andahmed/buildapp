@@ -980,3 +980,18 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - mahmoud/boltons BSD-3-Clause 13724343: 26 rows
 - pytoolz/toolz BSD-3-Clause 9fef85aa: 20 rows
 - mpmath/mpmath BSD-3-Clause e2341c76: 1 row
+
+## Round 79 (teaching code, kata and video-sample repositories, batch 47)
+
+422 rows from 10 projects, each verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 25 boilerplate duplicates dropped). Per-repo cap about 200 rows. realpython/materials excludes python-menus-toolbars/resources/ and qt-designer-python/sample_editor/ui/resources/ (GPL-3.0 icons); its nested tic-tac-toe library LICENSE is MIT matching the root, and directory-tree-generator/hello/LICENSE is empty. fluentpython/example-code (1e) and example-code-2e overlap was deduped by output text.
+
+- tensorflow/examples Apache-2.0 6ae97eaf: 104 rows
+- mCodingLLC/VideosSampleCode MIT d089f12e: 44 rows
+- fluentpython/example-code MIT d5133ad6: 43 rows
+- realpython/materials MIT 235c1ad5: 43 rows
+- emilybache/Tennis-Refactoring-Kata MIT 88c805c5: 42 rows
+- emilybache/Racing-Car-Katas MIT 68b14e37: 41 rows
+- fluentpython/example-code-2e MIT 3f9c8955: 39 rows
+- emilybache/GildedRose-Refactoring-Kata MIT 415a3945: 35 rows
+- karpathy/minGPT MIT 7218bcfa: 27 rows
+- karpathy/micrograd MIT c911406e: 4 rows
