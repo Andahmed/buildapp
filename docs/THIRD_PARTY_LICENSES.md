@@ -939,3 +939,34 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - skyfielders/python-skyfield MIT 33aec1aa: 67 rows
 - pyvista/pyvistaqt MIT 9df3c4bc: 44 rows
 - fatiando/boule BSD-3-Clause aa97c274: 28 rows
+
+## Round 77 (algorithms, interview, ML teaching and language-port repositories, batches 45 and 46)
+
+1486 rows from 26 projects, each verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan with one placeholder-only hit kept; dedupe by source+instruction plus output text). Per-repo cap about 200 rows. rasbt/mlxtend is ingested as code under its BSD-3-Clause license file only; docs/ is excluded. python_koans libs/colorama (BSD-3) is a vendored path and is not ingested. Excluded paths: williamfiset references/ and slides/, halfrost website/, ML-For-Beginners sketchnotes/. Gitlinks (aima-python, geekcomputers) give no rows.
+
+- aimacode/aima-python MIT 61d695b3: 200 rows
+- kamyu104/LeetCode-Solutions MIT 3763ab7b: 115 rows
+- rasbt/python-machine-learning-book MIT 17e037be: 111 rows
+- TheAlgorithms/Julia MIT 96a0c2e8: 87 rows
+- OmkarPathak/pygorithm MIT be358137: 87 rows
+- rasbt/mlxtend BSD-3-Clause 0bf0821d: 73 rows
+- williamfiset/Algorithms MIT 3a2764d8: 67 rows
+- halfrost/LeetCode-Go MIT ed716f02: 63 rows
+- trekhleb/javascript-algorithms MIT a123b901: 57 rows
+- gregmalcolm/python_koans MIT 71bc3306: 56 rows
+- AllAlgorithms/python MIT 7f12f2c9: 53 rows
+- geekcomputers/Python MIT f0496491: 44 rows
+- donnemartin/interactive-coding-challenges Apache-2.0 358f2cc6: 43 rows
+- microsoft/ML-For-Beginners MIT 799efa62: 42 rows
+- TheAlgorithms/Dart MIT 754bb7ca: 41 rows
+- TheAlgorithms/Ruby MIT d731f18a: 41 rows
+- TheAlgorithms/PHP MIT 2ebd0e65: 41 rows
+- keon/algorithms MIT 52b9408c: 41 rows
+- TheAlgorithms/TypeScript MIT 55cd754f: 40 rows
+- mission-peace/interview Apache-2.0 94be5deb: 40 rows
+- realpython/python-scripts MIT cb448c2d: 35 rows
+- rust-lang/rustlings MIT 6cee9972: 31 rows
+- TheAlgorithms/Scala MIT a54b6341: 29 rows
+- ageron/handson-ml2 Apache-2.0 58e00c65: 25 rows
+- TheAlgorithms/Elixir MIT c24511e9: 18 rows
+- TheAlgorithms/Kotlin MIT e57a8888: 6 rows
