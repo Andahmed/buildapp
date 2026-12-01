@@ -1021,3 +1021,10 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - emilybache/katatrainreservation MIT 683db200: 4 rows
 - emilybache/TirePressure-Kata MIT 4495c205: 3 rows
 - emilybache/GildedRose-Approval-Kata MIT 5cea937c: 2 rows
+
+## Round 82 (docstring-to-body verified pairs, sweep wave)
+
+20 rows from 2 projects, same new row type as round 78: instruction carries the function signature plus its docstring, output is the verified function body. Each repo verified at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan, zero hits). Every pair doctest-verified in isolated subprocesses and passed 13-gram decontamination against HumanEval and MBPP. Dedupe by source+instruction plus output text: 0 dropped. Sweep drops: prakhar1989/Algorithms (WTFPL, not on the license allowlist), qiwsir/algorithm (no LICENSE), paras-malhotra/cs161-algorithms (no pre-2023 commit); jilljenn/tryalgo and nryoung/algorithms passed vetting but yielded zero verified pairs.
+
+- ZoranPandovski/al-go-rithms CC0-1.0 79943aa2: 12 rows
+- tommyod/PythonAlgorithms MIT f0a0f67b: 8 rows
