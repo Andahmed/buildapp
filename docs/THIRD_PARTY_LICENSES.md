@@ -395,3 +395,24 @@ An audit found that rows snapshotted from main/master branches had drifted to 20
 - Phase 2, code repos (88 repos): 7968 -> 4152 rows, plus swiftlang/swift-testing (117 rows) and igapyon/klondike (44 rows) dropped entirely (both repos created after 2022; no pre-2023 commit exists). Total dataset 26,180 -> 22,203 rows; 25 more emptied course files were removed.
 - Repos fully dropped during the re-pin (no usable rows at the pinned commit): adr/adr.github.io, atcoder/ac-library, github/docs, google/filament, pixijs/pixijs, prometheus/docs, pydantic/pydantic, rust-lang/cargo, sveltejs/svelte.
 - Licence corrections from re-reading LICENSE at the pinned commits: vuejs/docs is MIT (rows were mislabeled CC BY 4.0); GoogleChrome/developer.chrome.com is Apache-2.0. colyseus/docs was dropped (no LICENSE file at the pinned commit).
+
+## Round 53 (science/math libraries, batch 30)
+
+1,701 rows from 14 science/math libraries, each verified at the pinned pre-2023 commit (LICENSE text read at that commit; no AI-assistant marker files in the pinned trees; per-file content scan; one pywt row dropped for an example password literal in util/refguide_check.py).
+
+- nschloe/meshio MIT 0138cc86 (2022-03-11): 132 rows
+- kinnala/scikit-fem BSD-3-Clause a583d3f8 (2022-12-23): 69 rows
+- hgrecco/pint BSD-3-Clause f89e183e (2022-12-29): 92 rows
+- lmfit/uncertainties BSD-3-Clause 804adccf (2022-08-23): 44 rows
+- PyWavelets/pywt MIT cef09e7f (2022-09-17): 130 rows
+- biotite-dev/biotite BSD-3-Clause fe697efb (2022-12-15): 177 rows (doc/static/fonts excluded - SIL OFL fonts; the one fonts.css row was dropped)
+- geoopt/geoopt Apache-2.0 27a1e6fd (2022-11-28): 134 rows
+- pymc-devs/pytensor BSD-3-Clause 9ae4895c (2022-12-30): 210 rows (licence text lives in doc/LICENSE.txt; root LICENSE.txt is a pointer)
+- HIPS/autograd MIT c6d81ce7 (2022-09-29): 70 rows
+- joblib/joblib BSD-3-Clause 6836640a (2022-11-25): 171 rows
+- simpeg/discretize MIT 69e2d6fb (2022-12-07): 192 rows
+- pydy/pydy BSD-3-Clause 2a274c0d (2022-12-05): 111 rows
+- lmfit/lmfit-py BSD-3-Clause c2de93ca (2022-11-27): 56 rows
+- poliastro/poliastro MIT f06d50d8 (2022-11-07): 113 rows
+
+scikit-bio and python-control from the same batch were already ingested in round 50 and were not re-ingested. scikit-bio's FASTQ test data remains excluded by its special terms (and .fastq is outside the code-file set, so no FASTQ content was ever ingested). cvxpy and xarray were excluded upstream.
