@@ -1001,3 +1001,23 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 54 rows from exercism/python at a pre-2023 commit (MIT license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; no nested license files; dedupe by source+instruction plus output text, 0 dropped).
 
 - exercism/python MIT 5d384f23: 54 rows
+
+## Round 81 (kata tests and problem-solution repositories, batch 48)
+
+315 rows from 15 projects, each verified at a pre-2023 commit (MIT license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 18 duplicate test-harness files dropped). Per-repo cap about 200 rows. Selection rule for the 11 kata repos (emilybache x10, scalasm): only test/spec/approval-test and clean solution files ingested; deliberately dirty legacy skeleton code excluded. The three solution repositories (sraaphorst, rambasnet, thundergolfer) include their test files alongside solutions.
+
+- sraaphorst/daily-coding-problem MIT 5981e971: 45 rows
+- thundergolfer/interview-with-python MIT b5ce31c8: 43 rows
+- rambasnet/Kattis-Demos-Testing MIT 79823015: 42 rows
+- emilybache/DiamondKata MIT 018180dd: 32 rows
+- emilybache/Lift-Kata MIT fbd767ab: 27 rows
+- emilybache/SupermarketReceipt-Refactoring-Kata MIT 36c12dcc: 25 rows
+- emilybache/Yatzy-Refactoring-Kata MIT 8deccfef: 24 rows
+- emilybache/Parrot-Refactoring-Kata MIT d49d5f3a: 18 rows
+- emilybache/Theatrical-Players-Refactoring-Kata MIT f37dc011: 14 rows
+- emilybache/product-export-refactoring-kata MIT 00e1137d: 14 rows
+- emilybache/IceCreamForecasting-Refactoring-Kata MIT 1c13537f: 11 rows
+- scalasm/my-python-kata MIT 83f0dca6: 11 rows
+- emilybache/katatrainreservation MIT 683db200: 4 rows
+- emilybache/TirePressure-Kata MIT 4495c205: 3 rows
+- emilybache/GildedRose-Approval-Kata MIT 5cea937c: 2 rows
