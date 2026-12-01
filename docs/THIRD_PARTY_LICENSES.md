@@ -1072,3 +1072,22 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - ivandelcz/katas MIT b7d9a979: 5 rows
 - mu-hun/SICP-Exercise MIT 3fda5c21: 2 rows
 - lincode/SICP-Exercise MIT 372a5999: 0 rows
+## Round 85 (Python teaching, TDD, algorithms and numerical methods code, batch 51)
+
+870 rows from 15 projects, each verified at a pre-2023 commit by UTC (license text read at that commit: 12 MIT, 2 Apache-2.0, 1 BSD-3-Clause with plain non-endorsement; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 32 dropped as duplicates). Per-repo cap about 200 rows. Exclusions verified by path at each pin: python/mypy mypyc/lib-rt/pythonsupport.h, getargs.c, getargsfast.c (PSF license, not allowlisted), 41 vendored googletest paths and vendored typeshed files; mithi/simple-cryptography all 9 data/ files (2 mp4, 2 png, 5 txt sample payloads). Every .md file dropped in all repos (code-only).
+
+- python/mypy MIT 9183b284: 211 rows
+- rspivak/lsbasi MIT 07e1a145: 161 rows
+- probabilistic-numerics/probnum MIT 30cdee31: 129 rows
+- pgorecki/python-ddd MIT d3e8b999: 60 rows
+- koei-kaji/design-patterns-python MIT 8ae40ef6: 51 rows
+- jciskey/pygraph MIT 14c1250c: 42 rows
+- chen0040/pyalgs BSD-3-Clause 11b9ea37: 36 rows
+- exterkamp/python-data-structures Apache-2.0 8594ed93: 35 rows
+- mithi/simple-cryptography MIT 13559f8b: 32 rows
+- djeada/Numerical-Methods MIT 5df163e1: 30 rows
+- luozhouyang/python-string-similarity MIT 3563d003: 23 rows
+- PacktPublishing/-Hands-on-Test-Driven-Development-with-Python MIT 92a15420: 20 rows
+- mhozza/string_algorithms MIT 88a77f96: 18 rows
+- martiusweb/asynctest Apache-2.0 4b1284d6: 14 rows
+- talkpython/getting-started-with-pytest-course MIT 012b6949: 8 rows
