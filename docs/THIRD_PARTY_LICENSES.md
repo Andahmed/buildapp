@@ -1122,3 +1122,10 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - aalhour/Assembler.hack MIT 86fc08f5: 7 rows
 - pandrei7/cptest MIT e1e481dd: 1 rows
 - automationpanda/tau-pytest-bdd Apache-2.0 9b4f790c: 1 rows
+## Round 88 (book and course exercise solutions, batch 54)
+
+74 rows from 3 projects, each verified at a pre-2023 commit by UTC (MIT license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text, 4 dropped as duplicates). Per-repo cap about 200 rows. Exclusions verified by path at each pin: hanzhi713/thinkcs-python3-solutions all data/ folders and media under Chapter */ (38 paths: pgm, ttf, mp3, images, third-party), PacktPublishing/SciPy-Recipes Chapter*/data/ and all data files (23 paths), eigenhombre/smallscheme smallscheme.jpg. Every .md file dropped in all repos (code-only).
+
+- hanzhi713/thinkcs-python3-solutions MIT 290b34df: 55 rows
+- eigenhombre/smallscheme MIT 4045b012: 18 rows
+- PacktPublishing/SciPy-Recipes MIT 470a6b03: 1 rows
