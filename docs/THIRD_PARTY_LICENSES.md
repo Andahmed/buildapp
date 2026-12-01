@@ -539,3 +539,31 @@ Godot demo projects (godotengine/godot-demo-projects MIT d3cc6be6, 2022-12-19) w
 - yzhao062/pyod BSD-2-Clause b2d66066 (2022-12-21): 44 rows
 
 Link-only, never ingested: pysam (GPL-entangled), iminuit (LGPL), cellpose, nipype, ignite, uproot4, stardist, pyhf (unconfirmed upstream scan hits).
+
+## Round 60 (game engines and large apps, discovery wave 2)
+
+2,161 rows from 21 projects, each verified at the pinned pre-2023 commit (LICENSE text read and classified at that commit, including nonstandard license filenames; no AI-assistant marker files; content secret scan). 16 rows dropped by the secret scan (credential-shaped literals in config/auth/test-hook files across actual, superset, filebrowser, redash, synapse and others). 247 rows deduped against the corpus; filebrowser/filebrowser (Apache-2.0, 11e92021, 2022-12-26) was built and vetted but fully deduplicated - all 53 rows were already present - so it contributes no new rows. SFML extlibs/ (53 rows) excluded as third-party headers; GDevelop ThirdParty and love2d src/libraries produced zero rows (structurally excluded). Gitlinks (superset x8, mumble x8) are commit pointers and produced zero rows.
+
+- stride3d/stride MIT c2108c84 (2022-12-29): 214 rows
+- o3de/o3de Apache-2.0 c9368cc6 (2022-12-29): 184 rows
+- phacility/phabricator Apache-2.0 9426765a (2022-06-14): 166 rows
+- libsdl-org/SDL zlib 98678b5d (2022-12-29): 165 rows
+- 4ian/GDevelop MIT (license.txt: core, engine, IDE, extensions) f0151b2e (2022-12-29): 140 rows
+- apache/superset Apache-2.0 9c0d6c51 (2022-12-29): 125 rows
+- jMonkeyEngine/jmonkeyengine BSD-3-Clause 7f927f0c (2022-12-28): 122 rows
+- matrix-org/synapse Apache-2.0 044fa1a1 (2022-12-29): 116 rows
+- liballeg/allegro5 BSD-3-Clause d53cc974 (2022-12-16): 109 rows
+- mumble-voip/mumble BSD-3-Clause cc5a5705 (2022-12-28): 105 rows
+- playcanvas/engine MIT 94b4303c (2022-12-23): 103 rows
+- FyroxEngine/Fyrox MIT 9cdda152 (2022-12-29): 100 rows
+- jitsi/jitsi-meet Apache-2.0 77e02a09 (2022-12-22): 90 rows
+- raysan5/raylib zlib dbdbbea6 (2022-12-28): 76 rows
+- saleor/saleor BSD-3-Clause 36c0a202 (2022-12-29): 67 rows
+- actualbudget/actual MIT 88030948 (2022-12-29): 57 rows
+- bevyengine/bevy MIT b027d402 (2022-12-29): 56 rows
+- getredash/redash BSD-2-Clause 32809913 (2022-10-06): 48 rows
+- love2d/love zlib 456f8976 (2022-12-29): 44 rows
+- SFML/SFML zlib 5e9bb60d (2022-12-29): 38 rows
+- medusajs/medusa MIT eda26f6e (2022-12-29): 36 rows
+
+OUT this wave: pretix/pretix (LICENSE at the pinned commit is AGPLv3, not Apache as assumed - link-only), TryGhost/Ghost (no usable pre-2023 tree on the default branch; root of the pinned commit is not the application).
