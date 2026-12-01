@@ -907,3 +907,9 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - swolock/scrublet MIT 67f8ecba: 33 rows
 - dfm/corner.py BSD-2-Clause fccea83b: 28 rows
 - astropy/specutils BSD-3-Clause afa148cd: 4 rows
+
+## Round 74 (pyfaidx follow-up, batch 42)
+
+32 rows from mdshw5/pyfaidx at a pre-2023 commit (license text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text). Its BSD-3 clause 3 names the copyright holder and the affiliated Johns Hopkins institutions and adds no obligation beyond non-endorsement, so it is accepted as BSD-3-Clause.
+
+- mdshw5/pyfaidx BSD-3-Clause 2a14a6cd: 32 rows
