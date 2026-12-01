@@ -852,3 +852,10 @@ Link-only, never ingested: filament (real-looking private key in old examples), 
 - jupyter/notebook BSD-3-Clause 840b4256: 60 rows
 - Unidata/netcdf4-python MIT 0e1d3369: 55 rows
 - Blosc/python-blosc BSD-3-Clause 0466e71c: 34 rows
+
+## Round 72 (mlflow and captum, batch 41 follow-up)
+
+412 rows from 2 projects, each verified at a pre-2023 commit (root LICENSE text read at that commit; no AI-assistant marker files; own content secret scan with zero hits; dedupe by source+instruction plus output text). captum website/siteConfig.js excluded (docs search key). mlflow test and docker-compose logins are placeholders and not selected by the builder's test filter.
+
+- pytorch/captum BSD-3-Clause b398d52e: 229 rows
+- mlflow/mlflow Apache-2.0 aef0936a: 183 rows
