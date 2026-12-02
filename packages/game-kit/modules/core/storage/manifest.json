@@ -1,0 +1,14 @@
+{
+  "id": "core.storage",
+  "version": "1.0.0",
+  "kind": "core",
+  "requires": [],
+  "conflicts": [],
+  "params": {
+    "enabled": { "type": "bool", "default": true }
+  },
+  "slots": {},
+  "ar_strings": ["best_score", "new_best"],
+  "tests": ["smoke"],
+  "size_kb": 2
+}
