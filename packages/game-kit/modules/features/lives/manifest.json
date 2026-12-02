@@ -1,0 +1,14 @@
+{
+  "id": "features.lives",
+  "version": "1.0.0",
+  "kind": "feature",
+  "requires": ["core.loop"],
+  "conflicts": [],
+  "params": {
+    "count": { "type": "int", "min": 1, "max": 5, "default": 3 }
+  },
+  "slots": {},
+  "ar_strings": ["lives"],
+  "tests": ["smoke"],
+  "size_kb": 1
+}
