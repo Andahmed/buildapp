@@ -1,0 +1,39 @@
+name: game-kit
+
+# اختبارات مكتبة تركيب الألعاب (Tier 0) + فحص إن الـ compose بيشتغل من نفس
+# المسار اللي الـ Next runtime بيستخدمه (packages/game-kit من جذر المشروع).
+on:
+  push:
+    branches: [feat/game-kit-tier0]
+  pull_request:
+    paths:
+      - "packages/game-kit/**"
+      - "src/lib/games/kit.ts"
+      - "src/app/api/kit/**"
+      - "src/app/kit/**"
+
+jobs:
+  kit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Kit tests (manifests + composer + 24-combo headless playtests)
+        working-directory: packages/game-kit
+        run: node --test tests/*.test.js
+      - name: Compose via the app integration path (cwd = repo root)
+        run: |
+          node --input-type=module -e "
+            import { pathToFileURL } from 'node:url';
+            import { join } from 'node:path';
+            const entry = pathToFileURL(join(process.cwd(), 'packages', 'game-kit', 'src', 'index.js')).href;
+            const kit = await import(entry);
+            const { report } = kit.compose({ kit: kit.KIT_VERSION, genre: 'football', mode: 'solo', difficulty: 'normal', theme: 'street', title: 'فحص' });
+            if (report.sizeKb > 400) throw new Error('bundle over budget');
+            console.log('compose OK:', report.sizeKb + 'KB, sha256 ' + report.sha256.slice(0, 12));
+          "
