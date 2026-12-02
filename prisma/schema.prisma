@@ -208,3 +208,52 @@ model GameVersion {
   @@unique([projectId, version])
   @@index([projectId])
 }
+
+// ===== مكتبة تركيب الألعاب (Tier 0) — خلف GAME_KIT=1 =====
+// كل لعبة متخزنة بنسخة مكتبة مثبتة (KitVersion) عشان إعادة البناء تفضل حتمية.
+model KitVersion {
+  id        String   @id @default(cuid())
+  version   String   @unique // مثال: "0.1.0"
+  createdAt DateTime @default(now())
+  builds    KitBuild[]
+}
+
+model KitSpec {
+  id        String    @id @default(cuid())
+  specJson  String // الـ GameSpec الكامل (JSON)
+  specHash  String // sha256 — نفس الـ spec = نفس اللعبة
+  createdAt DateTime  @default(now())
+  builds    KitBuild[]
+
+  @@index([specHash])
+}
+
+model KitBuild {
+  id           String         @id @default(cuid())
+  specId       String
+  spec         KitSpec        @relation(fields: [specId], references: [id], onDelete: Cascade)
+  kitVersionId String
+  kitVersion   KitVersion     @relation(fields: [kitVersionId], references: [id])
+  status       String         @default("running") // running | done | failed
+  artifactHtml String         @default("")
+  reportJson   String         @default("")
+  error        String         @default("")
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  events       KitBuildEvent[]
+
+  @@index([specId])
+}
+
+model KitBuildEvent {
+  id        String   @id @default(cuid())
+  buildId   String
+  build     KitBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  seq       Int
+  stage     String // compose | verify | done | failed
+  phrase    String // جملة بشرية لشاشة "بنبني" مثال: "بنجهّز الملعب…"
+  createdAt DateTime @default(now())
+
+  @@unique([buildId, seq])
+  @@index([buildId])
+}
