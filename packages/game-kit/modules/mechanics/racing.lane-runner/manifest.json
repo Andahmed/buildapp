@@ -1,0 +1,24 @@
+{
+  "id": "racing.lane-runner",
+  "version": "1.0.0",
+  "kind": "mechanics",
+  "genres": ["racing"],
+  "requires": ["core.loop", "input.touch", "features.score"],
+  "conflicts": ["football.penalty"],
+  "params": {
+    "baseSpeed": { "type": "number", "min": 100, "max": 400, "default": 230 },
+    "trafficRate": { "type": "number", "min": 0.3, "max": 2, "default": 1 },
+    "cpuPace": { "type": "number", "min": 0.5, "max": 1.5, "default": 1 },
+    "raceDistance": { "type": "int", "min": 400, "max": 3000, "default": 1200 },
+    "levelTime": { "type": "int", "min": 20, "max": 120, "default": 45 },
+    "invulnSec": { "type": "number", "min": 0, "max": 3, "default": 1 }
+  },
+  "slots": {
+    "on_crash": { "sig": "(state) => void", "default": "noop", "max_lines": 40 },
+    "on_overtake": { "sig": "(state, count) => void", "default": "noop", "max_lines": 40 },
+    "on_level_up": { "sig": "(state, level) => void", "default": "noop", "max_lines": 40 }
+  },
+  "ar_strings": ["crash", "overtake", "finish", "distance", "go", "player1_wins", "player2_wins", "cpu_ahead"],
+  "tests": ["smoke", "scripted_win"],
+  "size_kb": 11
+}
