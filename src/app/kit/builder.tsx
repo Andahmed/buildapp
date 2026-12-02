@@ -315,19 +315,27 @@ export default function KitBuilder() {
           </section>
         )}
 
-        {/* S4 — القصة */}
+        {/* S4 — القصة (إجباري: كل لعبة ليها قصة، و"اختارلي" بيختار لمن ميعرفش) */}
         {screen === 3 && (
           <section className="w-full space-y-3">
             <h1 className="text-2xl font-extrabold text-center">اختار القصة</h1>
+            <button
+              onClick={() => {
+                const list = options.stories[spec.genre];
+                set("story", list[Math.floor(Math.random() * list.length)].id);
+                setScreen(4);
+              }}
+              className="w-full rounded-2xl p-4 text-start font-black text-xl text-white"
+              style={{ background: spec.accent }}
+            >
+              ✨ اختارلي
+            </button>
             {options.stories[spec.genre].map((s) => (
               <button key={s.id} onClick={() => { set("story", s.id); setScreen(4); }} className={`w-full rounded-2xl p-4 text-start border-2 ${spec.story === s.id ? "border-white/70 bg-white/20" : "border-transparent bg-white/10"}`}>
                 <span className="block text-xl font-black">{s.title}</span>
                 <span className="block text-sm text-white/75 mt-1">{s.summary}</span>
               </button>
             ))}
-            <button onClick={() => { set("story", "none"); setScreen(4); }} className={`w-full rounded-2xl p-4 text-start border-2 ${spec.story === "none" ? "border-white/70 bg-white/20" : "border-transparent bg-white/5 text-white/60"}`}>
-              <span className="block text-lg font-bold">من غير قصة</span>
-            </button>
           </section>
         )}
 
