@@ -13,7 +13,9 @@ import { footballDriver, footballWinDriver, racingDriver, racingIdleDriver } fro
 const CANVAS = { football: { w: 800, h: 450 }, racing: { w: 450, h: 800 } };
 
 function makeSpec(genre, mode, theme, over = {}) {
-  return validateSpec({ kit: KIT_VERSION, genre, mode, difficulty: "normal", theme, title: "لعبة اختبار", ...over });
+  // story: "none" - the story overlay gets its own test in auto.test.js; the
+  // matrix sweep should reach gameplay with a single start press.
+  return validateSpec({ kit: KIT_VERSION, genre, mode, difficulty: "normal", theme, title: "لعبة اختبار", story: "none", ...over });
 }
 
 function bootGame(spec, { testRng } = {}) {
@@ -69,7 +71,7 @@ for (const [genre, g] of Object.entries(KIT_MANIFEST.genres)) {
 
 // ---- scripted wins and losses ----
 test("football solo: scripted win (rng pinned, keeper always dives wrong)", () => {
-  const { h } = bootGame(makeSpec("football", "solo", "street"), { testRng: "function(){return 0.99;}" });
+  const { h } = bootGame(makeSpec("football", "solo", "street", { params: { "football.penalty": { rounds: 5 } } }), { testRng: "function(){return 0.99;}" });
   playUntilOver(h, footballWinDriver, 9000);
   assertCleanGameOver(h, "football win");
   assert.equal(h.kit().state.outcome, "win");
@@ -77,7 +79,7 @@ test("football solo: scripted win (rng pinned, keeper always dives wrong)", () =
 });
 
 test("football solo: scripted loss (rng pinned, keeper always saves)", () => {
-  const { h } = bootGame(makeSpec("football", "solo", "street"), { testRng: "function(){return 0;}" });
+  const { h } = bootGame(makeSpec("football", "solo", "street", { params: { "football.penalty": { rounds: 5 } } }), { testRng: "function(){return 0;}" });
   playUntilOver(h, footballDriver, 9000);
   assertCleanGameOver(h, "football loss");
   assert.equal(h.kit().state.outcome, "lose");
