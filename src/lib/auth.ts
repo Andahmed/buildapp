@@ -9,24 +9,23 @@ export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // أسبوع واحد
 export const MIN_PASSWORD_LEN = 8;
 export const MIN_SECRET_LEN = 16;
 
-// ==== احتياطي الإنتاج المدمج (مهم للنشر على Railway من غير متغيرات بيئة) ====
-// الدخول كان بيرفض أي كلمة سر لما ADMIN_PASSWORD/AUTH_SECRET مش متظبطين
-// على السيرفر. الحل: الكود فيه كلمات سر أدمن افتراضية محفوظة كبصمات
-// sha-256 (مش نص صريح — عشان الريبو ميكشفهاش) + سر توقيع احتياطي ثابت.
-// أي ADMIN_PASSWORD/AUTH_SECRET من بيئة التشغيل بيتقدم على الاحتياطي فوراً.
-const DEFAULT_PASSWORD_HASHES: ReadonlySet<string> = new Set([
-  "5e45b7635967caddc74dc43251922d6dea6e6c05627f2fdadc32fbb5433421cc",
-  "23cde9b140bf1d847e96fd2102234f24445b7263e576623459ae1ee6e210c801",
-]);
+// ==== فشل مغلق (fail closed) ====
+// مفيش أي سر أو كلمة سر أو بصمة مدمجة في الكود. لو AUTH_SECRET أو ADMIN_PASSWORD
+// مش متظبطين صح في البيئة (الطول الأدنى تحت) الدخول بيترفض والجلسات بتتجاهل.
 
-/** سر توقيع الجلسة الاحتياطي — بيتجاهل أول ما يتظبط AUTH_SECRET في البيئة */
-const FALLBACK_AUTH_SECRET =
-  "buildapp-fallback-signing-secret-2026-4f8a2c6e9b1d7f3a5c8e0b2d6f9a4c7e";
-
-/** السر الفعلي للتوقيع: AUTH_SECRET من البيئة لو سليم، وإلا الاحتياطي المدمج */
-export function sessionSecret(): string {
+function envAuthSecret(): string {
   const s = process.env.AUTH_SECRET?.trim() ?? "";
-  return s.length >= MIN_SECRET_LEN ? s : FALLBACK_AUTH_SECRET;
+  return s.length >= MIN_SECRET_LEN ? s : "";
+}
+
+function envAdminPassword(): string {
+  const p = process.env.ADMIN_PASSWORD?.trim() ?? "";
+  return p.length >= MIN_PASSWORD_LEN ? p : "";
+}
+
+/** سر توقيع الجلسة من البيئة فقط — نص فاضي لو مش متظبط (الاستدعاء بيرفض) */
+export function sessionSecret(): string {
+  return envAuthSecret();
 }
 
 /** مقارنة نصين hex بثبات الزمن (من غير timing oracle) */
@@ -41,14 +40,12 @@ async function sha256Hex(text: string): Promise<string> {
   return toHex(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
 }
 
-/** هل كلمة السر المكتوبة صحيحة؟ — إما ADMIN_PASSWORD من البيئة أو الافتراضية المدمجة */
+/** هل كلمة السر المكتوبة صحيحة؟ — ADMIN_PASSWORD من البيئة فقط. من غيرها: false دايماً */
 export async function matchesAdminPassword(input: string): Promise<boolean> {
+  const envPassword = envAdminPassword();
+  if (!envPassword || !envAuthSecret()) return false;
   const inputHash = await sha256Hex(input);
-  const envPassword = process.env.ADMIN_PASSWORD?.trim() ?? "";
-  if (envPassword.length >= MIN_PASSWORD_LEN) {
-    if (constantTimeHexEqual(inputHash, await sha256Hex(envPassword))) return true;
-  }
-  return DEFAULT_PASSWORD_HASHES.has(inputHash);
+  return constantTimeHexEqual(inputHash, await sha256Hex(envPassword));
 }
 
 /** هل الطلب جاي من جهاز محلي (وضع التطوير)؟ — الـ host لوحده كافي ومضمون */
@@ -75,10 +72,9 @@ export function sessionCookieFlags(req: {
   return { sameSite: "none", secure: true, partitioned: true };
 }
 
-/** هل إعدادات الدخول جاهزة؟ — الاحتياطي المدمج بيكفي فالإجابة دايماً نعم.
- *  متغيرات البيئة (ADMIN_PASSWORD/AUTH_SECRET) بتتقدم على الاحتياطي لو موجودة. */
+/** هل إعدادات الدخول جاهزة؟ — لازم AUTH_SECRET وADMIN_PASSWORD بالطول الأدنى */
 export function authConfigured(): boolean {
-  return true;
+  return envAuthSecret() !== "" && envAdminPassword() !== "";
 }
 
 const encoder = new TextEncoder();
@@ -103,6 +99,7 @@ async function hmacHex(payload: string, secret: string): Promise<string> {
 
 /** يبني قيمة الكوكي الموقعة — الصلاحية داخل القيمة نفسها فمفيش حالة على السيرفر */
 export async function createSessionToken(secret: string): Promise<string> {
+  if (secret.length < MIN_SECRET_LEN) throw new Error("AUTH_SECRET غير متظبط");
   const exp = Date.now() + SESSION_TTL_MS;
   const nonce = crypto.randomUUID();
   const payload = `v1.${exp}.${nonce}`;
@@ -115,7 +112,7 @@ export async function verifySessionToken(
   token: string | undefined,
   secret: string
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token || secret.length < MIN_SECRET_LEN) return false;
   const parts = token.split(".");
   if (parts.length !== 4 || parts[0] !== "v1") return false;
   const [, expStr, nonce, sig] = parts;
