@@ -6,7 +6,10 @@ registerKitModule("racing.lane-runner", function create(ctx) {
   var laneX = function (l) { return ROAD.x + (ROAD.w / LANES) * (l + 0.5); };
 
   var mode = ctx.spec.mode; // solo | vs_cpu | local_2p
+  var auto = ctx.control === "auto"; // simulation: AI drives every car
   var P = ctx.params;
+  var homeColor = ctx.teams ? ctx.teams.home.colors[0] : ctx.accent;
+  var awayColor = ctx.teams ? ctx.teams.away.colors[0] : "#1E90FF";
   var levelsSvc = ctx.services["features.levels"] || null;
   var livesSvc = ctx.services["features.lives"] || null;
 
@@ -16,14 +19,14 @@ registerKitModule("racing.lane-runner", function create(ctx) {
   }
 
   var rc = {
-    cars: [mkCar(1, ctx.accent)],
+    cars: [mkCar(1, homeColor)],
     obstacles: [],
     spawnT: 0.6,
     overtakes: 0,
     cpuDist: 0,
     msg: "", msgT: 0,
   };
-  if (mode === "local_2p") rc.cars.push(mkCar(1, "#1E90FF"));
+  if (mode === "local_2p") rc.cars.push(mkCar(1, awayColor));
   ctx.state.data.racing = rc;
   if (mode === "solo" && P.levelTime) ctx.state.timeLeft = P.levelTime;
 
@@ -76,14 +79,41 @@ registerKitModule("racing.lane-runner", function create(ctx) {
   }
   var prevL = [false, false], prevR = [false, false];
 
-  function moveCar(car, ctrl, idx) {
-    if (pressed(ctrl.left, prevL[idx])) car.targetLane = Math.max(0, car.targetLane - 1);
-    if (pressed(ctrl.right, prevR[idx])) car.targetLane = Math.min(LANES - 1, car.targetLane + 1);
-    prevL[idx] = ctrl.left; prevR[idx] = ctrl.right;
+  // Simple auto-driver: if an obstacle is closing in our lane, move to the
+  // adjacent lane with the most clearance; otherwise hold.
+  function autoDrive(car) {
+    var danger = false;
+    for (var i = 0; i < rc.obstacles.length; i++) {
+      var ob = rc.obstacles[i];
+      if (ob.lane === car.targetLane && ob.y < car.y + 46 && ob.y > car.y - 210) { danger = true; break; }
+    }
+    if (!danger) return;
+    var bestLane = car.targetLane, bestClear = -1;
+    for (var l = car.targetLane - 1; l <= car.targetLane + 1; l++) {
+      if (l < 0 || l >= LANES) continue;
+      var clear = 1e9;
+      for (var j = 0; j < rc.obstacles.length; j++) {
+        var o2 = rc.obstacles[j];
+        if (o2.lane === l && o2.y < car.y + 60 && o2.y > car.y - 260) {
+          clear = Math.min(clear, Math.abs(o2.y - car.y));
+        }
+      }
+      if (clear > bestClear) { bestClear = clear; bestLane = l; }
+    }
+    car.targetLane = bestLane;
+  }
+
+  function approachLane(car) {
     var tx = laneX(car.targetLane);
     var dx = tx - car.x;
     car.x += Math.abs(dx) < 4 ? dx : dx * Math.min(1, 12 * 0.016);
     car.lane = car.targetLane;
+  }
+  function moveCar(car, ctrl, idx) {
+    if (pressed(ctrl.left, prevL[idx])) car.targetLane = Math.max(0, car.targetLane - 1);
+    if (pressed(ctrl.right, prevR[idx])) car.targetLane = Math.min(LANES - 1, car.targetLane + 1);
+    prevL[idx] = ctrl.left; prevR[idx] = ctrl.right;
+    approachLane(car);
   }
   function pressed(now, prev) { return now && !prev; }
 
@@ -105,9 +135,10 @@ registerKitModule("racing.lane-runner", function create(ctx) {
       var speed = car.stopT > 0 ? 0 : speedFor(car);
       if (car.stopT > 0) car.stopT -= dt;
       car.dist += speed * metersPerPx() * dt;
-      moveCar(car, controlsFor(i), i);
+      if (auto) { autoDrive(car); approachLane(car); }
+      else moveCar(car, controlsFor(i), i);
     }
-    tapToLane(rc.cars[0]);
+    if (!auto) tapToLane(rc.cars[0]);
     ctx.state.data.__scrollSpeed = speedFor(rc.cars[0]);
 
     // spawn + move obstacles
@@ -198,14 +229,14 @@ registerKitModule("racing.lane-runner", function create(ctx) {
       var bx = W - 26, bh = H * 0.5, by = H * 0.18;
       g.fillStyle = "rgba(0,0,0,0.4)"; g.fillRect(bx, by, 12, bh);
       var frac = Math.min(1, rc.cars[0].dist / P.raceDistance);
-      g.fillStyle = ctx.accent; g.fillRect(bx, by + bh * (1 - frac), 12, bh * frac);
+      g.fillStyle = homeColor; g.fillRect(bx, by + bh * (1 - frac), 12, bh * frac);
       if (mode === "vs_cpu") {
         var cf = Math.min(1, rc.cpuDist / P.raceDistance);
-        g.fillStyle = "#e63946"; g.fillRect(bx - 16, by + bh * (1 - cf), 12, bh * cf);
+        g.fillStyle = awayColor; g.fillRect(bx - 16, by + bh * (1 - cf), 12, bh * cf);
         g.fillStyle = "rgba(0,0,0,0.4)"; g.strokeRect(bx - 16, by, 12, bh);
       } else if (rc.cars[1]) {
         var f2 = Math.min(1, rc.cars[1].dist / P.raceDistance);
-        g.fillStyle = "#1E90FF"; g.fillRect(bx - 16, by + bh * (1 - f2), 12, bh * f2);
+        g.fillStyle = awayColor; g.fillRect(bx - 16, by + bh * (1 - f2), 12, bh * f2);
       }
       g.strokeStyle = "#fff"; g.strokeRect(bx, by, 12, bh);
     }
