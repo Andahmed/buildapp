@@ -4,6 +4,15 @@
  * ar_strings must exist here (enforced by tests).
  */
 export const AR_STRINGS = {
+  "kit.ui": {
+    begin_story: "يلا نبدأ",
+    simulation: "محاكاة",
+    home_side: "فريقك",
+    away_side: "المنافس",
+    shoots_now: "بيشوط دلوقتي",
+    keeps_now: "بيتصدى دلوقتي",
+    drives_now: "السواق الآلي بيسوق",
+  },
   "core.loop": {
     tap_to_start: "اضغط ابدأ عشان تلعب",
     start: "ابدأ",
