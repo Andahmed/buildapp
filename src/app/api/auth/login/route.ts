@@ -3,6 +3,7 @@ import {
   SESSION_COOKIE,
   SESSION_TTL_MS,
   createSessionToken,
+  authConfigured,
   matchesAdminPassword,
   sessionCookieFlags,
   sessionSecret,
@@ -53,6 +54,14 @@ export async function POST(req: NextRequest) {
         )} دقيقة`,
       },
       { status: 429, headers: { "Retry-After": String(retryAfter) } }
+    );
+  }
+
+  if (!authConfigured()) {
+    audit("login-unconfigured");
+    return NextResponse.json(
+      { error: "الدخول مقفول — ADMIN_PASSWORD وAUTH_SECRET لازم يتظبطوا على السيرفر" },
+      { status: 503 }
     );
   }
 
