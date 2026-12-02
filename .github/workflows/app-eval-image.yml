@@ -1,0 +1,54 @@
+name: app-eval-image
+
+on:
+  push:
+    branches: [ci/app-eval-image]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - name: Install Hugging Face CLI
+        run: pip install "huggingface_hub[cli]<1"
+
+      - name: Download app-eval-v1 records
+        run: |
+          huggingface-cli download ahmed7ahmed/buildapp-coder-lora \
+            --include "records/app-eval-v1/*" --local-dir hf
+          echo "D=$PWD/hf/records/app-eval-v1" >> "$GITHUB_ENV"
+
+      - name: Build pinned image
+        run: docker build -t app-eval-v1 -f "$D/docker/Dockerfile" "$D"
+
+      - name: Smoke test (no network)
+        run: |
+          docker run --rm --network none app-eval-v1 sh -c "$(cat "$D/docker/smoke.sh")" 2>&1 | tee smoke_output.txt
+
+      - name: Verify tasks in image (no network)
+        run: |
+          docker run --rm --network none -v "$D":/work -w /work -e JOBS=3 \
+            app-eval-v1 python3 /work/ci/verify_in_image.py /work
+
+      - name: Record image id
+        if: always()
+        run: |
+          docker image inspect app-eval-v1 --format '{{.Id}}' > IMAGE_ID.txt || true
+          cat IMAGE_ID.txt || true
+          cp "$D/ci_report.json" ci_report.json || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-eval-v1-ci
+          path: |
+            ci_report.json
+            smoke_output.txt
+            IMAGE_ID.txt
