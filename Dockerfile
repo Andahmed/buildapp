@@ -36,6 +36,8 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 # CLI + محركات Prisma عشان db push على الـ volume عند الإقلاع الأول
 COPY --from=builder /app/prisma ./prisma
+# مكتبة تركيب الألعاب (Tier 0) — بيقراها السيرفر من الديسك عند GAME_KIT=1
+COPY --from=builder /app/packages ./packages
 EXPOSE 3000
 # عند كل إقلاع: نتأكد إن جداول القاعدة موجودة على الـ volume، ثم نشغّل السيرفر
 CMD ["sh", "-c", "bunx prisma db push --skip-generate && bun server.js"]
