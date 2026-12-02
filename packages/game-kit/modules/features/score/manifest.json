@@ -1,0 +1,12 @@
+{
+  "id": "features.score",
+  "version": "1.0.0",
+  "kind": "feature",
+  "requires": [],
+  "conflicts": [],
+  "params": {},
+  "slots": {},
+  "ar_strings": ["score", "points_suffix"],
+  "tests": ["smoke"],
+  "size_kb": 1
+}
