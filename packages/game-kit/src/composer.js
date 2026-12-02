@@ -14,7 +14,10 @@ import { resolveParams } from "./params.js";
 import { themeFor } from "./themes/index.js";
 import { AR_STRINGS } from "./strings/ar.js";
 import { canonicalJson, seedForSpec } from "./util/canon.js";
-import { jsonForHtml } from "./util/escape.js";
+import { escapeHtml, jsonForHtml } from "./util/escape.js";
+import { teamById } from "./data/teams.js";
+import { storyFor } from "./data/stories.js";
+import { templateFor } from "./data/templates.js";
 import { shell } from "./html/shell.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -48,6 +51,8 @@ export function compose(rawSpec) {
   }
   // runtime itself needs core.loop strings even if the module lists them
   if (!strings["core.loop"]) strings["core.loop"] = AR_STRINGS["core.loop"];
+  // kit.ui: story overlay + simulation badge + team labels
+  strings["kit.ui"] = AR_STRINGS["kit.ui"];
 
   // Slots: Tier 0 wires every declared slot to its default (noop) and
   // reports any requested extras as dropped, explicitly.
@@ -74,10 +79,23 @@ export function compose(rawSpec) {
     }
   }
 
+  // Teams + story: data the runtime shows (team bar, story overlay) and the
+  // modules use (kit colors, side names in simulation mode).
+  const homeTeam = teamById(spec.homeTeamId);
+  const awayTeam = teamById(spec.awayTeamId);
+  const teams = {
+    home: { ...homeTeam, name: spec.homeName || homeTeam.name },
+    away: { ...awayTeam },
+  };
+  const story = spec.story ? storyFor(spec.genre, spec.story) : null;
+  const template = templateFor(spec.genre, spec.template);
+
   const config = {
     spec, params, strings, theme, order, slots,
     accent: spec.accent,
     title: spec.title,
+    teams, story,
+    control: spec.control,
     seed: seedForSpec(spec),
     canvas: CANVAS_BY_KIND[theme.kind] || CANVAS_BY_KIND.pitch,
   };
@@ -92,11 +110,22 @@ export function compose(rawSpec) {
     `<script>window.__kitBoot();</script>`,
   ].join("\n");
 
+  const chip = (t) => `<span class="chip" style="background:${escapeHtml(t.colors[0])}"></span>`;
+  const teambar = [
+    '<div id="teambar">',
+    `<span class="team home">${chip(teams.home)}<b>${escapeHtml(teams.home.name)}</b></span>`,
+    '<span class="vs">×</span>',
+    `<span class="team away">${chip(teams.away)}<b>${escapeHtml(teams.away.name)}</b></span>`,
+    spec.control === "auto" ? `<span class="sim">${escapeHtml(AR_STRINGS["kit.ui"].simulation)}</span>` : "",
+    "</div>",
+  ].join("");
+
   const html = shell({
     title: spec.title,
     accent: spec.accent,
     canvasW: config.canvas.w,
     canvasH: config.canvas.h,
+    teambar,
     bodyScripts,
   });
 
@@ -104,6 +133,16 @@ export function compose(rawSpec) {
   const report = {
     tier: 0,
     kit: KIT_VERSION,
+    choices: {
+      genre: spec.genre,
+      template: { id: template.id, title: template.title, style: template.style },
+      mode: spec.mode,
+      control: spec.control,
+      difficulty: spec.difficulty,
+      story: story ? { id: story.id, title: story.title } : null,
+      teams: { home: teams.home.name, away: teams.away.name },
+      theme: spec.theme,
+    },
     spec,
     modules: order.map((id) => ({ id, version: reg.get(id).manifest.version })),
     params,

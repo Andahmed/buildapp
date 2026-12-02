@@ -1,11 +1,13 @@
 /**
- * Parameter resolution: manifest defaults <- difficulty preset <- spec.params.
+ * Parameter resolution: manifest defaults <- template preset <- difficulty
+ * preset <- spec.params.
  * Spec params are validated against the manifest (type + range); an unknown
  * param or an out-of-range value is an Arabic SpecError, never a silent clamp.
  */
 import { presetFor } from "./difficulty.js";
 import { SpecError } from "./spec.js";
 import { registry } from "./registry.js";
+import { templateFor } from "./data/templates.js";
 
 function checkValue(id, key, rule, value) {
   const label = `${id}.${key}`;
@@ -43,11 +45,14 @@ function checkValue(id, key, rule, value) {
 export function resolveParams(spec, order) {
   const reg = registry();
   const preset = presetFor(spec.genre, spec.difficulty);
+  const template = templateFor(spec.genre, spec.template);
+  const templateParams = (template && template.params) || {};
   const result = {};
   for (const id of order) {
     const rules = (reg.get(id).manifest.params) || {};
     const values = {};
     for (const [key, rule] of Object.entries(rules)) values[key] = rule.default;
+    Object.assign(values, templateParams[id] || {});
     Object.assign(values, preset[id] || {});
     for (const [key, value] of Object.entries((spec.params || {})[id] || {})) {
       if (!rules[key]) throw new SpecError(`المعامل ${id}.${key} مش موجود في الموديول.`, `${id}.${key}`);
