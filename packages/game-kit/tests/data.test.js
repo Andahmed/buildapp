@@ -78,10 +78,10 @@ test("spec: template defaults and narrows modes", () => {
 });
 
 test("spec: template preset reaches the composed params, spec.params wins", () => {
-  const s = validateSpec({ ...base, mode: "solo", template: "keeper_marathon", story: "none" });
+  const s = validateSpec({ ...base, mode: "solo", template: "keeper_marathon" });
   const { report } = compose(s);
   assert.equal(report.params["football.penalty"].rounds, 10);
-  const s2 = validateSpec({ ...base, mode: "solo", template: "keeper_marathon", story: "none", params: { "football.penalty": { rounds: 7 } } });
+  const s2 = validateSpec({ ...base, mode: "solo", template: "keeper_marathon", params: { "football.penalty": { rounds: 7 } } });
   assert.equal(compose(s2).report.params["football.penalty"].rounds, 7);
 });
 
@@ -109,9 +109,10 @@ test("stories: 3 seeded per genre with Arabic copy", () => {
   }
 });
 
-test("spec: story default, none, and mismatch", () => {
+test("spec: story is required, defaults when omitted, rejects mismatches", () => {
   assert.equal(validateSpec(base).story, STORIES.football.default);
-  assert.equal(validateSpec({ ...base, story: "none" }).story, null);
+  assert.throws(() => validateSpec({ ...base, story: "none" }), SpecError); // كل لعبة ليها قصة
+  assert.throws(() => validateSpec({ ...base, story: null }), SpecError);
   assert.throws(() => validateSpec({ ...base, story: "midnight_streets" }), SpecError); // racing story
 });
 
@@ -138,24 +139,24 @@ test("spec: free-text team name is kept, capped, filtered", () => {
 // ---- composer integration ----
 
 test("compose: team bar carries team names, custom name overrides", () => {
-  const { html } = compose(validateSpec({ ...base, story: "none" }));
+  const { html } = compose(validateSpec({ ...base }));
   assert.match(html, /id="teambar"/);
   assert.match(html, /Alahly/);
   assert.match(html, /Zamalek/);
-  const custom = compose(validateSpec({ ...base, story: "none", homeName: "فريق أحمد" }));
+  const custom = compose(validateSpec({ ...base, homeName: "فريق أحمد" }));
   assert.match(custom.html, /فريق أحمد/);
 });
 
 test("compose: simulation badge only in auto mode", () => {
-  const player = compose(validateSpec({ ...base, story: "none" }));
+  const player = compose(validateSpec({ ...base }));
   assert.equal(player.html.includes('class="sim"'), false);
-  const auto = compose(validateSpec({ ...base, story: "none", control: "auto" }));
+  const auto = compose(validateSpec({ ...base, control: "auto" }));
   assert.match(auto.html, /class="sim"/);
 });
 
 test("compose: user text is HTML-escaped everywhere it lands", () => {
   const evil = '"><script>alert(1)</script>';
-  const { html } = compose(validateSpec({ ...base, story: "none", title: evil, homeName: evil }));
+  const { html } = compose(validateSpec({ ...base, title: evil, homeName: evil }));
   assert.equal(html.includes(evil), false, "raw user text must never appear");
   assert.match(html, /&lt;script&gt;/);
 });

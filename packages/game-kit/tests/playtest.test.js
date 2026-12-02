@@ -13,9 +13,7 @@ import { footballDriver, footballWinDriver, racingDriver, racingIdleDriver } fro
 const CANVAS = { football: { w: 800, h: 450 }, racing: { w: 450, h: 800 } };
 
 function makeSpec(genre, mode, theme, over = {}) {
-  // story: "none" - the story overlay gets its own test in auto.test.js; the
-  // matrix sweep should reach gameplay with a single start press.
-  return validateSpec({ kit: KIT_VERSION, genre, mode, difficulty: "normal", theme, title: "لعبة اختبار", story: "none", ...over });
+  return validateSpec({ kit: KIT_VERSION, genre, mode, difficulty: "normal", theme, title: "لعبة اختبار", ...over });
 }
 
 function bootGame(spec, { testRng } = {}) {
@@ -25,7 +23,8 @@ function bootGame(spec, { testRng } = {}) {
   if (testRng) vm.runInContext(`window.__KIT_TEST_RNG = ${testRng};`, h.context);
   h.loadHtml(html);
   h.pump(3);
-  h.pressStart();
+  h.pressStart(); // story overlay -> start prompt
+  h.pressStart(); // start prompt -> playing
   assert.equal(h.kit().state.phase, "playing", "game should be playing after start");
   return { h, report };
 }

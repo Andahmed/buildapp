@@ -25,6 +25,11 @@ function makeSpec(over) {
   });
 }
 
+function startThroughStory(h) {
+  h.pressStart(); // story overlay -> start prompt
+  h.pressStart(); // start prompt -> playing
+}
+
 test("story overlay shows before the start prompt, once", () => {
   const { h } = boot(makeSpec({ story: "street_cup" }));
   const msg = () => h.elements["message"].textContent;
@@ -37,16 +42,16 @@ test("story overlay shows before the start prompt, once", () => {
   assert.equal(h.kit().state.phase, "playing");
 });
 
-test("no story: start prompt immediately", () => {
-  const { h } = boot(makeSpec({ story: "none" }));
-  assert.match(h.elements["message"].textContent, /اضغط ابدأ/);
-  h.pressStart();
+test("story omitted: the genre default story shows (story is required)", () => {
+  const { h } = boot(makeSpec({}));
+  assert.match(h.elements["message"].textContent, /كأس الحارة/, "default story overlay first");
+  startThroughStory(h);
   assert.equal(h.kit().state.phase, "playing");
 });
 
 test("football auto (vs_cpu) plays itself to game-over", () => {
-  const { h } = boot(makeSpec({ control: "auto", story: "none" }));
-  h.pressStart();
+  const { h } = boot(makeSpec({ control: "auto" }));
+  startThroughStory(h);
   assert.equal(h.kit().state.phase, "playing");
   let frames = 0;
   while (h.kit().state.phase !== "over" && frames < 12000) { h.pump(1); frames++; }
@@ -58,8 +63,8 @@ test("football auto (vs_cpu) plays itself to game-over", () => {
 });
 
 test("football auto (solo marathon template) plays itself to game-over", () => {
-  const { h } = boot(makeSpec({ control: "auto", story: "none", mode: "solo", template: "keeper_marathon" }));
-  h.pressStart();
+  const { h } = boot(makeSpec({ control: "auto", mode: "solo", template: "keeper_marathon" }));
+  startThroughStory(h);
   let frames = 0;
   while (h.kit().state.phase !== "over" && frames < 12000) { h.pump(1); frames++; }
   assert.equal(h.kit().state.phase, "over");
@@ -68,10 +73,10 @@ test("football auto (solo marathon template) plays itself to game-over", () => {
 
 test("racing auto (solo) drives itself to game-over", () => {
   const { h } = boot(makeSpec({
-    genre: "racing", mode: "solo", theme: "city_day", control: "auto", story: "none",
+    genre: "racing", mode: "solo", theme: "city_day", control: "auto",
     params: { "racing.lane-runner": { raceDistance: 400 } },
   }));
-  h.pressStart();
+  startThroughStory(h);
   let frames = 0;
   while (h.kit().state.phase !== "over" && frames < 20000) { h.pump(1); frames++; }
   const st = h.kit().state;
@@ -82,10 +87,10 @@ test("racing auto (solo) drives itself to game-over", () => {
 
 test("racing auto (vs_cpu) drives itself to game-over", () => {
   const { h } = boot(makeSpec({
-    genre: "racing", mode: "vs_cpu", theme: "desert", control: "auto", story: "none",
+    genre: "racing", mode: "vs_cpu", theme: "desert", control: "auto",
     params: { "racing.lane-runner": { raceDistance: 500 } },
   }));
-  h.pressStart();
+  startThroughStory(h);
   let frames = 0;
   while (h.kit().state.phase !== "over" && frames < 20000) { h.pump(1); frames++; }
   assert.equal(h.kit().state.phase, "over");

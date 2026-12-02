@@ -107,6 +107,7 @@
     // A picked story is shown once, before the start prompt.
     if (current.config.story && !current.__storyAcked && current.state.phase === "ready") {
       current.__storyAcked = true;
+      window.__KIT_STORY_ACKED = true; // the story shows once per page load, never on restart
       current.showOverlay(
         current.config.title + "\n" + t(current.config, "core.loop", "tap_to_start"),
         t(current.config, "core.loop", "start"));
@@ -170,6 +171,7 @@
       state: state, bus: bus, rng: rng, services: services, instances: instances,
       config: config, dom: dom, hideOverlay: hideOverlay, showOverlay: showOverlay,
     };
+    if (window.__KIT_STORY_ACKED) kit.__storyAcked = true;
     window.__KIT = kit;
     current = kit;
 
