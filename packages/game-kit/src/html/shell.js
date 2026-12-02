@@ -33,9 +33,14 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;color:#fff}
 #message{white-space:pre-line;font-size:20px;font-weight:700;line-height:2;margin:0 0 18px}
 #start{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent,#C8102E);color:#fff;font-size:19px;font-weight:900}
 #titlebar{padding:10px 14px 0;text-align:center;font-size:13px;color:#ffffff80;font-weight:400}
+#teambar{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 12px 0;font-size:15px;direction:ltr}
+#teambar .team{display:flex;align-items:center;gap:6px;font-weight:900}
+#teambar .chip{width:14px;height:14px;border-radius:4px;border:1px solid #ffffff55;display:inline-block}
+#teambar .vs{color:#ffffff80;font-weight:400}
+#teambar .sim{margin-inline-start:8px;padding:2px 8px;border-radius:8px;background:var(--accent,#C8102E);font-size:11px;font-weight:900}
 `;
 
-export function shell({ title, accent, canvasW, canvasH, bodyScripts }) {
+export function shell({ title, accent, canvasW, canvasH, teambar = "", bodyScripts }) {
   const css = CSS.replace("__FONT__", FONT_B64);
   return [
     "<!doctype html>",
@@ -49,6 +54,7 @@ export function shell({ title, accent, canvasW, canvasH, bodyScripts }) {
     "</head>",
     "<body>",
     `<div id="titlebar">${escapeHtml(title)}</div>`,
+    teambar,
     '<div id="hud">',
     '<div class="hud-box" id="hud-score-box"><span id="hud-score">0</span><small>النقاط</small></div>',
     '<div class="hud-box" id="hud-lives-box"><span id="hud-lives"></span><small>المحاولات</small></div>',
