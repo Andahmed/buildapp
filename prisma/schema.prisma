@@ -40,6 +40,8 @@ model Message {
   role       String // ceo | employee
   senderName String?
   content    String
+  provider   String  @default("") // المحرك اللي رد بالرسالة (للعرض في الواجهة)
+  model      String  @default("") // الموديل اللي رد بالرسالة (للعرض في الواجهة)
   attachments String  @default("[]") // JSON array of attachment ids
   createdAt  DateTime  @default(now())
 }
@@ -51,8 +53,8 @@ model Task {
   title      String
   status     String    @default("in_progress") // in_progress | awaiting_approval | approved | rejected
   result     String?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Meeting {
@@ -96,7 +98,7 @@ model AgentRun {
   employee    Employee @relation(fields: [employeeId], references: [id])
   mission     String
   status      String   @default("queued") // queued | planning | running | done | failed
-  provider    String   @default("zai") // zai | openai | openrouter | groq | deepseek | gemini | anthropic | custom
+  provider    String   @default("zai") // zai | openai | openrouter | groq | xai | deepseek | gemini | anthropic | custom
   model       String   @default("")
   plan        String   @default("[]") // JSON [{title}]
   currentStep Int      @default(0)
@@ -144,7 +146,7 @@ model WorkspaceFile {
 // مفاتيح مزودين الذكاء الاصطناعي — BYOK (متخزنة مشفرة AES-256-GCM)
 model ProviderKey {
   id        String   @id @default(cuid())
-  provider  String // openai | openrouter | groq | cerebras | sambanova | cloudflare | huggingface | deepseek | gemini | anthropic | mistral | siliconflow | moonshot | zhipu | custom
+  provider  String // ollama | openai | openrouter | groq | xai | cerebras | sambanova | cloudflare | huggingface | deepseek | gemini | anthropic | mistral | siliconflow | moonshot | zhipu | custom
   label     String   @default("")
   apiKey    String // مشفرة — مبتتخزنش نص صريح أبداً
   baseUrl   String   @default("")
@@ -180,4 +182,78 @@ model FileChunk {
 model AppMeta {
   key   String @id
   value String
+}
+
+ 
+// ===== استوديو الألعاب =====
+model GameProject {
+  id        String        @id @default(cuid())
+  title     String
+  prompt    String
+  html      String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  versions  GameVersion[]
+}
+
+model GameVersion {
+  id        String      @id @default(cuid())
+  projectId String
+  project   GameProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version   Int
+  prompt    String
+  html      String
+  createdAt DateTime    @default(now())
+
+  @@unique([projectId, version])
+  @@index([projectId])
+}
+
+// ===== مكتبة تركيب الألعاب (Tier 0) — خلف GAME_KIT=1 =====
+// كل لعبة متخزنة بنسخة مكتبة مثبتة (KitVersion) عشان إعادة البناء تفضل حتمية.
+model KitVersion {
+  id        String   @id @default(cuid())
+  version   String   @unique // مثال: "0.1.0"
+  createdAt DateTime @default(now())
+  builds    KitBuild[]
+}
+
+model KitSpec {
+  id        String    @id @default(cuid())
+  specJson  String // الـ GameSpec الكامل (JSON)
+  specHash  String // sha256 — نفس الـ spec = نفس اللعبة
+  createdAt DateTime  @default(now())
+  builds    KitBuild[]
+
+  @@index([specHash])
+}
+
+model KitBuild {
+  id           String         @id @default(cuid())
+  specId       String
+  spec         KitSpec        @relation(fields: [specId], references: [id], onDelete: Cascade)
+  kitVersionId String
+  kitVersion   KitVersion     @relation(fields: [kitVersionId], references: [id])
+  status       String         @default("running") // running | done | failed
+  artifactHtml String         @default("")
+  reportJson   String         @default("")
+  error        String         @default("")
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  events       KitBuildEvent[]
+
+  @@index([specId])
+}
+
+model KitBuildEvent {
+  id        String   @id @default(cuid())
+  buildId   String
+  build     KitBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  seq       Int
+  stage     String // compose | verify | done | failed
+  phrase    String // جملة بشرية لشاشة "بنبني" مثال: "بنجهّز الملعب…"
+  createdAt DateTime @default(now())
+
+  @@unique([buildId, seq])
+  @@index([buildId])
 }

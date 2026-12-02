@@ -1,0 +1,18 @@
+{
+  "kit": "0.1.0",
+  "tier": 0,
+  "genres": {
+    "football": {
+      "modes": ["solo", "vs_cpu", "local_2p"],
+      "themes": ["day_stadium", "night_stadium", "street", "desert"]
+    },
+    "racing": {
+      "modes": ["solo", "vs_cpu", "local_2p"],
+      "themes": ["city_day", "city_night", "desert", "coastal"]
+    }
+  },
+  "difficulties": ["easy", "normal", "hard"],
+  "accents": ["#C8102E", "#F5A623", "#1E90FF", "#2ECC71", "#9B59B6"],
+  "budgets": { "bundle_kb": 400, "fps_floor": 30 },
+  "fonts": ["Cairo (arabic subset, embedded woff2)"]
+}

@@ -13,6 +13,7 @@
 | OpenManus (FoundationAgents/OpenManus) | MIT | دورة الوكيل: خطة → تنفيذ بأدوات → مراجعة ذاتية → تصحيح |
 | OpenAI Evals / Reflexion | MIT | سيناريوهات تقييم ثابتة + حكم LLM (scripts/evals.ts) |
 | CrewAI | MIT | بنية الأدوار: لكل موظف role/goal/personality في الـ system prompt |
+| addyosmani/agent-skills | MIT | مهارات هندسية ملخّصة في برومبتات المطورين (src/lib/employees.ts — ثوابت DEV_SKILLS وOWASP_SKILLS): التصحيح المنهجي (إعادة إنتاج ← عزل ← فرضية ← إصلاح ← اختبار مانع للتكرار) من skills/debugging-and-error-recovery، وTDD (اختبار فاشل ← أقل كود ناجح ← تنظيف) من skills/test-driven-development، وقائمة فحص الأمان (حقن/صلاحيات/أسرار/رفع ملفات) من skills/security-and-hardening — ملخّصة بأفكارنا بالعربي ومفيش سطر منسوخ حرفياً |
 
 ## ممنوع النسخ منه (رخص مقيدة)
 
@@ -34,3 +35,11 @@
 | المكتبة | الرخصة | استخدامها عندنا |
 |---|---|---|
 | Capacitor (@capacitor/core, @capacitor/cli, @capacitor/android) | MIT | غلاف APK أصلي (WebView) حوالين نسخة الـ PWA المنشورة على HTTPS — الإعداد في capacitor.config.ts والبناء السحابي في .github/workflows/apk.yml |
+
+
+## Reviewed references added in the integration branch (no source copied)
+
+- Scrapling (D4Vinci/Scrapling): optional isolated worker; BSD-3-Clause.
+- Public APIs (public-apis/public-apis): catalog source; MIT; each API provider has separate terms.
+- Awesome LLM Apps (Shubhamsaboo/awesome-llm-apps): reviewed as reference material only; no source code or bundled example was copied.
+- MCP Streamable HTTP client: a small first-party protocol adapter; no MCP SDK source was copied.

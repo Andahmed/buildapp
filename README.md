@@ -123,3 +123,20 @@ bun install && bunx prisma db push && cp .env.example .env && bun run dev
 - المحرك المجاني (Pollinations) بيرد **مرة كل 45 ثانية** لكل IP — عشان سرعة حقيقية ضيف مفتاح Groq أو Cerebras (مجانيين) من تبويب المفاتيح.
 - مفتاح Gemini الطبقة المجانية = 20 طلب/يوم.
 - عزل Python على مستوى wrapper + حدود موارد — لو عايز عزل namespaces كامل شغّل على جهاز Linux بصلاحيات وتغلف التنفيذ في `unshare -n`.
+
+
+## تكاملات إضافية (فرع التكاملات)
+
+- كتالوج Public APIs قابل للبحث: `/catalog/public-apis` — مصدره public-apis/public-apis مع توضيح أن شروط كل API مستقلة.
+- Ollama: أضفه من تبويب المفاتيح؛ المفتاح اختياري للمضيف المحلي، ويجب أن يكون عنوان الخدمة متاحاً من خادم BuildApp.
+- MCP Streamable HTTP: يتطلب `MCP_SERVER_URL` و`MCP_SERVER_TOKEN` على الخادم؛ endpoints داخلية تحت `/api/mcp`. الوكلاء يكتشفون الأدوات، لكن استدعاءها مقفول افتراضياً ولا يُفتح إلا عبر `MCP_AGENT_ALLOWED_TOOLS` بعد مراجعة كل أداة.
+- Scrapling HTTP worker: خدمة Python مستقلة داخل `services/scrapling`؛ اربطها بعد نشرها عبر `SCRAPLING_SERVICE_URL` و`SCRAPLING_SERVICE_TOKEN`.
+- Scrapling MCP server: صورة مستقلة داخل `services/scrapling-mcp` توفر أدوات المتصفح والجلسات عبر MCP؛ اربطها بـ `MCP_SERVER_URL` و`MCP_SERVER_TOKEN`، واستخدم `MCP_ALLOW_PRIVATE_NETWORK=true` فقط مع اسم Railway الداخلي الموثوق.
+- تقرير قرارات الدمج والحدود: `docs/INTEGRATION-REVIEW-2026-11-29.md`.
+
+
+## Game Studio: first Prompt-to-Game slice
+
+The Games Studio creates standalone HTML5 games from an Arabic prompt, saves each result as a versioned game project, previews it in a sandboxed iframe, and exports a self-contained HTML file. Generation tries the configured AI provider chain first. If every provider fails or returns invalid HTML, BuildApp saves a clearly disclosed built-in playable arcade starter instead of failing the creation flow. The starter adapts its title, mission copy, and color theme to the prompt and works without external network access.
+
+Generated HTML is previewed with scripts enabled but without same-origin privileges; a restrictive in-document CSP blocks network connections and external resources. This is a first playable 2D web-game slice, not native APK export or a full visual game editor.

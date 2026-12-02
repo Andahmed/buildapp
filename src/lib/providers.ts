@@ -41,8 +41,11 @@ export interface ProviderChoice {
 // وبعده أضف مفتاح بنوع custom و baseUrl=http://<host>:3001/v1
 export const PROVIDER_PRESETS: Record<string, { label: string; baseUrl: string; model: string; docs: string }> = {
   openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", docs: "platform.openai.com" },
+  // Ollama OpenAI-compatible endpoint; localhost means the server container itself.
+  ollama: { label: "Ollama (محلي أو على سيرفر خاص)", baseUrl: "http://localhost:11434/v1", model: "qwen2.5-coder:7b", docs: "ollama.com" },
   openrouter: { label: "OpenRouter (بي وصل لموديلات كتير وفيه مجانية :free)", baseUrl: "https://openrouter.ai/api/v1", model: "openrouter/auto", docs: "openrouter.ai" },
   groq: { label: "Groq (سريع ومجاني)", baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile", docs: "console.groq.com" },
+  xai: { label: "Grok xAI (رصيد مجاني شهري — console.x.ai)", baseUrl: "https://api.x.ai/v1", model: "grok-4-fast-non-reasoning", docs: "console.x.ai" },
   cerebras: { label: "Cerebras (أسرع استدلال مجاني)", baseUrl: "https://api.cerebras.ai/v1", model: "llama-3.3-70b", docs: "cloud.cerebras.ai" },
   sambanova: { label: "SambaNova (طبقة مجانية)", baseUrl: "https://api.sambanova.ai/v1", model: "Meta-Llama-3.3-70B-Instruct", docs: "cloud.sambanova.ai" },
   cloudflare: { label: "Cloudflare Workers AI (مجاني بحدود)", baseUrl: "https://api.cloudflare.com/client/v4", model: "@cf/meta/llama-3.1-8b-instruct", docs: "developers.cloudflare.com/workers-ai" },
@@ -157,6 +160,9 @@ export async function pickProvider(preferred?: string): Promise<ProviderChoice |
 
 // ============ المحركات المجانية المباشرة ============
 
+const POLLINATIONS_TEXT_ENDPOINT = "https://text.pollinations.ai/openai";
+const POLLINATIONS_ANONYMOUS_MODEL = "openai-fast";
+
 // ---- بوابة حد المعدل المحلية لـ Pollinations (فكرة LiteLLM: تبريد قبل الضرب مش بعده) ----
 // Pollinations المجاني: ~1 رد كل 45 ثانية لكل IP — اتقاست فعلياً (402 FREE_LIMIT بعد طلبين متتاليين).
 // بدل ما نحرق طلب حقيقي + مهلة 45 ثانية ونكشف 402، بنسجل وقت آخر استعمال (نجاح أو رفض)،
@@ -164,15 +170,12 @@ export async function pickProvider(preferred?: string): Promise<ProviderChoice |
 const POLLINATIONS_IP_WINDOW_MS = 46_000;
 let pollinationsLastUseMs = 0;
 
-function pollinationsGateEnter(): void {
-  if (pollinationsLastUseMs > 0 && Date.now() - pollinationsLastUseMs < POLLINATIONS_IP_WINDOW_MS) {
-    const waitSec = Math.max(1, Math.ceil((POLLINATIONS_IP_WINDOW_MS - (Date.now() - pollinationsLastUseMs)) / 1000));
-    const err = new Error(
-      `pollinations: حد المعدل المحلي للـ IP — فاضل ${waitSec}ث، بننتقل للمحرك اللي بعده فوراً بدون طلب حقيقي`
-    ) as Error & { status?: number; skipRetry?: boolean };
-    err.status = 429;
-    err.skipRetry = true; // مش هنعيد المحاولة على نفس المحرك — الطاقة للمحرك اللي بعده
-    throw err;
+async function pollinationsGateEnter(): Promise<void> {
+  const elapsed = Date.now() - pollinationsLastUseMs;
+  const waitMs = pollinationsLastUseMs > 0 ? Math.max(0, POLLINATIONS_IP_WINDOW_MS - elapsed) : 0;
+  if (waitMs > 0) {
+    console.log(`[pollinations] local per-IP cooldown: waiting ${Math.ceil(waitMs / 1000)}s before the next pipeline stage`);
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
   }
 }
 
@@ -195,6 +198,7 @@ const ENGINE_INPUT_WINDOWS: Record<string, number> = {
   zai: 24_000,
   gemini: 80_000,
   anthropic: 32_000,
+  xai: 96_000, // grok-4-fast نافذته الرسمية أكبر بكتير — دي تقدير محافظ للفحص المسبق
 };
 const DEFAULT_INPUT_WINDOW = 16_000;
 
@@ -220,12 +224,12 @@ export function estimateTokensForTest(messages: LLMMessage[]): number {
 }
 
 async function callPollinationsText(messages: LLMMessage[], maxTokens?: number): Promise<string> {
-  pollinationsGateEnter();
-  const res = await fetch("https://text.pollinations.ai/openai", {
+  await pollinationsGateEnter();
+  const res = await fetch(POLLINATIONS_TEXT_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "openai-fast",
+      model: POLLINATIONS_ANONYMOUS_MODEL,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
       max_tokens: maxTokens ?? 2048,
     }),
@@ -241,6 +245,10 @@ async function callPollinationsText(messages: LLMMessage[], maxTokens?: number):
   }
   const json = await res.json();
   const text = json?.choices?.[0]?.message?.content ?? "";
+  const choice = json?.choices?.[0] ?? {};
+  console.log(
+    `[pollinations-response] model=${json?.model ?? POLLINATIONS_ANONYMOUS_MODEL} finish_reason=${choice.finish_reason ?? "unknown"} chars=${text.length} usage=${JSON.stringify(json?.usage ?? null)}`
+  );
   if (!text.trim()) throw new Error("pollinations رد فاضي");
   return text;
 }
@@ -318,6 +326,12 @@ async function callGeminiInteractions(
   return text;
 }
 
+function openAIHeaders(apiKey: string): Record<string, string> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  return headers;
+}
+
 async function callLLMWithChoice(
   messages: LLMMessage[],
   choice: ProviderChoice,
@@ -352,21 +366,18 @@ async function callLLMWithChoice(
     return text;
   }
 
-  // OpenAI-Compatible: openai / openrouter / groq / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
+  // OpenAI-Compatible: openai / ollama / openrouter / groq / xai / cerebras / sambanova / cloudflare / huggingface / deepseek / mistral / siliconflow / moonshot / zhipu / custom
   if (!choice.baseUrl) throw new Error("المزود المخصص محتاج Base URL");
   const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${choice.apiKey}`,
-    },
+    headers: openAIHeaders(choice.apiKey),
     body: JSON.stringify({
       model: choice.model,
       messages,
       max_tokens: opts?.maxTokens ?? 4096,
       temperature: opts?.temperature ?? 0.7,
     }),
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) throw new Error(`${choice.provider} error ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = await res.json();
@@ -508,9 +519,9 @@ function buildAttempts(
         stream: () =>
           openaiStream(
             `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
-            { "Content-Type": "application/json", Authorization: `Bearer ${choice.apiKey}` },
+            openAIHeaders(choice.apiKey),
             { model: choice.model, messages, max_tokens: opts?.maxTokens ?? 4096, temperature: opts?.temperature ?? 0.7 },
-            45000
+            120000
           ),
       });
     }
@@ -518,10 +529,85 @@ function buildAttempts(
   return attempts;
 }
 
-function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }): Attempt[] {
+
+// ===== سلسلة محركات مجانية بدون مفتاح — مش مربوطة بمزوّد واحد =====
+// كل محرك له تبريد (cooldown) لما يرد 429/402/5xx، والترتيب بيدور. ممكن تضيف/تغير القايمة بـ FREE_KEYLESS_ENDPOINTS (JSON).
+interface KeylessEndpoint { name: string; url: string; model: string; auth?: string; }
+const DEFAULT_KEYLESS_ENDPOINTS: KeylessEndpoint[] = [
+  { name: "ovh-llama", url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "Meta-Llama-3_3-70B-Instruct" },
+  { name: "llm7", url: "https://api.llm7.io/v1/chat/completions", model: "default", auth: "Bearer unused" },
+  { name: "ovh-gptoss", url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "gpt-oss-120b" },
+];
+function keylessEndpoints(): KeylessEndpoint[] {
+  try {
+    const raw = process.env.FREE_KEYLESS_ENDPOINTS;
+    if (raw) {
+      const arr = JSON.parse(raw) as KeylessEndpoint[];
+      if (Array.isArray(arr) && arr.length) return arr.filter((e) => e?.url && e?.model && e?.name);
+    }
+  } catch {
+    // تجاهل — نرجع للافتراضي
+  }
+  return DEFAULT_KEYLESS_ENDPOINTS;
+}
+const keylessCooldownUntil = new Map<string, number>();
+let keylessRotation = 0;
+
+async function callKeylessEndpoint(ep: KeylessEndpoint, messages: LLMMessage[], maxTokens?: number, temperature?: number): Promise<string> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (ep.auth) headers.Authorization = ep.auth;
+  const res = await fetch(ep.url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model: ep.model,
+      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+      max_tokens: maxTokens ?? 2048,
+      temperature: temperature ?? 0.4,
+    }),
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    keylessCooldownUntil.set(ep.name, Date.now() + (res.status === 429 || res.status === 402 ? 45_000 : 20_000));
+    const err = new Error(`${ep.name} error ${res.status}: ${body.slice(0, 160)}`) as Error & { status?: number; skipRetry?: boolean };
+    err.status = res.status;
+    err.skipRetry = true; // ننتقل للمحرك اللي بعده فوراً
+    throw err;
+  }
+  const json = await res.json();
+  const text: string = json?.choices?.[0]?.message?.content ?? "";
+  if (!text.trim()) {
+    keylessCooldownUntil.set(ep.name, Date.now() + 20_000);
+    const err = new Error(`${ep.name} رد فاضي`) as Error & { skipRetry?: boolean };
+    err.skipRetry = true;
+    throw err;
+  }
+  return text;
+}
+
+function buildKeylessAttempts(messages: LLMMessage[], opts?: { maxTokens?: number; temperature?: number }): Attempt[] {
+  const eps = keylessEndpoints();
+  const inputTokens = estimateMessagesTokens(messages);
+  const now = Date.now();
+  const start = keylessRotation++ % Math.max(1, eps.length);
+  const rotated = [...eps.slice(start), ...eps.slice(0, start)];
+  const ready = rotated.filter((e) => (keylessCooldownUntil.get(e.name) ?? 0) <= now);
+  const cooling = rotated.filter((e) => !ready.includes(e));
+  if (inputTokens > 24_000) return [];
+  return [...ready, ...cooling].map((ep) => ({
+    name: ep.name,
+    model: ep.model,
+    keyId: null,
+    canStream: false,
+    run: () => callKeylessEndpoint(ep, messages, opts?.maxTokens, opts?.temperature),
+  }));
+}
+
+function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number; temperature?: number }): Attempt[] {
   const budget = opts?.maxTokens ?? 2048;
   const inputTokens = estimateMessagesTokens(messages);
-  const attempts: Attempt[] = [];
+  const attempts: Attempt[] = [...buildKeylessAttempts(messages, opts)];
   // Preflight لكل محرك مجاني — نفس فكرة بوابة حد المعدل: الرفض المحلي أرخص من الوقوف
   for (const { engine, win } of [
     { engine: "pollinations", win: ENGINE_INPUT_WINDOWS.pollinations },
@@ -533,29 +619,15 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number }
       );
     }
   }
+  // Pollinations anonymous first; Z.ai is only a configured fallback when its runtime config exists.
   if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.pollinations) {
     attempts.push({
       name: "pollinations",
-      model: "openai-fast",
+      model: POLLINATIONS_ANONYMOUS_MODEL,
       keyId: null,
-      canStream: true,
+      // Use non-streaming to capture finish_reason and detect output truncation.
+      canStream: false,
       run: () => callPollinationsText(messages, opts?.maxTokens),
-      stream: async function* () {
-        pollinationsGateEnter(); // لو حد المعدل المحلي شغال — رفض فوري بدون فتح طلب
-        let marked = false;
-        for await (const d of openaiStream(
-          "https://text.pollinations.ai/openai",
-          { "Content-Type": "application/json" },
-          { model: "openai-fast", messages: messages.map((m) => ({ role: m.role, content: m.content })), max_tokens: opts?.maxTokens ?? 2048 },
-          45000
-        )) {
-          if (!marked) {
-            marked = true;
-            pollinationsMarkConsumed(); // أول chunk = الطلب اتقبل ووصل — النافذة اتحرقت
-          }
-          yield d;
-        }
-      },
     });
   }
   if (inputTokens + budget <= ENGINE_INPUT_WINDOWS.zai) {
@@ -625,7 +697,8 @@ export async function* streamLLM(
   }
   const keyAttempts = buildAttempts(messages, ordered, opts);
   const freeAttempts = buildFreeAttempts(messages, opts);
-  const attempts = opts?.preferFree ? [...freeAttempts, ...keyAttempts] : [...keyAttempts, ...freeAttempts];
+  // مفاتيح المستخدم المضبوطة (مجانية أو لا) أنظف وأسرع من المحركات المجانية المحدودة بالمعدل — فالمفاتيح الأول دايماً، والمجاني احتياطي
+  const attempts = [...keyAttempts, ...freeAttempts];
 
   const errors: string[] = [];
   for (const attempt of attempts) {
@@ -675,18 +748,28 @@ export async function callLLM(
   messages: LLMMessage[],
   opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean }
 ): Promise<LLMResult> {
-  let text = "";
-  let provider = "unknown";
-  let model = "";
-  for await (const chunk of streamLLM(messages, opts)) {
-    if (chunk.meta) {
-      provider = chunk.meta.provider;
-      model = chunk.meta.model;
+  // لو كل المحركات المجانية اتحدت بحد المعدل، نستنى التبريد (٣٠ث) ونعيد لحد مرتين قبل ما نفشل
+  let lastErr: unknown;
+  for (let round = 0; round < 3; round++) {
+    let text = "";
+    let provider = "unknown";
+    let model = "";
+    try {
+      for await (const chunk of streamLLM(messages, opts)) {
+        if (chunk.meta) {
+          provider = chunk.meta.provider;
+          model = chunk.meta.model;
+        }
+        if (chunk.delta) text += chunk.delta;
+      }
+      if (!text.trim()) throw new Error(`كل المحركات فشلت — الرد النهائي فاضي`);
+      return { text, provider, model };
+    } catch (e) {
+      lastErr = e;
+      if (round < 2) await new Promise((r) => setTimeout(r, 30_000));
     }
-    if (chunk.delta) text += chunk.delta;
   }
-  if (!text.trim()) throw new Error(`كل المحركات فشلت — الرد النهائي فاضي`);
-  return { text, provider, model };
+  throw lastErr instanceof Error ? lastErr : new Error("كل المحركات فشلت");
 }
 
 /** الاسم المختصر للعقل اللي هيشتغل — للعرض في الواجهة */
@@ -794,7 +877,7 @@ export async function callVision(
       } else {
         const res = await fetch(`${choice.baseUrl.replace(/\/$/, "")}/chat/completions`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${choice.apiKey}` },
+          headers: openAIHeaders(choice.apiKey),
           body: JSON.stringify({
             model: choice.model,
             messages: [

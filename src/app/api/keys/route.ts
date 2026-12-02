@@ -11,7 +11,7 @@ export async function GET() {
   return NextResponse.json({
     keys: keys.map((k) => ({
       ...k,
-      apiKey: isEncrypted(k.apiKey) ? "مشفرة••••" : "نص صريح — هتتشفر تلقائياً",
+      apiKey: k.provider === "ollama" && !k.apiKey ? "بدون مفتاح" : isEncrypted(k.apiKey) ? "مشفرة••••" : "نص صريح — هتتشفر تلقائياً",
     })),
   });
 }
@@ -19,18 +19,19 @@ export async function GET() {
 // إضافة مفتاح جديد — بيتخزن مشفر فوراً
 export async function POST(req: NextRequest) {
   const { provider, apiKey, baseUrl, model, label, isDefault } = await req.json();
-  if (!provider || !apiKey?.trim()) {
+  const normalizedKey = typeof apiKey === "string" ? apiKey.trim() : "";
+  if (!provider || (!normalizedKey && provider !== "ollama")) {
     return NextResponse.json({ error: "provider and apiKey required" }, { status: 400 });
   }
   const count = await db.providerKey.count();
 
   // فحص المفتاح قبل الحفظ (بالنص الصريح — والتشفير بيحصل لحظة التخزين)
-  const test = await testProviderKey(provider, apiKey.trim(), baseUrl || "", model || "");
+  const test = await testProviderKey(provider, normalizedKey, baseUrl || "", model || "");
 
   const key = await db.providerKey.create({
     data: {
       provider,
-      apiKey: encryptSecret(apiKey.trim()),
+      apiKey: encryptSecret(normalizedKey),
       baseUrl: baseUrl?.trim() || "",
       model: model?.trim() || "",
       label: label?.trim() || "",
