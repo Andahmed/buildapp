@@ -7,9 +7,16 @@ registerKitModule("football.penalty", function create(ctx) {
   var BALL_HOME = { x: W / 2, y: H * 0.82 };
 
   var mode = ctx.spec.mode; // solo | vs_cpu | local_2p
+  var auto = ctx.control === "auto"; // simulation: both sides AI
   var rounds = ctx.params.rounds;
   var skill = ctx.params.keeperSkill;
   var winTarget = ctx.params.winTarget > 0 ? ctx.params.winTarget : Math.floor(rounds / 2) + 1;
+
+  function shooterIdxNow() { return mode === "local_2p" ? fb.shooter : fb.half === 1 ? 0 : 1; }
+  function sideName(idx) {
+    if (!ctx.teams) return ctx.t(idx === 0 ? "player1" : "player2");
+    return idx === 0 ? ctx.teams.home.name : ctx.teams.away.name;
+  }
 
   var fb = {
     phase: "aim",        // aim | power | keeper_pick | flight | result | done
@@ -21,6 +28,7 @@ registerKitModule("football.penalty", function create(ctx) {
     power: 0, powerDir: 1,
     keeperDive: 0, cpuAim: 0, cpuMiss: false,
     ball: null, flightT: 0, resultMsg: "", resultT: 0,
+    autoT: 0, autoRelease: 0.6,
   };
   ctx.state.data.football = fb;
 
@@ -141,6 +149,22 @@ registerKitModule("football.penalty", function create(ctx) {
       var tap = inp.takeTap();
 
       if (fb.phase === "keeper_pick") {
+        if (auto) {
+          fb.autoT += dt;
+          if (fb.autoT >= 0.55) {
+            fb.autoT = 0;
+            fb.keeperDive = ZONES[Math.floor(ctx.rng() * 3)];
+            fb.phase = "aim";
+            if (mode === "vs_cpu" && fb.half === 2) {
+              fb.cpuAim = ZONES[Math.floor(ctx.rng() * 3)];
+              fb.aim = fb.cpuAim;
+              fb.cpuMiss = ctx.rng() < (1 - skill) * 0.35;
+              fb.power = 0.4 + ctx.rng() * 0.55;
+              startFlight();
+            }
+          }
+          return;
+        }
         var kc = keeperControls();
         if (pressed(kc.left, mode === "local_2p" && fb.shooter === 1 ? prevKL : prevKL2)) fb.keeperDive = Math.max(-1, fb.keeperDive - 1);
         if (pressed(kc.right, mode === "local_2p" && fb.shooter === 1 ? prevKR : prevKR2)) fb.keeperDive = Math.min(1, fb.keeperDive + 1);
@@ -167,6 +191,16 @@ registerKitModule("football.penalty", function create(ctx) {
         fb.aimT += dt * 1.6;
         var pos = Math.sin(fb.aimT * Math.PI); // -1..1 oscillation
         fb.aim = pos < -0.33 ? -1 : pos > 0.33 ? 1 : 0;
+        if (auto) {
+          fb.autoT += dt;
+          if (fb.autoT >= 0.9) {
+            fb.autoT = 0;
+            fb.autoRelease = 0.45 + ctx.rng() * 0.5;
+            fb.power = 0; fb.powerDir = 1;
+            fb.phase = "power";
+          }
+          return;
+        }
         var zt = zoneFromTap(tap);
         if (zt !== null) { fb.aim = zt; fb.phase = "power"; return; }
         if (pressed(sc.action, prevAction)) { fb.phase = "power"; }
@@ -178,6 +212,11 @@ registerKitModule("football.penalty", function create(ctx) {
         fb.power += fb.powerDir * dt * 1.8;
         if (fb.power >= 1) { fb.power = 1; fb.powerDir = -1; }
         if (fb.power <= 0) { fb.power = 0; fb.powerDir = 1; }
+        if (auto) {
+          fb.autoT += dt;
+          if (fb.autoT >= fb.autoRelease) { fb.autoT = 0; startFlight(); }
+          return;
+        }
         if (pressed(sc.action, prevAction) || tap) { startFlight(); }
         prevAction = sc.action;
         return;
@@ -206,10 +245,14 @@ registerKitModule("football.penalty", function create(ctx) {
       for (var i = 1; i < 8; i++) {
         g.beginPath(); g.moveTo(GOAL.x + (GOAL.w * i) / 8, GOAL.y); g.lineTo(GOAL.x + (GOAL.w * i) / 8, GOAL.y + GOAL.h); g.stroke();
       }
-      // keeper
+      // keeper (wears the defending side's color when teams are picked)
+      var keeperIdx = 1 - shooterIdxNow();
+      var keeperColor = ctx.teams
+        ? (keeperIdx === 0 ? ctx.teams.home.colors[0] : ctx.teams.away.colors[0])
+        : "#f4d35e";
       var kx = fb.phase === "flight" || fb.phase === "result"
         ? ZONE_X(fb.keeperDive) : GOAL.x + GOAL.w / 2;
-      g.fillStyle = "#f4d35e";
+      g.fillStyle = keeperColor;
       g.fillRect(kx - 16, GOAL.y + GOAL.h - 44, 32, 44);
       g.beginPath(); g.arc(kx, GOAL.y + GOAL.h - 52, 11, 0, Math.PI * 2); g.fill();
       // aim arrow
@@ -246,12 +289,16 @@ registerKitModule("football.penalty", function create(ctx) {
       g.fillStyle = "#ffffff";
       var status = "";
       if (fb.phase === "result") status = fb.resultMsg;
+      else if (auto) {
+        if (fb.phase === "keeper_pick") status = sideName(1 - shooterIdxNow());
+        else status = sideName(shooterIdxNow());
+      }
       else if (fb.phase === "aim") status = ctx.t("aim");
       else if (fb.phase === "keeper_pick" && mode !== "local_2p") status = ctx.t("your_turn_keep");
       else if (mode !== "solo" && (fb.phase === "aim" || fb.phase === "power")) {
         status = mode === "vs_cpu"
           ? (fb.half === 1 ? ctx.t("your_turn_shoot") : ctx.t("your_turn_keep"))
-          : ctx.t(fb.shooter === 0 ? "player1" : "player2");
+          : sideName(fb.shooter);
       }
       if (status) g.fillText(status, W / 2, H - 64);
       // attempt counter
