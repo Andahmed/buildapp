@@ -94,11 +94,12 @@ export function validateSpec(spec) {
     throw new SpecError("القالب ده مفيهوش وضع المحاكاة.", "control");
   }
 
-  // Story: narrative framing picked from the genre's seeded set, or "none".
+  // Story is REQUIRED (كل لعبة ليها قصة). The UI's "اختارلي" resolves to a
+  // concrete story before the spec is sent; omitting the field falls back to
+  // the genre default so older clients still compose.
   if (out.story === undefined) out.story = (STORIES[out.genre] || {}).default ?? null;
-  else if (out.story === "none" || out.story === null) out.story = null;
-  if (out.story !== null && !storyFor(out.genre, out.story)) {
-    throw new SpecError("القصة دي مش متاحة للنوع ده.", "story");
+  if (out.story === null || out.story === "none" || !storyFor(out.genre, out.story)) {
+    throw new SpecError("اختار قصة للعبتك.", "story");
   }
 
   // Teams: two different fictional built-in teams.
