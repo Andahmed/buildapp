@@ -1,0 +1,15 @@
+{
+  "name": "@buildapp/game-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BuildApp composable game kit (Tier 0): deterministic module composition into a single offline Arabic HTML game. No model involvement.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build:sample": "node examples/build.mjs --spec examples/sample-spec.json --out dist/sample.html"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
