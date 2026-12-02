@@ -104,6 +104,14 @@
   function onStartClick() {
     if (!current) return;
     if (current.state.phase === "over") boot(); // fresh kit becomes current
+    // A picked story is shown once, before the start prompt.
+    if (current.config.story && !current.__storyAcked && current.state.phase === "ready") {
+      current.__storyAcked = true;
+      current.showOverlay(
+        current.config.title + "\n" + t(current.config, "core.loop", "tap_to_start"),
+        t(current.config, "core.loop", "start"));
+      return;
+    }
     current.hideOverlay();
     current.state.phase = "playing";
     current.bus.emit("start");
@@ -139,6 +147,8 @@
       return {
         id: id, spec: config.spec, params: (config.params && config.params[id]) || {},
         state: state, bus: bus, rng: rng, theme: config.theme, accent: config.accent,
+        teams: config.teams || null, story: config.story || null,
+        control: config.control || "player",
         dom: dom, slots: slots, services: services,
         // t("key") looks up own module; t("other.module:key") crosses modules.
         t: function (key, vars) {
@@ -190,7 +200,11 @@
     if (dom.hudLevelBox) dom.hudLevelBox.style.display = used.level ? "" : "none";
     if (dom.p2Controls) dom.p2Controls.style.display = config.spec.mode === "local_2p" ? "flex" : "none";
 
-    showOverlay(config.title + "\n" + t(config, "core.loop", "tap_to_start"), t(config, "core.loop", "start"));
+    if (config.story) {
+      showOverlay(config.story.title + "\n" + config.story.intro, t(config, "kit.ui", "begin_story"));
+    } else {
+      showOverlay(config.title + "\n" + t(config, "core.loop", "tap_to_start"), t(config, "core.loop", "start"));
+    }
     // Render initial HUD values (lives/timer/level) before the first play frame.
     for (var k0 = 0; k0 < instances.length; k0++) {
       if (instances[k0].update) instances[k0].update(0);
