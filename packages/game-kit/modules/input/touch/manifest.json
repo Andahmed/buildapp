@@ -1,0 +1,15 @@
+{
+  "id": "input.touch",
+  "version": "1.0.0",
+  "kind": "input",
+  "requires": [],
+  "conflicts": [],
+  "params": {
+    "keyboard": { "type": "bool", "default": true },
+    "tap_zones": { "type": "bool", "default": true }
+  },
+  "slots": {},
+  "ar_strings": [],
+  "tests": ["smoke"],
+  "size_kb": 3
+}

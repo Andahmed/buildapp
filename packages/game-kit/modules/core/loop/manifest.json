@@ -1,0 +1,14 @@
+{
+  "id": "core.loop",
+  "version": "1.0.0",
+  "kind": "core",
+  "requires": [],
+  "conflicts": [],
+  "params": {
+    "pause_on_hidden": { "type": "bool", "default": true }
+  },
+  "slots": {},
+  "ar_strings": ["tap_to_start", "start", "restart", "paused", "you_win", "you_lose", "draw"],
+  "tests": ["smoke"],
+  "size_kb": 2
+}

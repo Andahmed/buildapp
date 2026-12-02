@@ -1,0 +1,16 @@
+{
+  "id": "features.timer",
+  "version": "1.0.0",
+  "kind": "feature",
+  "requires": ["core.loop"],
+  "conflicts": [],
+  "params": {
+    "direction": { "type": "enum", "values": ["down", "up"], "default": "down" },
+    "seconds": { "type": "int", "min": 10, "max": 600, "default": 90 },
+    "on_timeout": { "type": "enum", "values": ["lose", "event"], "default": "event" }
+  },
+  "slots": {},
+  "ar_strings": ["time"],
+  "tests": ["smoke"],
+  "size_kb": 1
+}
