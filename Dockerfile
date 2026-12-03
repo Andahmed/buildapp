@@ -36,6 +36,8 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 # CLI + محركات Prisma عشان db push على الـ volume عند الإقلاع الأول
 COPY --from=builder /app/prisma ./prisma
+# مهارات الموظفين (ملفات SKILL.md بيقراها src/lib/skill-loader.ts وقت التشغيل)
+COPY --from=builder /app/employee-skills ./employee-skills
 EXPOSE 3000
 # عند كل إقلاع: نتأكد إن جداول القاعدة موجودة على الـ volume، ثم نشغّل السيرفر
 CMD ["sh", "-c", "bunx prisma db push --skip-generate && bun server.js"]

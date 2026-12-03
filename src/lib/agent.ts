@@ -14,6 +14,7 @@ import { searchChunks } from "@/lib/rag";
 import { buildEmployeeAgentContext } from "@/lib/agent-skills";
 import { courseLessonsFor } from "@/lib/courses";
 import { codeRetrievalContext } from "@/lib/code-retrieval";
+import { selectSkills } from "@/lib/skill-loader";
 import { listMcpTools, callMcpTool } from "@/lib/mcp-client";
 
 // ============ محرك الوكيل المفتوح — بأسلوب OpenManus ============
@@ -484,6 +485,8 @@ async function executeRun(runId: string, tmpDir: string) {
     ];
     const agentContext = buildEmployeeAgentContext(run.employee, employeeMemories, run.mission) + (await courseLessonsFor(run.mission).catch(() => "")) + codeRetrievalContext(run.mission);
     await addLog(runId, "info", `تم تحميل تخصص ${run.employee.name} ومهاراته و${employeeMemories.length} ذكريات سابقة`);
+    const loadedSkillNames = (() => { try { return selectSkills(run.employee, run.mission).map((s) => s.name); } catch { return []; } })();
+    if (loadedSkillNames.length) await addLog(runId, "info", `مهارات ملفات اتحمّلت: ${loadedSkillNames.join("، ")}`);
 
     // ===== المرحلة 1: التخطيط =====
     await setRun(runId, { status: "planning" });

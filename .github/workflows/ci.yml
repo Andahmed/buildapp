@@ -64,6 +64,9 @@ jobs:
       - name: Test prompt-to-game fallback
         run: bun test tests/prompt-game*.test.ts
 
+      - name: Test employee skill loader
+        run: bun test tests/skill-loader.test.ts
+
       - name: Validate Scrapling worker Python syntax
         run: python -m py_compile services/scrapling/main.py
 
