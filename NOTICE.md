@@ -14,6 +14,7 @@
 | OpenAI Evals / Reflexion | MIT | سيناريوهات تقييم ثابتة + حكم LLM (scripts/evals.ts) |
 | CrewAI | MIT | بنية الأدوار: لكل موظف role/goal/personality في الـ system prompt |
 | addyosmani/agent-skills | MIT | مهارات هندسية ملخّصة في برومبتات المطورين (src/lib/employees.ts — ثوابت DEV_SKILLS وOWASP_SKILLS): التصحيح المنهجي (إعادة إنتاج ← عزل ← فرضية ← إصلاح ← اختبار مانع للتكرار) من skills/debugging-and-error-recovery، وTDD (اختبار فاشل ← أقل كود ناجح ← تنظيف) من skills/test-driven-development، وقائمة فحص الأمان (حقن/صلاحيات/أسرار/رفع ملفات) من skills/security-and-hardening — ملخّصة بأفكارنا بالعربي ومفيش سطر منسوخ حرفياً |
+| Munder Difflin (HarnessMD/munder-difflin) | MIT | قاطع دائرة للوكلاء (لوب، عاصفة أخطاء، حد استهلاك) في src/lib/circuit-breaker.ts، وطابور "اسألني" قبل الأفعال الخطرة في src/lib/ask-gate*.ts — الفكرة بس، الكود مكتوب من الصفر ومفيش سطر منسوخ |
 
 ## ممنوع النسخ منه (رخص مقيدة)
 

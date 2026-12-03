@@ -15,6 +15,9 @@ import { buildEmployeeAgentContext } from "@/lib/agent-skills";
 import { courseLessonsFor } from "@/lib/courses";
 import { codeRetrievalContext } from "@/lib/code-retrieval";
 import { listMcpTools, callMcpTool } from "@/lib/mcp-client";
+import { CircuitBreaker, limitsFromEnv } from "@/lib/circuit-breaker";
+import { decideGate } from "@/lib/ask-gate-policy";
+import { askBeforeAction } from "@/lib/ask-gate";
 
 // ============ محرك الوكيل المفتوح — بأسلوب OpenManus ============
 // دورة حقيقية: خطة (Plan) → تنفيذ خطوة بخطوة بأدوات فعلية (Act) → ملاحظة النتيجة (Observe) → التسليم النهائي (Deliver)
@@ -581,6 +584,15 @@ async function executeRun(runId: string, tmpDir: string) {
     // ===== المرحلة 2: التنفيذ خطوة بخطوة =====
     const observations: string[] = [];
     let finalResult: string | null = null;
+    const breaker = new CircuitBreaker(limitsFromEnv());
+    // قاطع الدائرة: لو اتفعّل بنوقف المهمة بسبب واضح بدل ما نكمل نستهلك
+    const guardTrip = async () => {
+      const t = breaker.trip;
+      if (t) {
+        await addLog(runId, "error", `قاطع الدائرة اشتغل (${t.reason}): ${t.message}`);
+        throw new Error(`قاطع الدائرة: ${t.message}`);
+      }
+    };
 
     for (let i = 0; i < Math.min(titles.length, MAX_STEPS); i++) {
       const step = (await db.agentStep.findMany({ where: { runId }, orderBy: { index: "asc" } }))[i];
@@ -603,9 +615,14 @@ async function executeRun(runId: string, tmpDir: string) {
 
       let act: ActShape | null = null;
       try {
+        breaker.recordLlmCall();
+        await guardTrip();
         const actRes = await callLLM(actMessages, { temperature: 0.3, maxTokens: 8000, preferFree: true });
         act = parseActTolerant(actRes.text, run.mission);
       } catch (e) {
+        if (breaker.trip) throw e;
+        breaker.recordFailure();
+        await guardTrip();
         await addLog(runId, "error", `المحركات المجانية مردتش في الخطوة ${i + 1}: ${e instanceof Error ? e.message.slice(0, 120) : "خطأ"}`);
         await db.agentStep.update({ where: { id: step.id }, data: { status: "failed", output: "المحركات مشغولة (حد المعدل)" } });
         observations.push(`(الخطوة ${i + 1} فشلت: المحركات مشغولة)`);
@@ -615,6 +632,8 @@ async function executeRun(runId: string, tmpDir: string) {
       // إعادة محاولة تصحيحية لو الرد مش مفهوم أو الأداة مش من القايمة
       if (!isValidAct(act)) {
         await addLog(runId, "info", "الرد الأول مش مفهوم — بيحاول تاني بدقة أكتر...");
+        breaker.recordLlmCall();
+        await guardTrip();
 try {
                 const retryRes = await callLLM(
           [
@@ -634,6 +653,8 @@ try {
       if (!isValidAct(act)) {
         await db.agentStep.update({ where: { id: step.id }, data: { status: "failed", output: "رد غير مفهوم من المحرك" } });
         await addLog(runId, "error", "الخطوة فشلت — رد غير مفهوم، بننتقل للخطوة اللي بعدها");
+        breaker.recordFailure();
+        await guardTrip();
         observations.push(`(الخطوة ${i + 1} فشلت في التنفيذ)`);
         continue;
       }
@@ -684,17 +705,40 @@ try {
       }
 
       const tool = finalAct.tool as ToolName;
+      breaker.recordToolCall(tool, finalAct.args ?? {});
+      await guardTrip();
+      // بوابة "اسألني": الأفعال الخطرة بتستنى موافقة الرئيس قبل التنفيذ
+      const gate = decideGate(tool, finalAct.args ?? {}, { existingFileNames: files.map((f) => f.name) });
+      if (gate.needsApproval) {
+        await addLog(runId, "info", `الفعل ده محتاج إذنك (${gate.reason}) — واقف لحد ما توافق في الموافقات`);
+        const outcome = await askBeforeAction({
+          employeeId: run.employeeId,
+          runId,
+          summary: `${run.employee.name} عايز ينفذ ${tool}: ${gate.reason}`,
+          detail: JSON.stringify(finalAct.args ?? {}).slice(0, 1200),
+        });
+        if (outcome !== "approved") {
+          await addLog(runId, "info", outcome === "timeout" ? "انتهت مهلة الإذن — الفعل اتلغى" : "الرئيس رفض الفعل — اتلغى");
+          observations.push(`(الفعل ${tool} اتلغى: ${outcome === "timeout" ? "مفيش رد على طلب الإذن" : "الرئيس رفض"}. اختار طريقة تانية من غير ${gate.category === "deletion" ? "حذف" : "الفعل ده"}.)`);
+          await db.agentStep.update({ where: { id: step.id }, data: { status: "failed", output: "الفعل اتلغى — الإذن ما اتوافقش" } });
+          continue;
+        }
+        await addLog(runId, "info", "الرئيس وافق — بنكمل التنفيذ");
+      }
       await addLog(runId, "tool", `جاري التنفيذ بأداة ${tool}...`);
       try {
         const { output } = await runTool(tool, finalAct.args ?? {}, runId, tmpDir);
+        breaker.recordSuccess();
         observations.push(output);
         await db.agentStep.update({ where: { id: step.id }, data: { status: "done", output: output.slice(0, 1800) } });
         await addLog(runId, "result", output.slice(0, 900) || "(تم) ");
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
+        breaker.recordFailure();
         observations.push(`(أداة ${tool} فشلت: ${msg})`);
         await db.agentStep.update({ where: { id: step.id }, data: { status: "failed", output: msg.slice(0, 1500) } });
         await addLog(runId, "error", `أداة ${tool} فشلت: ${msg.slice(0, 300)}`);
+        await guardTrip();
       }
     }
 
