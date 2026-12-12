@@ -295,7 +295,7 @@ async function ensureDeliverableFile(
           'ممنوع التسليم دلوقتي. لازم تنفذ أداة write_file فعلياً بمحتوى الملف الكامل الحقيقي دلوقتي. رد JSON بس: {"action":"tool","tool":"write_file","args":{"name":"اسم الملف.الامتداد","content":"محتوى الملف كامل"}}',
       },
     ],
-    { temperature: 0.2, maxTokens: 3000, preferFree: true }
+    { temperature: 0.2, maxTokens: 3000, preferFree: true, codeTask: true }
   );
   const forced = extractJSON<{ action?: string; tool?: string; args?: Record<string, unknown> }>(forcedRes.text);
   if (forced?.action === "tool" && forced.tool === "write_file") {
@@ -321,7 +321,7 @@ async function ensureDeliverableFile(
         content: `المهمة: ${mission}\nاكتب محتوى ملف اسمه ${fileName} اعتماداً على نتائج الخطوات دي:\n${observations.map((o) => `- ${o.slice(0, 900)}`).join("\n")}`,
       },
     ],
-    { maxTokens: 3000, preferFree: true }
+    { maxTokens: 3000, preferFree: true, codeTask: true }
   );
   const content = contentRes.text.trim();
   if (!content) return false;
@@ -450,7 +450,7 @@ async function executeRun(runId: string, tmpDir: string) {
         files.map((f) => f.name)
       );
 
-      const actRes = await callLLM(actMessages, { temperature: 0.3, maxTokens: 3000, preferFree: true });
+      const actRes = await callLLM(actMessages, { temperature: 0.3, maxTokens: 3000, preferFree: true, codeTask: true });
       let act = extractJSON<{ action?: string; tool?: string; args?: Record<string, unknown> }>(actRes.text);
 
       // إعادة محاولة تصحيحية لو الرد مش مفهوم أو الأداة مش من القايمة
@@ -465,7 +465,7 @@ async function executeRun(runId: string, tmpDir: string) {
                 "ردك السابق مش مفهوم. لازم رد JSON واحد بس بالشكل ده: {\"action\":\"tool\",\"tool\":\"اسم أداة من القايمة\",\"args\":{...}} أو {\"action\":\"finish\",\"args\":{\"summary\":\"...\"}}. اسم الأداة لازم يكون حرفياً واحد من: web_search أو page_reader أو python أو write_file أو image_gen أو finish.",
             },
           ],
-          { temperature: 0.1, maxTokens: 3000, preferFree: true }
+          { temperature: 0.1, maxTokens: 3000, preferFree: true, codeTask: true }
         );
         act = extractJSON<{ action?: string; tool?: string; args?: Record<string, unknown> }>(retryRes.text);
       }
@@ -572,7 +572,7 @@ async function executeRun(runId: string, tmpDir: string) {
                   content: `المهمة: ${run.mission}\nالنواقص المطلوب سدها: ${review.missing}\nاللي اتعمل لحد دلوقتي:\n${observations.map((o) => `- ${o.slice(0, 600)}`).join("\n")}`,
                 },
               ],
-              { temperature: 0.3, maxTokens: 2500, preferFree: true }
+              { temperature: 0.3, maxTokens: 2500, preferFree: true, codeTask: true }
             );
             const fixAct = extractJSON<{ action?: string; tool?: string; args?: Record<string, unknown> }>(fixRes.text);
             if (isValidAct(fixAct) && fixAct?.action === "tool") {
