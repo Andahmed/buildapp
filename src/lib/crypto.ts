@@ -7,7 +7,12 @@ import path from "path";
 // بمفتاح تشفير منفصل موجود على السيرفر بس (متغير بيئة أو ملف db/.secret.key).
 
 const SECRET_ENV = process.env.APP_SECRET?.trim();
-const SECRET_FILE = path.join(process.cwd(), "db", ".secret.key");
+// نفس جذر DATA_DIR بتاع الملفات: على Railway لازم يكون على volume، وإلا المفتاح
+// بيتولد من جديد مع كل نشر وكل المفاتيح المخزّنة تبقى مش قابلة للفك.
+const SECRET_FILE = path.join(
+  process.env.DATA_DIR?.trim() || path.join(process.cwd(), "db"),
+  ".secret.key"
+);
 
 let cachedKey: Buffer | null = null;
 

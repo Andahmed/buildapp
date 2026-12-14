@@ -1,6 +1,13 @@
 import ZAI from "z-ai-web-dev-sdk";
 import { db } from "@/lib/db";
 import { decryptSecret } from "@/lib/crypto";
+import {
+  assertUsableCompletion,
+  assertUsableStream,
+  effectiveMaxTokens,
+  envNvidiaChoice,
+  modelsForProvider,
+} from "@/lib/model-guard";
 
 // ============ طبقة عقول الذكاء الاصطناعي (BYOK) — v2 ============
 // تحسينات الإصدار ده (كلها مقاسة):
@@ -63,6 +70,9 @@ export const PROVIDER_PRESETS: Record<string, { label: string; baseUrl: string; 
   siliconflow: { label: "SiliconFlow (صيني — فيه مجانية)", baseUrl: "https://api.siliconflow.cn/v1", model: "Qwen/Qwen2.5-7B-Instruct", docs: "cloud.siliconflow.cn" },
   moonshot: { label: "Moonshot Kimi (صيني)", baseUrl: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k", docs: "platform.moonshot.cn" },
   zhipu: { label: "Zhipu GLM (صيني — فيه مجاني)", baseUrl: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4-flash", docs: "open.bigmodel.cn" },
+  // NVIDIA build (build.nvidia.com): Nemotron مجاني بمفتاح — اتقاس ديسمبر 2026: 20 طلب متوازي عدوا كلهم،
+  // الأساسي سريع وبيكتب ملفات كاملة، والبديل أقوى وأبطأ. مفيش سقف يومي شوفناه في الاختبار.
+  nvidia: { label: "NVIDIA build (Nemotron — الأساسي سريع والبديل أقوى)", baseUrl: "https://integrate.api.nvidia.com/v1", model: "nvidia/nemotron-3.5-bolt-e4b", docs: "build.nvidia.com" },
   custom: { label: "مخصص (OpenAI-Compatible)", baseUrl: "", model: "", docs: "" },
 };
 
@@ -199,6 +209,7 @@ const ENGINE_INPUT_WINDOWS: Record<string, number> = {
   gemini: 80_000,
   anthropic: 32_000,
   xai: 96_000, // grok-4-fast نافذته الرسمية أكبر بكتير — دي تقدير محافظ للفحص المسبق
+  nvidia: 128_000, // Nemotron نافذته 1M توكن — 128k هامش آمن بدل ما نرفض طلبات كود كبيرة بالغلط
 };
 const DEFAULT_INPUT_WINDOW = 16_000;
 
@@ -335,7 +346,7 @@ function openAIHeaders(apiKey: string): Record<string, string> {
 async function callLLMWithChoice(
   messages: LLMMessage[],
   choice: ProviderChoice,
-  opts?: { maxTokens?: number; temperature?: number }
+  opts?: { maxTokens?: number; temperature?: number; codeTask?: boolean }
 ): Promise<string> {
   if (choice.provider === "gemini") {
     return callGeminiInteractions(messages, choice, opts);
@@ -351,7 +362,7 @@ async function callLLMWithChoice(
       },
       body: JSON.stringify({
         model: choice.model,
-        max_tokens: opts?.maxTokens ?? 4096,
+        max_tokens: effectiveMaxTokens(opts?.maxTokens, opts?.codeTask),
         system: messages.find((m) => m.role === "system")?.content ?? "",
         messages: messages
           .filter((m) => m.role !== "system")
@@ -374,16 +385,15 @@ async function callLLMWithChoice(
     body: JSON.stringify({
       model: choice.model,
       messages,
-      max_tokens: opts?.maxTokens ?? 4096,
+      max_tokens: effectiveMaxTokens(opts?.maxTokens, opts?.codeTask),
       temperature: opts?.temperature ?? 0.7,
     }),
     signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) throw new Error(`${choice.provider} error ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = await res.json();
-  const text = json?.choices?.[0]?.message?.content ?? "";
-  if (!text.trim()) throw new Error(`${choice.provider} رد فاضي`);
-  return text;
+  // 200 + جسم فاضي أو finish_reason = "length" = فشل بيتعاد، مش نجاح
+  return assertUsableCompletion(json, choice.provider);
 }
 
 // ============ Streaming — القلب الجديد ============
@@ -417,6 +427,7 @@ async function* openaiStream(
   const decoder = new TextDecoder();
   let buf = "";
   let emitted = false;
+  let finishReason: string | null = null;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -430,6 +441,8 @@ async function* openaiStream(
       if (payload === "[DONE]") continue;
       try {
         const json = JSON.parse(payload);
+        const fr = json?.choices?.[0]?.finish_reason;
+        if (typeof fr === "string" && fr) finishReason = fr;
         // OpenAI-compatible: choices[0].delta.content — Anthropic: delta.text (content_block_delta)
         const delta: string =
           json?.choices?.[0]?.delta?.content ??
@@ -445,7 +458,8 @@ async function* openaiStream(
       }
     }
   }
-  if (!emitted) throw new Error("الرد الفوري كان فاضي");
+  // فاضي أو متقطع عند حد التوكنات = فشل بيتعاد، مش رد سليم
+  assertUsableStream(emitted, finishReason, "stream");
 }
 
 /** تقسيم نص كامل إلى chunks متقاربة — للمحركات اللي مفيهاش streaming حقيقي */
@@ -470,10 +484,12 @@ interface Attempt {
 function buildAttempts(
   messages: LLMMessage[],
   choices: ProviderChoice[],
-  opts?: { maxTokens?: number; temperature?: number }
+  opts?: { maxTokens?: number; temperature?: number; codeTask?: boolean }
 ): Attempt[] {
   const attempts: Attempt[] = [];
-  const budget = opts?.maxTokens ?? 4096;
+  // طلبات الكود ليها أرضية 1500 توكن — أقل من كده الموديل بيخلص الميزانية قبل ما يكتب الملف
+  const budget = effectiveMaxTokens(opts?.maxTokens, opts?.codeTask);
+  const callOpts = { ...opts, maxTokens: budget };
   const inputTokens = estimateMessagesTokens(messages);
   for (const choice of choices) {
     // Preflight: طلب أكبر من نافذة المحرك = محسوم استباقياً — نتخطاه بدون طلب حقيقي (فكرة Habr/Bitrix24)
@@ -484,46 +500,50 @@ function buildAttempts(
       );
       continue;
     }
-    const base: Attempt = {
-      name: choice.provider,
-      model: choice.model,
-      keyId: choice.id,
-      canStream: false,
-      run: () => callLLMWithChoice(messages, choice, opts),
-    };
-    if (choice.provider === "gemini") {
-      attempts.push(base); // Interactions API — بنقسم الناتج chunks (نفس السرعة)
-    } else if (choice.provider === "anthropic") {
-      attempts.push({
-        ...base,
-        canStream: true,
-        stream: () =>
-          openaiStream(
-            `${choice.baseUrl.replace(/\/$/, "")}/v1/messages`,
-            { "Content-Type": "application/json", "x-api-key": choice.apiKey, "anthropic-version": "2023-06-01" },
-            {
-              model: choice.model,
-              max_tokens: opts?.maxTokens ?? 4096,
-              system: messages.find((m) => m.role === "system")?.content ?? "",
-              messages: messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content })),
-              stream: true,
-            },
-            45000
-          ),
-      });
-    } else {
-      // OpenAI-compatible — streaming حقيقي
-      attempts.push({
-        ...base,
-        canStream: true,
-        stream: () =>
-          openaiStream(
-            `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
-            openAIHeaders(choice.apiKey),
-            { model: choice.model, messages, max_tokens: opts?.maxTokens ?? 4096, temperature: opts?.temperature ?? 0.7 },
-            120000
-          ),
-      });
+    // NVIDIA: الأساسي ثم البديل على نفس المفتاح — أي رد فاضي أو متقطع بيروح للبديل تلقائياً
+    for (const model of modelsForProvider(choice.provider, choice.model)) {
+      const modelChoice: ProviderChoice = model === choice.model ? choice : { ...choice, model };
+      const base: Attempt = {
+        name: choice.provider,
+        model,
+        keyId: choice.id,
+        canStream: false,
+        run: () => callLLMWithChoice(messages, modelChoice, callOpts),
+      };
+      if (choice.provider === "gemini") {
+        attempts.push(base); // Interactions API — بنقسم الناتج chunks (نفس السرعة)
+      } else if (choice.provider === "anthropic") {
+        attempts.push({
+          ...base,
+          canStream: true,
+          stream: () =>
+            openaiStream(
+              `${choice.baseUrl.replace(/\/$/, "")}/v1/messages`,
+              { "Content-Type": "application/json", "x-api-key": choice.apiKey, "anthropic-version": "2023-06-01" },
+              {
+                model,
+                max_tokens: budget,
+                system: messages.find((m) => m.role === "system")?.content ?? "",
+                messages: messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content })),
+                stream: true,
+              },
+              45000
+            ),
+        });
+      } else {
+        // OpenAI-compatible — streaming حقيقي
+        attempts.push({
+          ...base,
+          canStream: true,
+          stream: () =>
+            openaiStream(
+              `${choice.baseUrl.replace(/\/$/, "")}/chat/completions`,
+              openAIHeaders(choice.apiKey),
+              { model, messages, max_tokens: budget, temperature: opts?.temperature ?? 0.7 },
+              120000
+            ),
+        });
+      }
     }
   }
   return attempts;
@@ -644,6 +664,7 @@ function buildFreeAttempts(messages: LLMMessage[], opts?: { maxTokens?: number; 
 
 function isRetryable(err: unknown): boolean {
   if ((err as { skipRetry?: boolean })?.skipRetry) return false; // أخطاء البوابة المحلية — متعيدش، انتقل
+  if ((err as { retryable?: boolean })?.retryable) return true; // رد فاضي أو متقطع من assertUsable* — فشل بيتعاد
   const msg = err instanceof Error ? err.message.toLowerCase() : String(err).toLowerCase();
   const status = (err as { status?: number })?.status;
   if (status && [408, 409, 425, 429, 500, 502, 503, 504, 402].includes(status)) return true;
@@ -687,13 +708,16 @@ export interface LLMResult {
  */
 export async function* streamLLM(
   messages: LLMMessage[],
-  opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean }
+  opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean; codeTask?: boolean }
 ): AsyncGenerator<StreamChunk> {
   const choices = await listEnabledKeys();
-  let ordered = choices;
+  // محرك البيئة (NVIDIA) بيلعب الأول — إلا لو مفتاح NVIDIA متسجل من واجهة المفاتيح فاللي في القاعدة هو الأول
+  const envChoice = envNvidiaChoice(process.env);
+  let ordered: ProviderChoice[] =
+    envChoice && !choices.some((c) => c.provider === "nvidia") ? [envChoice as ProviderChoice, ...choices] : choices;
   if (opts?.preferred) {
-    const p = choices.find((c) => c.provider === opts.preferred);
-    if (p) ordered = [p, ...choices.filter((c) => c !== p)];
+    const p = ordered.find((c) => c.provider === opts.preferred);
+    if (p) ordered = [p, ...ordered.filter((c) => c !== p)];
   }
   const keyAttempts = buildAttempts(messages, ordered, opts);
   const freeAttempts = buildFreeAttempts(messages, opts);
@@ -703,6 +727,7 @@ export async function* streamLLM(
   const errors: string[] = [];
   for (const attempt of attempts) {
     for (let tryNo = 0; tryNo < 3; tryNo++) {
+      let emittedDeltas = false;
       try {
         let emittedMeta = false;
         if (attempt.stream) {
@@ -712,6 +737,7 @@ export async function* streamLLM(
               if (attempt.keyId) void markKeyStatus(attempt.keyId, "ok");
               yield { meta: { provider: attempt.name, model: attempt.model } };
             }
+            emittedDeltas = true;
             yield { delta };
           }
         } else {
@@ -725,6 +751,10 @@ export async function* streamLLM(
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         if (attempt.keyId) coolKey(attempt.keyId, err);
+        // النص بدأ يوصل للعميل: إعادة المحاولة على محرك تاني هتخلط ردين — نوقف بخطأ صادق بدل رد مخلوط
+        if (emittedDeltas) {
+          throw new Error(`${attempt.name}: الرد اتقطع بعد ما بدأ (${msg.slice(0, 120)}) — مش هنكمل على محرك تاني`);
+        }
         if (!isRetryable(err) || tryNo === 2) {
           errors.push(`${attempt.name}: ${msg.slice(0, 140)}`);
           console.error(`[providers] ${attempt.name} فشل نهائي → ${msg.slice(0, 180)}`);
@@ -746,7 +776,7 @@ export async function* streamLLM(
 /** الطريق غير الفوري — مبنية فوق streamLLM (نفس السلسلة والمنطق بالظبط) */
 export async function callLLM(
   messages: LLMMessage[],
-  opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean }
+  opts?: { preferred?: string; maxTokens?: number; temperature?: number; preferFree?: boolean; codeTask?: boolean }
 ): Promise<LLMResult> {
   // لو كل المحركات المجانية اتحدت بحد المعدل، نستنى التبريد (٣٠ث) ونعيد لحد مرتين قبل ما نفشل
   let lastErr: unknown;
@@ -775,6 +805,19 @@ export async function callLLM(
 /** الاسم المختصر للعقل اللي هيشتغل — للعرض في الواجهة */
 export async function describeActiveBrain(): Promise<{ brain: string; provider: string; chain: string[] }> {
   const keys = await listEnabledKeys();
+  // محرك البيئة (NVIDIA) بيلعب الأول لو مفيش مفتاح NVIDIA في القاعدة — لازم الواجهة تقول الحقيقة
+  const envChoice = envNvidiaChoice(process.env);
+  if (envChoice && !keys.some((k) => k.provider === "nvidia")) {
+    return {
+      brain: "NVIDIA build (Nemotron) — من بيئة الخادم",
+      provider: "nvidia",
+      chain: [
+        `NVIDIA build: ${envChoice.model} ثم البديل ${modelsForProvider("nvidia", envChoice.model)[1] ?? "—"}`,
+        ...(keys.length > 0 ? [`مفاتيحك (${keys.length} بالدوران)`] : []),
+        ...FALLBACK_CHAIN_LABELS.slice(1),
+      ],
+    };
+  }
   if (keys.length > 0) {
     const choice = keys[0];
     const label =

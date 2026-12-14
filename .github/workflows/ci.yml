@@ -12,6 +12,24 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    # قاعدة Postgres مؤقتة للـ CI — الـ schema بقت Postgres مش SQLite
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: buildapp_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/buildapp_ci
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/buildapp_ci
     steps:
       - uses: actions/checkout@v4
 
@@ -55,6 +73,9 @@ jobs:
       - name: Generate Prisma client
         run: bunx prisma generate
 
+      - name: Sync database schema
+        run: bunx prisma db push --skip-generate
+
       - name: Lint
         run: bun run lint
 
@@ -72,5 +93,3 @@ jobs:
 
       - name: Build
         run: bun run build
-        env:
-          DATABASE_URL: file:./db/ci.db

@@ -3,7 +3,10 @@ import path from "path";
 import { randomUUID } from "crypto";
 
 // كل الملفات بتتخزن على القرص في db/uploads — وبياناتها في جدول WorkspaceFile
-export const UPLOAD_DIR = path.join(process.cwd(), "db", "uploads");
+// DATA_DIR: جذر البيانات اللي لازم يعيش بره الحاوية (volume على Railway).
+// من غيرها بترجع لـ ./db زي الأول — يعني على قرص مؤقت في الإنتاج.
+export const DATA_DIR = process.env.DATA_DIR?.trim() || path.join(process.cwd(), "db");
+export const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 
 export async function ensureUploadDir() {
   await mkdir(UPLOAD_DIR, { recursive: true });
