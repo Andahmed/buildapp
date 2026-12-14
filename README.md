@@ -18,7 +18,7 @@
 ```bash
 # المتطلبات: Node 20+ أو Bun
 bun install            # أو npm install
-cp .env.example .env   # وعدّل DATABASE_URL لمسار مشروعك
+cp .env.example .env   # وحط DATABASE_URL/DIRECT_URL بتوع Postgres (Supabase) — انظر docs/SUPABASE.md
 bun run db:push        # إنشاء قاعدة البيانات
 bun run dev            # التطوير على المنفذ 3000
 bun run build && bun start   # الإنتاج
