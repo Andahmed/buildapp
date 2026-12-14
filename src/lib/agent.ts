@@ -339,7 +339,7 @@ async function ensureDeliverableFile(
             'ممنوع التسليم دلوقتي. لازم تنفذ أداة write_file فعلياً بمحتوى الملف الكامل الحقيقي دلوقتي. رد JSON بس: {"action":"tool","tool":"write_file","args":{"name":"اسم الملف.الامتداد","content":"محتوى الملف كامل"}}',
         },
       ],
-      { temperature: 0.2, maxTokens: 8000, preferFree: true }
+      { temperature: 0.2, maxTokens: 8000, preferFree: true, codeTask: true }
     );
     const forced = parseActTolerant(forcedRes.text, mission);
     if (forced?.action === "tool" && forced.tool === "write_file") {
@@ -370,7 +370,7 @@ async function ensureDeliverableFile(
         content: `المهمة: ${mission}\nاكتب محتوى ملف اسمه ${fileName} اعتماداً على نتائج الخطوات دي:\n${observations.map((o) => `- ${o.slice(0, 900)}`).join("\n")}`,
       },
     ],
-    { maxTokens: 8000, preferFree: true }
+    { maxTokens: 8000, preferFree: true, codeTask: true }
   );
   contentText = contentRes.text.trim();
   } catch {
@@ -571,7 +571,7 @@ async function executeRun(runId: string, tmpDir: string) {
 
       let act: ActShape | null = null;
       try {
-        const actRes = await callLLM(actMessages, { temperature: 0.3, maxTokens: 8000, preferFree: true });
+        const actRes = await callLLM(actMessages, { temperature: 0.3, maxTokens: 8000, preferFree: true, codeTask: true });
         act = parseActTolerant(actRes.text, run.mission);
       } catch (e) {
         await addLog(runId, "error", `المحركات المجانية مردتش في الخطوة ${i + 1}: ${e instanceof Error ? e.message.slice(0, 120) : "خطأ"}`);
@@ -593,7 +593,7 @@ try {
                 "ردك السابق مش مفهوم. لازم رد JSON واحد بس بالشكل ده: {\"action\":\"tool\",\"tool\":\"اسم أداة من القايمة\",\"args\":{...}} أو {\"action\":\"finish\",\"args\":{\"summary\":\"...\"}}. اسم الأداة لازم يكون حرفياً واحد من: web_search أو page_reader أو python أو write_file أو image_gen أو finish.",
             },
           ],
-          { temperature: 0.1, maxTokens: 8000, preferFree: true }
+          { temperature: 0.1, maxTokens: 8000, preferFree: true, codeTask: true }
         );
         act = parseActTolerant(retryRes.text, run.mission);
         } catch { /* نكمل للفشل المعتاد */ }
@@ -701,7 +701,7 @@ try {
                   content: `المهمة: ${run.mission}\nالنواقص المطلوب سدها: ${review.missing}\nاللي اتعمل لحد دلوقتي:\n${observations.map((o) => `- ${o.slice(0, 600)}`).join("\n")}`,
                 },
               ],
-              { temperature: 0.3, maxTokens: 2500, preferFree: true }
+              { temperature: 0.3, maxTokens: 2500, preferFree: true, codeTask: true }
             );
             const fixAct = extractJSON<{ action?: string; tool?: string; args?: Record<string, unknown> }>(fixRes.text);
             if (isValidAct(fixAct) && fixAct?.action === "tool") {
