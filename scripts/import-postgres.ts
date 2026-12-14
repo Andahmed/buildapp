@@ -1,24 +1,35 @@
 /**
- * استيراد ملف sqlite-export.json في قاعدة Postgres (Supabase).
+ * استيراد ملف sqlite-export.json (جداول + مرفوعات) في قاعدة Postgres (Supabase).
  *
  * الاستخدام:
- *   DATABASE_URL=postgresql://... bun run scripts/import-postgres.ts [ملف]
+ *   DATABASE_URL=postgresql://... bun run scripts/import-postgres.ts [ملف] [--skip-files]
  *
- * - بيقرا أسماء/أنواع الحقول من Prisma DMMF نفسه، فمفيش أي قايمة يدوية تتقادم.
+ * - بيقرا أسماء/أنواع الحقول من Prisma DMMF نفسه، فمفيش قايمة يدوية تتقادم.
  * - الترتيب أب قبل الابن (مفاتيح أجنبية).
  * - skipDuplicates: تشغيله مرتين مش بيكرر حاجة.
  * - الـ ids محفوظة زي ما هي (cuid نصوص) فمفيش مشكلة sequences.
+ * - المرفوعات بتتكتب في DATA_DIR/uploads بنفس أسماء الملفات.
  */
 import { PrismaClient, Prisma } from "@prisma/client";
-import { readFileSync, existsSync } from "fs";
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from "fs";
+import path from "path";
 
-const file = process.argv[2] ?? "sqlite-export.json";
+const args = process.argv.slice(2);
+const file = args.find((a) => !a.startsWith("--")) ?? "sqlite-export.json";
+const skipFiles = args.includes("--skip-files");
+const replaceEmployees = args.includes("--replace-employees");
+
 if (!existsSync(file)) {
   console.error(`[import] مفيش ملف على المسار: ${file}`);
   process.exit(1);
 }
 
-const data = JSON.parse(readFileSync(file, "utf8")) as Record<string, any[]>;
+const raw = JSON.parse(readFileSync(file, "utf8")) as Record<string, any>;
+// الشكل الجديد: { __meta, tables, __uploads }. الشكل القديم: { Employee: [...], ... }
+const tablesData: Record<string, any[]> = raw.tables ?? raw;
+const uploads: Record<string, string> = raw.__uploads ?? {};
+const meta = raw.__meta ?? {};
+
 const db = new PrismaClient();
 
 // الأب قبل الابن — عشان المفاتيح الأجنبية
@@ -88,14 +99,37 @@ function chunk<T>(items: T[], size: number): T[][] {
 }
 
 async function main() {
-  const tables = ORDER.filter((t) => Array.isArray(data[t]));
-  const unknown = Object.keys(data).filter((t) => !ORDER.includes(t));
+  console.log(`[import] ملف: ${file} (اتصدّر ${meta.exportedAt ?? "?"})`);
+
+  // التطبيق بيزرع الـ19 موظف أول ما أول طلب يوصله. لو حد فتح الموقع قبل الاستيراد،
+  // هنلاقي موظفين مزروعين بids تانية — استيرادهم فوقهم بيعمل نسخة مكررة من الشركة.
+  const exportedEmployees: any[] = Array.isArray(tablesData.Employee) ? tablesData.Employee : [];
+  if (exportedEmployees.length) {
+    const existing = await db.employee.findMany({ select: { id: true, name: true } });
+    const exportedIds = new Set(exportedEmployees.map((e) => e.id));
+    const foreign = existing.filter((e) => !exportedIds.has(e.id));
+    if (foreign.length) {
+      if (!replaceEmployees) {
+        console.error(
+          `[import] القاعدة فيها ${foreign.length} موظف مش من الملف (اتزرعوا أوتوماتيك).\n` +
+            `  الاستيراد فوقهم هيعمل شركة مكررة. شغّل تاني بـ --replace-employees` +
+            ` لو عايز تشيلهم (بيشيل أي موظف id مش موجود في الملف، ومعاهم ذاكرتهم ومهامهم).`
+        );
+        process.exit(2);
+      }
+      const removed = await db.employee.deleteMany({ where: { id: { notIn: [...exportedIds] } } });
+      console.log(`[import] اتشال ${removed.count} موظف مزروع مش موجود في الملف`);
+    }
+  }
+
+  const tables = ORDER.filter((t) => Array.isArray(tablesData[t]));
+  const unknown = Object.keys(tablesData).filter((t) => !ORDER.includes(t) && !t.startsWith("__"));
   if (unknown.length) console.log(`[import] جداول مش في القايمة (اتخطت): ${unknown.join(", ")}`);
 
   const client = db as unknown as Record<string, any>;
 
   for (const table of tables) {
-    const rows = data[table];
+    const rows = tablesData[table];
     if (!rows.length) {
       console.log(`[import] ${table}: 0 (فاضي)`);
       continue;
@@ -110,6 +144,28 @@ async function main() {
       inserted += result.count;
     }
     console.log(`[import] ${table}: ${inserted}/${rows.length} صف`);
+  }
+
+  // ---- المرفوعات ----
+  if (!skipFiles) {
+    const uploadsDir = path.join(
+      process.env.DATA_DIR?.trim() || path.join(process.cwd(), "db"),
+      "uploads"
+    );
+    const names = Object.keys(uploads);
+    if (names.length) {
+      mkdirSync(uploadsDir, { recursive: true });
+      let bytes = 0;
+      for (const name of names) {
+        const safe = path.basename(name);
+        const buffer = Buffer.from(uploads[name], "base64");
+        writeFileSync(path.join(uploadsDir, safe), buffer);
+        bytes += buffer.length;
+      }
+      console.log(`[import] المرفوعات: ${names.length} ملف (${(bytes / 1024).toFixed(1)}KB) → ${uploadsDir}`);
+    } else {
+      console.log("[import] المرفوعات: مفيش ملفات في الملف");
+    }
   }
 
   console.log("\n[import] التحقق — العدد في Postgres:");
