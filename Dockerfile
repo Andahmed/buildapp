@@ -35,6 +35,8 @@ COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/prisma ./prisma
 # مكتبة تركيب الألعاب (Tier 0) — بيقراها السيرفر من الديسك عند GAME_KIT=1
 COPY --from=builder /app/packages ./packages
+# سكربتات التشغيل (تصدير/استيراد القاعدة) عشان تشتغل جوه الحاوية عبر railway ssh
+COPY --from=builder /app/scripts ./scripts
 EXPOSE 3000
 # عند كل إقلاع: نتأكد إن جداول القاعدة موجودة (idempotent)، ثم نشغّل السيرفر.
 # 3 محاولات لأن قاعدة مُدارة على الشبكة ممكن تتأخر لحظة في أول اتصال.
